@@ -18,12 +18,12 @@ Website für das Cookie-Business "BuhuBakery" (Schweiz). Konzept laut Skizze des
 - **Kaffee auch über die COFFEEMENU-Tafel in der Szene antippbar** (jede Zeile = 1× bestellen).
 - **Handy geht jetzt au im Hochformat** (Wunsch hat sich geändert): kei Dreh-Overlay meh, d'Szene het kei `min-width` meh und skaliert uf jedi Breiti, ohni dass me was verschiebe muss.
 - **Jede Sorte in 2 Varianten**: "eifach so" oder "mit Soft Melt Chärn" (flüssiger Kern, im Bild als oranger Punkt). Umschalter-Chips über der Szene bestimmen, welche Variante beim Antippen in der Vitrine gilt; in der Liste hat jede Sorte zwei Zähler.
-- **Kaffee nur an Abhol-Tagen**: Kaffeemaschine + COFFEEMENU (Americano, Cappuccino, Schale, Espresso, Kaffee Crème) erscheinen nur an konfigurierten Tagen (`CONFIG.coffeeDays` in index.html, 0=So…6=Sa; aktuell Fr+Sa als Platzhalter). Es gibt einen "Kafi-Tag simulieren"-Vorschau-Button.
+- **Kaffee nur an Abhol-Tagen**: Kaffeemaschine + COFFEEMENU (Americano, Cappuccino, Schale, Espresso, Kaffee Crème) erscheinen nur an konfigurierten Tagen (`CONFIG.coffeeDays` in index.html, 0=So…6=Sa; aktuell Fr+Sa als Platzhalter). Der frühere "Kafi-Tag simulieren"-Knopf ist weg (Kundinnen konnten damit Kaffee an falschen Tagen bestellen); stattdessen springt ein Knopf auf den nächsten Kafi-Tag.
 - **Becher-Wahl bei Kaffee**: Wenn Kaffee im Warenkorb ist, muss gewählt werden: eigener Becher mitbringen ♻️ oder Einweg. Ohne Wahl bleibt der Bestell-Knopf gesperrt.
 - Bestellung = mailto-Link mit fertig ausgefüllter Bestellübersicht (kein Backend!).
 - **Buhu (Café-Mitarbeiter) fliegt jetzt zwüsche de Schritt-Punkte** (Flügel flügle schneller während em Flug, Sprächblase blendet us), staht standardmässig im Gang hinter de Theke (zwüsche Theke-Deckfläche und Ablagefläche mit de Kaffimaschine – wie en Mitarbeiter hinter em Tresen).
 - **Becher-Frag jetzt über Buhu**: sobald Kafi im Warenkorb isch und kei Becher gwählt, fragt Buhu direkt i de Sprächblase ("eigene Becher ♻️" oder "bruch eine") – nöd nur über d'Chips im Panel.
-- **Schritt-Uflüchte**: s'passendi Bedienelement pulsiert sanft, je nach dem was Buhu grad vorschlaht (Regal → Vitrine → Kafi-Menü/Maschine → Kalender-Panel bi Schritt 4).
+- **Schritt-Uflüchte**: ein warmes Licht (`#step-glow`) hinter dem passenden Element in der Szene. Atmet 3× und bleibt dann ruhig.
 - **Ruum-Perspektive**: Rückwand goht bis y=300, dedrunter en tüüfe Bodä (300–660) mit Diele wo uf de Fluchtpunkt (620, 262) zuelaufed, plus Quer-Fuge wo nach hinde enger werded. Alles isch nach Tüefi gstaffelet: Ablagi hinde (Bodä y≈350) → Buhu im Gang → Theke vorne (Deckflächi y≈404) → Tisch/Höckerli. Fänschter und Regal ghöred a d'Rückwand und dörfed nöd under y=300 abeglange.
 - **Boxe wieder bearbeite**: jedi zuegleiti Box i de Zämefassig het en ✏️-Knopf (`editSavedBox`) wo si zrugg uf de Tisch holt.
 - **Variante-Wahl au i de Szene**: d'Chips "eifach so" / "mit Soft Melt Chärn" sind zuesätzlich direkt a de Vitrine (`#g-variant-scene`). Bi Sorte mit `plainOnly` (Cinnamon Dream) erschiint es "nur eifach"-Schildli, wenn Soft Melt gwählt isch.
@@ -40,7 +40,7 @@ Umgestellt auf Vorschlag 1 + 4:
   `.mood-match`-Hervorhebung, Badge). Auf Wunsch des Users.
 - **Fixe Schritt-Leiste unten** (`#step-bar`, `updateStepBar()`): zeigt aktuellen Schritt,
   Füllstand und Preis, plus Knopf zur Bestellung. Erscheint erst, wenn eine Grösse gewählt
-  ist. `body.has-step-bar` schiebt den Admin-Knopf hoch und gibt unten Platz.
+  ist. `body.has-step-bar` gibt unten Platz. Der Admin-Knopf ist seit 23.12.2026 ein Link im Footer.
 
 ## Preise: Mengenrabatt (User, 04.09.2026)
 Der alte Rabatt war in Franken hinterlegt (0/0.50/0.50/1.00/0.50/4.00) und passte nur zum
@@ -90,6 +90,24 @@ Szene und Formular **dasselbe** tun – auch das war vorher unklar.
 **Wichtig:** Kommt ein Schritt dazu oder weg, die Verweise im Text mitziehen
 («bi Schritt 5» im Kafi-Text, «bi Schritt 2» im Füllstand, «Schritt 3 · Cookies uswähle»
 in der fixen Leiste) und `naturalStep()` / `stepSummary()` neu indexieren.
+
+## Bewegungen (23.12.2026) – Regeln, damit nichts mehr «komisch» springt
+- **Eine Bewegung aufs Mal**, Reihenfolge in `setBuhu()` / `flyBuhuTo()`: Sprechblase weg → Buhu fliegt im
+  Bogen → landet → erst dann neue Blase und Teigschüssel. Die Blase ist eine **eigene Ebene** und fliegt nie mit.
+- Buhu steht im Markup **vor** der Theke, also optisch dahinter.
+- Animationsdauer nie per CSS-Klasse ändern, während sie läuft (Sprung!) → `updatePlaybackRate`.
+- Nichts blinkt endlos; `prefers-reduced-motion` schaltet Flug, Licht und sanftes Scrollen aus.
+- **Schritte:** `renderSteps()` hält den angeklickten Titel an seinem Platz auf dem Bildschirm und zeigt den
+  nächsten Schritt nur, wenn er sonst nicht sichtbar wäre. Klicks in der Szene bewegen die Seite nie.
+- Sprungziele: `scroll-padding-top` = Höhe der angehefteten Kopfzeile. Wird die höher, dort anpassen.
+- Bis 48rem Breite steht Buhus Text gross **unter** der Szene (`#buhu-says`), weil die Blase im Bild zu klein wäre.
+- Kalendertage immer mit `isoDay()`, nie `toISOString()` (liefert in der Schweiz um Mitternacht den Vortag).
+- Kalender: Montag links; die ersten 2 Tage sind gesperrt (`LEAD_DAYS`).
+
+## Aussehen (23.12.2026)
+- Schriften selbst gehostet in `assets/fonts/`: Young Serif (Titel), Figtree (Text).
+- Hero in Greige #CDC1AC = Hintergrund des Logos, darum fix in beiden Modi. «Abholig» als dunkle Fläche.
+- `--accent` ist dunkler (#8F5600), damit Text lesbar ist (WCAG AA). Honig #F5A11C nur für Flächen.
 
 ## Café als Schritt-für-Schritt (User, 04.09.2026)
 Der User fand die Café-Sektion zu lang – sie war **3351 px** (3.3 Bildschirme), weil alle
