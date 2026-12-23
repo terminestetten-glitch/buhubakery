@@ -318,6 +318,8 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 .progress button:disabled { cursor: default; }
 #step-title { font-size: 2.1rem; letter-spacing: -.045em; margin-bottom: 1rem; }
 #step-title:focus { outline: none; }
+/* De Titel liit über de chläbende Chnopf-Ziile, susch verdeckt si en bim Inescrolle. */
+.progress, #step-title { position: relative; z-index: 3; background: #fff; }
 .step[hidden] { display: none; }
 .step { display: grid; gap: .7rem; align-content: start; padding-bottom: 1rem; }
 .small { font-size: .82rem; line-height: 1.45; color: var(--ink-soft); margin: 0; }
@@ -551,7 +553,7 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 
   <section class="section" id="sortiment">
     <div class="wrap">
-      <h2>Mini Cookies, vo Hand gmacht.</h2>
+      <h2>Feuf Sorte, vo Hand gmacht.</h2>
       <ul class="sorten-grid" id="sorten-grid"></ul>
       <div class="sorten-foot">
         <p class="small" id="sortiment-allergy"></p>
