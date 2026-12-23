@@ -711,9 +711,9 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
         </details>
         <details class="faq-item">
           <summary data-en="How are they packed?">Wie isch das mit de Verpackig?</summary>
-          <div data-en="Every cookie is wrapped individually. The whole order also comes in a brown paper bag, which is included in the price. &lt;strong&gt;Pretty packaging&lt;/strong&gt; with a ribbon and sticker costs extra: CHF 0.50, from 10 cookies CHF 1.00 and from 30 cookies CHF 2.50. A &lt;strong&gt;gift box&lt;/strong&gt; costs CHF 2.50. If you like, I also pack every single cookie beautifully, for an extra charge per cookie.">Jede Cookie chunt einzeln iipackt. D'ganzi Bstellig chunt zuesätzlich i e bruni Papiertüte –
+          <div data-en="Every cookie is wrapped individually. The whole order also comes in a brown paper bag, which is included in the price. &lt;strong&gt;Pretty packaging&lt;/strong&gt; with a ribbon and sticker costs extra: CHF 0.50, from 10 cookies CHF 1.00 and from 30 cookies CHF 2.50. A &lt;strong&gt;gift box&lt;/strong&gt; costs CHF 2.50. If you like, I also pack every single cookie beautifully, for CHF 0.50 extra per cookie.">Jede Cookie chunt einzeln iipackt. D'ganzi Bstellig chunt zuesätzlich i e bruni Papiertüte –
             die isch im Priis inbegriffe. <strong>Schöni Verpackig</strong> mit Bändeli und Sticker chostet extra: CHF 0.50, ab 10 Cookies CHF 1.00
-            und ab 30 Cookies CHF 2.50. E <strong>Gschänk-Box</strong> chostet CHF 2.50. Uf Wunsch pack ich au jede Cookie einzeln schön ii, das chostet pro Cookie extra.</div>
+            und ab 30 Cookies CHF 2.50. E <strong>Gschänk-Box</strong> chostet CHF 2.50. Uf Wunsch pack ich au jede Cookie einzeln schön ii, das chostet CHF 0.50 pro Cookie extra.</div>
         </details>
         <details class="faq-item">
           <summary data-en="Can I order more than 12 cookies?">Chan ich meh als 12 Cookies bstelle?</summary>
@@ -929,8 +929,8 @@ const PACKAGING = [
   { id: "nice",  label: "Schöni Verpackig", note: "mit Bändeli und Sticker",  en: ["Pretty packaging", "with ribbon and sticker"], box: "0 0 80 100",   surcharge: (n) => (n >= 30 ? 2.5 : n > 9 ? 1 : 0.5) },
   { id: "gift",  label: "Gschänk-Box",      note: "fertig zum verschänke",    en: ["Gift box", "ready to give"], box: "0 0 145 100",  surcharge: () => 2.5 },
 ];
-/* Jede Cookie einzeln schön verpackt. TODO: Priis isch en Platzhalter, bis de Marc en bestätiget. Denn confirmed uf true. */
-const WRAP = { price: 0.5, confirmed: false };
+/* Jede Cookie einzeln schön verpackt, Priis pro Cookie */
+const WRAP = { price: 0.5 };
 const packaging = () => PACKAGING.find((p) => p.id === state.pack);
 const packName = () => t(packaging().label, packaging().en[0]);
 
@@ -1408,8 +1408,7 @@ function render() {
   });
   $("melt").checked = state.melt;
   $("wrap").checked = state.wrap;
-  $("wrap-price").textContent = t(`jede i sim eigete schöne Säckli, + ${chf(WRAP.price)} pro Cookie`, `each in its own pretty bag, + ${chf(WRAP.price)} per cookie`) +
-    (WRAP.confirmed ? "" : t(" (Priis no offe)", " (price not final)"));
+  $("wrap-price").textContent = t(`jede i sim eigete schöne Säckli, + ${chf(WRAP.price)} pro Cookie`, `each in its own pretty bag, + ${chf(WRAP.price)} per cookie`);
   $("more-link").href = requestMail();
   COOKIES.forEach((c) => {
     document.querySelector(`[data-pick="${c.id}"]`).disabled = isFull();
