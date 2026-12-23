@@ -103,16 +103,16 @@
  ]
 }
 </script>
-<link rel="preload" as="image" href="assets/entrance.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/buhu-baker.webp" fetchpriority="high">
 <style>
 /* Schrift lokal mitgliefered – Lizenz i assets/fonts */
 @font-face { font-family: Inter; src: url("assets/fonts/inter.woff2"); font-weight: 100 900; font-display: swap; }
 
-/* Schwiizer Stil: eis Raschter, ei Schrift, linksbündig, Wiiss + Schwarz + ei Rot. */
+/* Schwiizer Stil: eis Raschter, ei Schrift, linksbündig, Honiggälb + Schwarz wie de Buhu. */
 :root {
   color-scheme: light;
   --ground: #fff; --raised: #fff; --wash: #f4f2ed;
-  --ink: #111; --ink-soft: #565656; --line: #d4d4d0; --accent: #d5121e; --accent-bright: #d5121e;
+  --ink: #111; --ink-soft: #565656; --line: #d4d4d0; --accent: #111; --accent-bright: #ffb71b; --honey: #ffb71b;
   --font: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --gutter: clamp(1.15rem, 4vw, 4rem);
   --header: 4.5rem;
@@ -129,11 +129,12 @@ h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.04
 h3 { font-size: 1.15rem; letter-spacing: -.015em; line-height: 1.25; }
 p { margin: 0 0 1em; }
 a { color: inherit; text-underline-offset: .2em; }
-a:hover { color: var(--accent); }
+a:hover { text-decoration-thickness: .14em; }
 svg { max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 :is(a, button, input, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .wrap { width: min(84rem, 100% - var(--gutter) * 2); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .hidden { display: none !important; }
 
 /* --- Kopfzeile ----------------------------------------------------------- */
@@ -143,9 +144,10 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 .brand:hover { color: inherit; }
 .brand .chef { width: 2.6rem; }
 .site-nav { display: flex; gap: 2rem; }
+.site-header .site-nav a:hover { text-decoration: underline; text-decoration-thickness: .14em; text-underline-offset: .4em; }
 .site-nav a { text-decoration: none; font-weight: 500; white-space: nowrap; padding-block: .65rem; }
 .bag-link { background: var(--accent); color: #fff; font-weight: 650; text-decoration: none; padding: .65rem 1.2rem; white-space: nowrap; }
-.bag-link:hover { background: var(--ink); color: #fff; }
+.bag-link:hover { background: var(--honey); color: var(--ink); }
 @media (max-width: 52rem) {
   :root { --header: 6.2rem; }
   .site-header .wrap { flex-wrap: wrap; align-content: center; gap: 0 1rem; }
@@ -173,57 +175,63 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
   display: inline-block; padding: .95rem 1.6rem; font-weight: 650; text-decoration: none; text-align: center;
   background: var(--accent); color: #fff; border: 0; transition: background-color .2s;
 }
-.btn:hover { background: var(--ink); color: #fff; }
+.btn:hover { background: var(--honey); color: var(--ink); }
 .btn[aria-disabled="true"], .btn[aria-disabled="true"]:hover { background: var(--wash); color: var(--ink-soft); }
 
-/* --- Iigang und Schluss: rots Fäld näbe eme grosse Bild --------------------- */
-.poster { display: grid; background: var(--accent); color: #fff; }
-.poster :focus-visible { outline-color: #fff; }
-.poster-image { min-height: clamp(15rem, 38svh, 24rem); background: url("assets/entrance.webp") 50% 60% / cover; }
-.poster-text { display: flex; flex-direction: column; gap: 1.4rem; padding: 1.6rem var(--gutter) 1.8rem; }
-.poster p { margin: 0; font-weight: 550; }
-.poster h1, .poster h2 { font-size: clamp(2.9rem, 13vw, 4.6rem); line-height: .94; letter-spacing: -.055em; font-weight: 750; }
-.poster .btn { align-self: start; background: #fff; color: var(--ink); font-size: 1.1rem; padding: 1.1rem 2rem; }
-.poster .btn:hover { background: var(--ink); color: #fff; }
-@media (min-width: 52rem) {
-  .poster { grid-template-columns: 1fr 1fr; min-height: min(100svh - var(--header), 50rem); }
-  .poster-image { order: 1; min-height: 0; }
-  .poster-text { justify-content: space-between; padding: 2rem 2.5rem 2.5rem max(var(--gutter), (100vw - 84rem) / 2); }
-  .poster h1, .poster h2 { font-size: clamp(3.4rem, 6.6vw, 7rem); }
-  .poster.end { min-height: 34rem; }
-  .poster.end .poster-image { order: -1; }
-  .poster.end .poster-text { padding: 2.5rem max(var(--gutter), (100vw - 84rem) / 2) 2.5rem 2.5rem; }
-  .poster.end h2 { font-size: clamp(2.8rem, 5.2vw, 5.4rem); }
+/* --- Iigang: de Buhu gross uf Honiggälb --------------------------------------- */
+.hero { position: relative; overflow: hidden; background: var(--honey); }
+.hero .wrap { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; min-height: min(100svh - var(--header), 58rem); padding-block: 1.8rem 2.2rem; }
+.hero p { margin: 0; font-weight: 600; }
+.hero h1 { position: relative; z-index: 1; font-size: min(10vw, 17svh, 9.6rem); font-weight: 800; line-height: .86; letter-spacing: -.065em; }
+.hero h1 span { display: block; }
+.hero img { position: absolute; right: 1vw; bottom: -5%; width: min(47vw, 90svh); height: auto; }
+.hero .btn { position: relative; z-index: 1; align-self: start; font-size: 1.2rem; padding: 1.2rem 2.2rem; }
+.hero .btn:hover { background: #fff; }
+@media (max-width: 52rem) {
+  /* De Buhu luegt vo unde ine und wird vom Rand aagschnitte. */
+  .hero { height: calc(100svh - var(--header)); min-height: 33rem; max-height: 62rem; }
+  .hero .wrap { min-height: 0; justify-content: start; gap: 1.1rem; padding-block: 1.2rem 0; }
+  .hero h1 { font-size: min(17.4vw, 8.2rem); }
+  .hero img { position: static; order: 1; flex: none; width: min(92vw, 38rem); margin: 0 auto; }
 }
-.poster.end .poster-image { background: url("assets/window.webp") 50% 70% / cover; }
+
+/* --- Sorte: feuf Plakat, jedes i sinere Farb ----------------------------------- */
+.posters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.posters li { display: flex; flex-direction: column; background: var(--c); color: var(--t, #111); padding: 1.5rem 1.3rem 1.4rem; overflow: hidden; }
+.posters img { display: block; width: 116%; max-width: none; height: auto; aspect-ratio: 1; margin: 0 0 1.5rem -8%; }
+.posters h3 { font-size: clamp(1.5rem, 2.1vw, 2.3rem); font-weight: 750; line-height: 1; letter-spacing: -.05em; }
+.posters p { margin: .8rem 0 .7rem; }
+.posters small { font-size: .85rem; line-height: 1.4; margin-bottom: 1.3rem; }
+.posters .btn { margin-top: auto; width: 100%; background: var(--t, #111); color: var(--c); padding-inline: .8rem; }
+.posters .btn:hover { background: var(--honey); color: #111; }
+.posters :focus-visible { outline-color: var(--t, #111); }
+@media (max-width: 64rem) and (min-width: 40.01rem) {
+  .posters { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .posters li { grid-column: span 2; }
+  .posters li:nth-child(n+4) { grid-column: span 3; }
+  .posters li:nth-child(n+4) img { width: 78%; margin-left: 11%; }
+}
+@media (max-width: 40rem) {
+  .posters { grid-template-columns: 1fr; }
+  .posters li { display: grid; grid-template-columns: 1fr 9.6rem; column-gap: .8rem; align-items: center; padding: 1.4rem var(--gutter); }
+  .posters img { grid-column: 2; grid-row: 1 / span 3; width: 12rem; margin: 0; }
+  .posters h3 { font-size: 1.7rem; align-self: end; }
+  .posters p { margin: .5rem 0; font-size: .97rem; line-height: 1.4; }
+  .posters small { margin: 0; align-self: start; }
+  .posters .btn { grid-column: 1 / -1; margin-top: 1rem; }
+}
+.posters-foot { display: grid; gap: .8rem 2rem; padding-block: 1.3rem; }
+.posters-foot p { margin: 0; }
+@media (min-width: 52rem) { .posters-foot { grid-template-columns: 3fr 2fr; } }
 
 /* --- Sektione --------------------------------------------------------------- */
 .section { --pad: clamp(3.5rem, 8vw, 7.5rem); padding-block: var(--pad); scroll-margin-top: calc(1.5rem - var(--pad)); }
 .section.tint { background: var(--wash); }
 .section h2 { margin-bottom: clamp(1.6rem, 4vw, 3.5rem); }
 
-.sorten-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.5rem; }
-.sorten-grid li { display: flex; flex-direction: column; align-items: start; }
-.sorten-grid img { width: 106%; margin: 0 0 1.2rem -3%; aspect-ratio: 1; height: auto; display: block; }
-.sorten-grid h3 { font-size: 1.3rem; letter-spacing: -.03em; }
-.sorten-grid p { margin: .4rem 0 .6rem; }
-.sorten-grid small { color: var(--ink-soft); font-size: .85rem; line-height: 1.4; }
-.sorten-grid div { flex: 1; }
-.sorten-grid .quiet { padding: 0; margin-top: .3rem; }
-.sorten-foot { display: grid; gap: 1.2rem 2rem; margin-top: 2.5rem; border-top: 1px solid var(--ink); padding-top: 1rem; }
-.sorten-foot p { margin: 0; max-width: 44rem; }
-@media (min-width: 52rem) { .sorten-foot { grid-template-columns: 3fr 2fr; } }
-@media (max-width: 64rem) { .sorten-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 40rem) {
-  .sorten-grid { grid-template-columns: 1fr; gap: 0; }
-  .sorten-grid li { display: grid; grid-template-columns: 8rem 1fr; gap: 1.1rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--line); }
-  .sorten-grid img { width: 100%; margin: 0; }
-  .sorten-grid p { font-size: .95rem; line-height: 1.4; }
-}
-
 .flow { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem 1.5rem; }
 .flow li { border-top: 3px solid var(--ink); padding-top: .8rem; }
-.flow b { display: block; font-size: clamp(4.5rem, 9vw, 8rem); font-weight: 750; line-height: .95; letter-spacing: -.07em; color: var(--accent); margin-bottom: 1rem; }
+.flow b { display: block; font-size: clamp(4.5rem, 9vw, 8rem); font-weight: 750; line-height: .95; letter-spacing: -.07em; margin-bottom: 1rem; }
 .flow h3 { font-size: 1.5rem; letter-spacing: -.035em; }
 .flow p { margin: .4rem 0 0; max-width: 24rem; }
 @media (min-width: 60rem) { .flow { grid-template-columns: repeat(4, 1fr); } }
@@ -233,20 +241,33 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 .about { display: grid; gap: 2rem; }
 .about img { width: 100%; height: auto; display: block; }
 .about p { max-width: 38rem; font-size: 1.1rem; line-height: 1.6; }
-.pull-quote { margin: 2rem 0; font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; color: var(--accent); text-wrap: balance; }
+.pull-quote { margin: 2rem 0; font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; }
 @media (min-width: 52rem) { .about { grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 6rem); } .about img { position: sticky; top: calc(var(--header) + 1.5rem); } .about { align-items: start; } }
 
 @media (min-width: 60rem) { .faq { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 6rem); } }
 .faq-item { border-top: 1px solid var(--ink); }
 .faq-item:last-child { border-bottom: 1px solid var(--ink); }
 .faq-item summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; list-style: none; cursor: pointer; padding: 1.15rem 0; font-weight: 650; font-size: 1.25rem; letter-spacing: -.02em; line-height: 1.3; }
-.faq-item summary:hover { color: var(--accent); }
+.faq-item summary:hover { text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .25em; }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after { content: "+"; color: var(--accent); font-size: 1.9rem; line-height: 1; font-weight: 400; }
 .faq-item[open] summary::after { content: "−"; }
 .faq-item div { max-width: 40rem; padding-bottom: 1.5rem; }
 
-/* --- Café-Szene ----------------------------------------------------------- */
+/* --- S’Café als Bild, über di ganz Breiti ------------------------------------- */
+#scene { display: block; width: 100%; height: min(55vw, 52rem); }
+
+/* --- De Schluss: de letscht Cookie --------------------------------------------- */
+.last { background: var(--ink); color: #fff; overflow: hidden; }
+.last .wrap { display: grid; align-items: center; gap: 2rem; padding-block: clamp(3rem, 7vw, 6rem); }
+.last h2 { font-size: clamp(3rem, 7.4vw, 8rem); font-weight: 800; line-height: .9; letter-spacing: -.06em; margin-bottom: 2rem; }
+.last .btn { background: var(--honey); color: var(--ink); font-size: 1.2rem; padding: 1.2rem 2.2rem; }
+.last .btn:hover { background: #fff; }
+.last :focus-visible { outline-color: #fff; }
+.last img { display: block; width: min(100%, 25rem); height: auto; }
+@media (min-width: 52rem) { .last .wrap { grid-template-columns: 7fr 4fr; } }
+@media (max-width: 51.99rem) { .last img { width: 58vw; order: -1; margin-left: -4vw; } }
+
 .mood-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0; }
 .mood-chip {
   border: 1.5px solid var(--line);
@@ -259,62 +280,51 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 }
 .mood-chip[aria-pressed="true"] { background: var(--wash); border-color: var(--accent); }
 
-/* S’Café mit de originale Buhu-Animatione */
-.scene-card { background: #aa936f; }
-#scene { width: 100%; display: block; height: auto; }
-.scene-hot { cursor: pointer; user-select: none; }
-#scene .scene-hot:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-#scene .scene-hot:focus:not(:focus-visible) { outline: none; }
-#g-counter > g:first-child, #g-menu-board, #scene-box {
-  filter: drop-shadow(1px 4px 4px #3f1b1340);
-}
-#g-shelf .is-selected text { fill: #fffaf0; }
-#g-shelf .hot-halo { fill: #f9cd87; }
-#g-shelf .is-selected .hot-halo { fill: #943d1f; stroke: #ffecbf; stroke-width: 2; }
-#g-shelf .hot-halo, #scene-box [data-openbox], .c-body { transition: opacity .22s, transform .25s, fill .22s; }
-#scene-box [data-openbox] { transform-box: fill-box; transform-origin: 50% 100%; }
-#scene-box [data-openbox]:hover, .scene-hot:is(:hover,:focus-visible) .c-body { transform: translateY(-6px) scale(1.06); }
-.c-body { filter: drop-shadow(0 5px 3px #63361650); }
-
-
-
-.hot-halo { opacity: 0; transition: opacity .2s; }
-.scene-hot:is(:hover,:focus-visible,.is-selected) .hot-halo { opacity: 1; }
-.hidden { display: none !important; }
-
 /* --- Bstelle: ei Frag aufs Mal ---------------------------------------------- */
 .builder { display: grid; align-items: start; }
 .builder > * { min-width: 0; }
-.order { display: flex; flex-direction: column; background: #fff; padding: 1.2rem 1.1rem 0; }
-.guide { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: 1.4rem; min-height: 9.5rem; padding: 1rem 1.5rem; background: #fff; }
-.guide svg { width: 100%; overflow: visible; }
-.says p { margin: 0; font-size: 1.45rem; font-weight: 650; line-height: 1.25; letter-spacing: -.03em; text-wrap: pretty; max-width: 30rem; }
-.says .quiet { display: block; min-height: 2.75rem; padding: 0; font-size: 1rem; letter-spacing: 0; }
-/* Fixi Mindeschthöchi: so gumpet bim Schrittwächsel nüt drunder. */
+.order { display: flex; flex-direction: column; background: #fff; }
+/* Links füllt sich d’Tüte, de Buhu git Tipps dezue. */
+.guide { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1.2rem; min-height: 8.5rem; background: var(--honey); }
+.guide img { display: block; width: 100%; height: auto; }
+.says p { margin: 0; font-size: 1.6rem; font-weight: 700; line-height: 1.15; letter-spacing: -.04em; text-wrap: pretty; max-width: 28rem; }
+.says .quiet { display: block; min-height: 2.75rem; padding: 0; font-size: 1.05rem; letter-spacing: 0; }
+.tray { background: var(--honey); }
+.slots { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: .7rem; margin: auto; width: 100%; }
+.slot { aspect-ratio: 1; border: 2px dashed #1118; border-radius: 50%; }
+button.slot { position: relative; display: grid; place-items: center; padding: 0; background: none; border-color: transparent; }
+button.slot img { width: calc(112% * var(--size)); max-width: none; height: auto; }
+button.slot:hover img { opacity: .75; }
+button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44% * var(--size)); bottom: calc(50% - 44% * var(--size)); width: 16%; aspect-ratio: 1; border-radius: 50%; background: #b5480a; border: 2px solid #fff; }
+.tray-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0; font-weight: 650; }
+.tray-foot b { font-size: 2.6rem; font-weight: 800; letter-spacing: -.06em; line-height: 1; }
 @media (min-width: 60rem) {
-  .builder { grid-template-columns: 7fr 5fr; gap: 1.5rem; }
-  .shop { position: sticky; top: calc(var(--header) + 1.5rem); }
-  .order { min-height: 41rem; padding: 1.75rem 1.75rem 0; }
-}
-#cafe h2 { margin-bottom: 1.3rem; }
-@media (max-width: 40rem) {
-  #cafe h2 { font-size: min(1.9rem, 7.4vw); margin-bottom: .9rem; }
-  .builder { margin-inline: calc(-1 * var(--gutter)); }
+  .builder { grid-template-columns: 7fr 5fr; gap: clamp(2rem, 4vw, 4rem); }
+  .shop { position: sticky; top: calc(var(--header) + 1rem); display: flex; flex-direction: column; min-height: min(41rem, 100svh - var(--header) - 8.2rem); background: var(--honey); padding: 1.4rem 1.8rem 1.6rem; }
+  .tray { flex: 1; display: flex; flex-direction: column; gap: 1rem; }
+  .slots { max-width: calc(var(--cols) * clamp(6rem, (100svh - 28.8rem) / var(--rows), 12.5rem)); }
+  .order { min-height: 41rem; }
 }
 /* Ufem Handy bliibt de Buhu under de Chopfzile chläbe, so isch er i jedem Schritt debii. */
 @media (max-width: 59.99rem) {
   .shop { display: contents; }
-  .guide { position: sticky; top: var(--header); z-index: 3; border-bottom: 1px solid var(--line); }
+  .builder { margin-inline: calc(-1 * var(--gutter)); }
+  .guide { position: sticky; top: var(--header); z-index: 4; grid-template-columns: 5rem 1fr; gap: .9rem; height: 6rem; min-height: 0; padding: .3rem var(--gutter); }
+  .says p { font-size: 1.05rem; line-height: 1.25; letter-spacing: -.02em; }
+  .says .quiet { min-height: 0; padding: .25rem 0; font-size: 1rem; }
+  .tray { padding: .4rem var(--gutter) 1rem; }
+  .tray.later { display: none; }
+  .slots { grid-template-columns: repeat(var(--cols-s), minmax(0, 1fr)); gap: .35rem; max-width: 34rem; margin-inline: 0; }
+  .tray-foot b { font-size: 1.5rem; }
+  .tray-foot { margin-top: .6rem; }
+  .order { padding: 1.2rem var(--gutter) 0; }
 }
-@media (max-width: 40rem) {
-  .guide { grid-template-columns: 4.4rem 1fr; gap: .9rem; height: 5.8rem; min-height: 0; padding: .3rem 1.1rem; }
-  .says p { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
-  .says .quiet { min-height: 0; padding: .25rem 0; }
-}
+#cafe h2 { margin-bottom: 1.6rem; }
+@media (max-width: 40rem) { #cafe h2 { font-size: min(2.2rem, 8.2vw); margin-bottom: 1rem; } }
 .progress { list-style: none; margin: 0; padding: 0 0 1.4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
 .progress button { width: 100%; min-height: 44px; padding: .45rem 0 0; background: none; border: 0; border-top: 3px solid var(--line); text-align: left; font-size: .92rem; font-weight: 500; color: var(--ink-soft); }
 .progress button.done { border-color: var(--ink); color: var(--ink); }
-.progress button[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.progress button[aria-current] { border-color: var(--honey); border-top-width: 8px; padding-top: calc(.45rem - 5px); color: var(--ink); font-weight: 700; }
 .progress button:disabled { cursor: default; }
 #step-title { font-size: 2.1rem; letter-spacing: -.045em; padding-bottom: 1rem; }
 #step-title:focus { outline: none; }
@@ -334,7 +344,8 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 .choice small { color: var(--ink-soft); font-size: .88rem; }
 .choice .price { font-variant-numeric: tabular-nums; font-size: .95rem; }
 .choice:hover { box-shadow: inset 0 0 0 1px var(--ink); }
-.choice[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--accent); }
+.choice[aria-pressed="true"] { background: var(--honey); box-shadow: inset 0 0 0 2px var(--ink); }
+.choice[aria-pressed="true"] small { color: var(--ink); }
 
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-row { display: flex; align-items: center; gap: .75rem; padding: .3rem 0; border-bottom: 1px solid var(--line); }
@@ -373,7 +384,7 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 .pickup-day .cup { display: block; font-size: .78rem; }
 .pickup-day:hover { border-color: var(--accent); }
 .pickup-day:disabled { background: none; border-color: transparent; color: var(--ink-soft); opacity: .55; cursor: default; }
-.pickup-day[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--raised); }
+.pickup-day[aria-pressed="true"] { background: var(--honey); border-color: var(--ink); color: var(--ink); }
 
 .quiet { background: none; border: 0; color: var(--accent); font-weight: 650; min-height: 44px; padding: 0 .3rem; text-decoration: underline; text-underline-offset: .25em; justify-self: start; }
 .quiet[aria-pressed="true"] { background: var(--wash); padding: 0 .9rem; text-decoration: none; }
@@ -427,10 +438,10 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 }
 
 /* --- Fuessziile ------------------------------------------------------------- */
-.site-footer { background: var(--ink); color: #fff; font-size: 1rem; padding-block: clamp(3rem, 6vw, 5rem) 1.4rem; }
+.site-footer { background: var(--ink); color: #fff; font-size: 1rem; padding-block: 2rem 1.4rem; }
 .site-footer a:hover, .site-footer button:hover { color: #fff; }
 .site-footer :focus-visible { outline-color: #fff; }
-.footer-cols { display: grid; gap: 1.6rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.footer-cols { border-top: 1px solid #fff; padding-top: 1.6rem; display: grid; gap: 1.6rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 .footer-cols > div { display: flex; flex-direction: column; gap: .25rem; align-items: start; }
 .footer-cols a { padding-block: .1rem; }
 .footer-copy { margin-top: clamp(2rem, 5vw, 4rem); }
@@ -516,9 +527,6 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
     <pattern id="gift" width="1" height="1" viewBox="627 725 624 430">
       <image href="assets/cafe-details.webp" width="1254" height="1254"/>
     </pattern>
-    <pattern id="espresso-machine" width="1" height="1" viewBox="675 5 540 595">
-      <image href="assets/cafe-details.webp" width="1254" height="1254"/>
-    </pattern>
     <pattern id="fir" width="1" height="1" viewBox="64 631 490 620">
       <image href="assets/cafe-details.webp" width="1254" height="1254"/>
     </pattern>
@@ -532,7 +540,7 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
       <span>Buhu Bakery</span>
     </a>
     <nav class="site-nav" aria-label="Hauptnavigation">
-      <a href="#sortiment">Sorte</a>
+      <a href="#sortiment">Cookies</a>
       <a href="#bestellen">So gaht’s</a>
       <a href="#ueber-mich">Über mich</a>
       <a href="#froege">Fröge</a>
@@ -542,72 +550,36 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 </header>
 
 <main id="top">
-  <section class="poster" aria-label="BuhuBakery">
-    <div class="poster-image" role="img" aria-label="De Lade vo de Buhu Bakery"></div>
-    <div class="poster-text">
+  <section class="hero" aria-label="BuhuBakery">
+    <div class="wrap">
       <p>Handgmachti Cookies us Dübendorf bi Züri</p>
-      <h1>De Schreck isch nur, wenn’s kei meh het.</h1>
+      <h1><span>De Schreck</span> <span>isch nur,</span> <span>wenn’s kei</span> <span>meh het.</span></h1>
+      <img src="assets/buhu-baker.webp" alt="De Buhu: e Biene im Geischterkostüm mit Chochmütze und Honiglöffel" width="1254" height="1254">
       <a class="btn" href="#cafe">Jetzt bstelle</a>
     </div>
   </section>
 
-  <section class="section" id="sortiment">
-    <div class="wrap">
-      <h2>Feuf Sorte, vo Hand gmacht.</h2>
-      <ul class="sorten-grid" id="sorten-grid"></ul>
-      <div class="sorten-foot">
-        <p class="small" id="sortiment-allergy"></p>
-        <p id="coming-soon"></p>
-      </div>
+  <section id="sortiment" aria-label="Eusi Cookies">
+    <h2 class="sr">Cookies</h2>
+    <ul class="posters" id="sorten-grid"></ul>
+    <div class="wrap posters-foot">
+      <p class="small" id="sortiment-allergy"></p>
+      <p id="coming-soon"></p>
     </div>
   </section>
 
-  <section class="section tint" id="cafe">
+  <section class="section" id="cafe">
     <div class="wrap">
-      <h2 class="cafe-head">Bau dir dini Cookie-Tüte</h2>
+      <h2>Bau dir dini Cookie-Tüte</h2>
       <div class="builder">
         <div class="shop">
-      <div class="scene-card">
-        <svg id="scene" viewBox="0 0 1200 660" role="group" aria-label="Interaktives BuhuBakery-Café: Vitrine mit Cookies, Regal mit de Tüte-Grössine, Tisch mit dinere Tüte">
-          <image href="assets/cafe.webp" width="1200" height="660" preserveAspectRatio="none" pointer-events="none"/>
-          <g aria-hidden="true" pointer-events="none">
-            <g id="g-garland"></g>
-            <g id="g-garland2"></g>
-            <g id="g-holiday-decor"></g>
-          </g>
-          <g id="g-menu-board" class="hidden" transform="translate(48 82)">
-            <rect width="238" height="190" rx="9" fill="#704022" stroke="#422c1d" stroke-width="3"/>
-            <rect x="7" y="7" width="224" height="176" rx="5" fill="#293d38" stroke="#ecbf80" stroke-width="2"/>
-            <text x="119" y="45" text-anchor="middle" font-weight="700" font-size="28" fill="#ffebc5">Kafi-Charte</text>
-            <path d="M23 61H215" stroke="#e7c894" stroke-dasharray="3 4"/>
-          </g>
-          <g id="g-coffee-machine" class="hidden">
-            <rect x="291" y="228" width="145" height="159" fill="url(#espresso-machine)"/>
-          </g>
-          <g id="g-shelf" text-anchor="middle" fill="#48291d" font-weight="700"></g>
-          <g id="g-counter">
-            <g transform="translate(88 399)" text-anchor="middle" aria-hidden="true">
-              <rect width="260" height="51" rx="6" fill="#30344b" stroke="#ae6d34" stroke-width="3"/>
-              <rect x="5" y="5" width="250" height="41" rx="4" fill="none" stroke="#f3dcb5"/>
-              <text x="130" y="35" font-size="27" font-weight="700" fill="#fff2d7">Buhu Bakery</text>
-              <g fill="#f3dcb5"><circle cx="21" cy="25" r="3"/><circle cx="239" cy="25" r="3"/></g>
-            </g>
-            <g id="g-vitrine"><g id="vitrine-cookies"></g></g>
-          </g>
-          <g id="scene-box"></g>
-
-          <!-- Buhu, de Café-Mitarbeiter: füehrt Schritt für Schritt dur d'Bstellig -->
-          <g id="buhu-figure" transform="translate(700 294)" pointer-events="none">
-            <!-- Schatte uf de Ablagi -->
-            <ellipse cx="6" cy="91" rx="59" ry="6" fill="#2E2015" opacity="0.2"/>
-            <g id="buhu-body"><image href="assets/buhu-baker.webp" width="1254" height="1254" transform="scale(.154) translate(-627 -627)"/></g>
-          </g>
-
-        </svg>
-      </div>
           <div class="guide">
-            <svg viewBox="-112 -116 224 228" aria-hidden="true"><use href="#buhu-body"/></svg>
+            <img src="assets/buhu-baker.webp" alt="" width="1254" height="1254">
             <div class="says"><p id="buhu-hint" aria-live="polite"></p></div>
+          </div>
+          <div class="tray">
+            <div class="slots" id="slots" role="group" aria-label="Cookies i dinere Tüte. Atippe nimmt si wieder use."></div>
+            <p class="tray-foot"><b id="tray-count"></b><span id="tray-more"></span></p>
           </div>
         </div>
 
@@ -654,6 +626,21 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
       </div>
     </div>
   </section>
+
+  <!-- S’Café mit de Saison-Deko us em Admin-Panel. Nur es Bild. -->
+  <svg id="scene" viewBox="0 0 1200 660" preserveAspectRatio="xMidYMid slice" role="img" aria-label="S’Café vo de Buhu Bakery: de Buhu hinder de Theke mit de Cookies">
+    <image href="assets/cafe.webp" width="1200" height="660" preserveAspectRatio="none"/>
+    <g id="g-garland"></g>
+    <g id="g-garland2"></g>
+    <g id="g-holiday-decor"></g>
+    <g transform="translate(88 399)">
+      <rect width="260" height="51" rx="6" fill="#30344b" stroke="#ae6d34" stroke-width="3"/>
+      <text x="130" y="35" font-size="27" font-weight="700" text-anchor="middle" fill="#fff2d7">Buhu Bakery</text>
+    </g>
+    <g id="vitrine-cookies"></g>
+    <ellipse cx="706" cy="385" rx="59" ry="6" fill="#2E2015" opacity=".2"/>
+    <image href="assets/buhu-baker.webp" x="603.5" y="197.5" width="193" height="193"/>
+  </svg>
 
   <section class="section" id="bestellen">
     <div class="wrap">
@@ -708,11 +695,13 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
     </div>
   </section>
 
-  <section class="poster end" aria-label="Bstelle">
-    <div class="poster-image" role="img" aria-label="Zwei Cookies ufeme Täller, dezue en Kafi"></div>
-    <div class="poster-text">
-      <h2>Drum bstell en jetzt, bevor de Kolleg de letscht wett.</h2>
-      <a class="btn" href="#cafe">Jetzt bstelle</a>
+  <section class="last" aria-label="Bstelle">
+    <div class="wrap">
+      <div>
+        <h2>Drum bstell en jetzt, bevor de Kolleg de letscht wett.</h2>
+        <a class="btn" href="#cafe">Jetzt bstelle</a>
+      </div>
+      <img src="assets/cookies/lotus-biscoff-cookie.webp" alt="" loading="lazy" width="396" height="396">
     </div>
   </section>
 
@@ -888,9 +877,9 @@ const cookieScale = () => {
 /* Mängerabatt: je grösser d'Tüte, deschto günstiger pro Cookie. I Prozänt statt
    i Franke, susch stimmt er nur bi eire Cookie-Grössi. */
 const SIZES = {
-  S:  { capacity: 4,  cols: 2, discount: 0.05 },
-  M:  { capacity: 6,  cols: 3, discount: 0.08 },
-  XL: { capacity: 12, cols: 4, discount: 0.12 },
+  S:  { capacity: 4, discount: 0.05 },
+  M:  { capacity: 6, discount: 0.08 },
+  XL: { capacity: 12, discount: 0.12 },
 };
 const MELT_SURCHARGE = 0.5;   // pro Cookie, nöd rabattiert
 /* Uf 5 Rappe runde, wie's i de Schwiiz üblich isch */
@@ -1009,7 +998,6 @@ function boxPrice() {
 }
 /* Was e volli Tüte vo dere Grössi choschtet */
 const fullBoxPrice = (key) => round05(capOf(key) * cookieSizeOf(state.cookieSize).price * (1 - SIZES[key].discount));
-const boxCols = () => SIZES[state.size].cols + (state.cookieSize === MINI_SIZE ? 1 : 0);
 const chf = (n) => CONFIG.currency + " " + n.toFixed(2);
 const boxTitle = (size, cookieSize) => `Tüte mit ${capOf(size, cookieSize)} Cookies`;
 function boxContentLines(items) {
@@ -1034,9 +1022,8 @@ for (const [id, [x, y]] of Object.entries(cookieCenters)) {
     <image href="assets/menu.webp" width="1254" height="1254"/>
   </pattern>`);
 }
-function cookieSVG(c, r, melt) {
-  return `<circle r="${r*1.13}" fill="url(#paint-${c.id})"/>` +
-    (melt ? `<circle cx="${r*.7}" cy="${r*.7}" r="${r*.27}" fill="#f5a11c" stroke="#fff8e8" stroke-width="${r*.07}"/>` : "");
+function cookieSVG(c, r) {
+  return `<circle r="${r*1.13}" fill="url(#paint-${c.id})"/>`;
 }
 /* --- Saison- & Feiertags-Deko ----------------------------------------------- */
 /* Obercharte vo de Shoji-Fänschter – drufabe leit sich de Wienachtsschnee. */
@@ -1213,149 +1200,10 @@ function renderComingSoon() {
   el.innerHTML = `<strong>Bald neu:</strong> ${items.map((t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;")).join(", ")}`;
 }
 
-/* --- Szene: Cookies in der Vitrine ---------------------------------------- */
-// Koordinate im 1200 × 660-Bild, uf de Etikette vo de gmôle Tüte.
-const shelfLabels = [["S",955,276], ["M",1041,276], ["XL",1128,276]];
-document.getElementById("g-shelf").innerHTML = shelfLabels.map(([size,x,y]) =>
-  `<g class="scene-hot" role="button" tabindex="0" data-size="${size}" transform="translate(${x} ${y})">
-    <rect x="-42" y="-58" width="84" height="90" fill="transparent"/>
-    <rect class="hot-halo" x="-26" y="-16.5" width="52" height="33" rx="4"/>
-    <text y="9" font-size="27"></text>
-  </g>`).join("");
-const board = document.getElementById("g-menu-board");
-COFFEES.forEach((c, i) => {
-  board.insertAdjacentHTML("beforeend", `<g class="scene-hot" role="button" tabindex="0" data-coffee="${c.id}" aria-label="${c.name} bstelle" transform="translate(16 ${68+i*35})" fill="#fff4df" font-size="19">
-    <rect class="hot-halo" width="206" height="35" rx="5" fill="#87644a"/>
-    <text x="9" y="24">${c.name}</text><text x="198" y="24" text-anchor="end">${c.price.toFixed(2)}</text>
-  </g>`);
-});
-const VITRINE_POS = [[134, 513], [274, 513], [414, 513], [554, 513], [694, 513]];
-const vitrine = document.getElementById("vitrine-cookies");
-COOKIES.forEach((c, i) => {
-  const [x, y] = VITRINE_POS[i];
-  const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-  g.setAttribute("transform", `translate(${x} ${y})`);
-  g.setAttribute("class", "scene-hot");
-  g.setAttribute("tabindex", "0");
-  g.setAttribute("role", "button");
-  g.setAttribute("aria-label", c.name + " i d'Tüte lege");
-  g.dataset.cookie = c.id;
-  g.innerHTML =
-    `<title>${c.name}</title><circle r="62" fill="transparent"/>` +
-    `<circle class="hot-halo" r="58" fill="none" stroke="#fff6d4" stroke-width="4"/>` +
-    `<g class="c-body"></g>` +
-    (c.plainOnly
-      ? `<g class="po-note hidden"><rect x="-54" y="28" width="108" height="25" rx="6" fill="#fff1d7" stroke="#7e461b"/>` +
-        `<text y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#542b17">ohni Chärn</text></g>`
-      : "");
-  vitrine.appendChild(g);
-});
+/* --- S’Café-Bild: Cookies i de Vitrine --------------------------------------- */
+document.getElementById("vitrine-cookies").innerHTML = COOKIES.map((c, i) =>
+  `<g transform="translate(${134 + i * 140} 513)">${cookieSVG(c, 50)}</g>`).join("");
 
-/* --- Szene: Box auf dem Tisch (Cookies drin sind antippbar zum Usenäh) ----- */
-/* Wenn d'Box voll isch, gaht sie zue. Atippe machts nomol uf (z.B. zum es
-   Cookie usenäh) – bim Grössi-Wächsle oder Zuelege gaht's wieder zrugg. */
-let boxPeek = false;
-function renderSceneBox() {
-  const boxG = document.getElementById("scene-box");
-  let inner = "";
-  // D'Tüte staht rächts uf de Theke. Am Rand het's Platz für d'Saisondeko.
-  const n = state.savedBoxes.length;
-  if (n > 0) {
-    const shown = Math.min(n, 3);
-    for (let i = 0; i < shown; i++) {
-      inner += `<rect x="818" y="${540-i*26}" width="74" height="53" fill="url(#gift)"/>`;
-    }
-    inner += `<text x="855" y="${532-(shown-1)*26}" text-anchor="middle" font-size="17" font-weight="700" fill="#452412">${n}× parat</text>`;
-  }
-  const center = n ? 983 : 964;
-  const label = (title, width, y) => `<g transform="translate(${center} ${y})">
-    <rect x="${-width/2}" y="-17" width="${width}" height="34" rx="5" fill="#fff0d8" stroke="#8c522e" stroke-width="1.6"/>
-    <text y="6" font-size="18" font-weight="700" text-anchor="middle" fill="#50301d">${title}</text>
-  </g>`;
-
-  if (!state.size) {
-    boxG.innerHTML = inner + `<g pointer-events="none">
-      <ellipse cx="${center}" cy="595" rx="84" ry="11" fill="#7b3a16" opacity=".25"/>
-      <rect x="${center-74}" y="453" width="148" height="146" fill="url(#kraft)"/>
-      <text x="${center}" y="557" text-anchor="middle" style="font:700 23px Inter" fill="#573117">Dini Tüte</text>
-      <path d="M${center+70} 485q54 -21 46 -53m-11 14 11 -14 14 10" fill="none" stroke="#632f18" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="6 6"/>
-    </g>`;
-    return;
-  }
-  const cap = capacity(), cols = boxCols(), rows = Math.ceil(cap / cols);
-  const isGift = state.pack === "gift";
-  const container = isGift ? "Box" : "Tüte";
-  const title = `${totalCookies()} vo ${cap}`;
-  const tw = 112;
-  const closed = totalCookies() >= cap && !boxPeek;
-  const cell = Math.min(44, 143 / cols, 94 / rows);
-  const rC = cell * .405;
-  const w = cols * cell, h = rows * cell;
-  const x = center - w / 2, y = 551 - h / 2;
-  inner += `<ellipse cx="${center}" cy="604" rx="87" ry="12" fill="#7b3a16" opacity=".27"/>`;
-  if (closed) {
-    inner += `<g data-openbox="1" class="scene-hot" tabindex="0" role="button" aria-label="${container} isch voll – atippe zum wieder ufmache">
-      <title>Tipp zum wieder ufmache</title>
-      ${state.pack === "nice" ? `<rect x="${center-66}" y="444" width="132" height="165" fill="url(#nice)"/>`
-        : `<rect x="${center-90}" y="447" width="180" height="165" fill="url(#${state.pack})"/>`}
-      ${state.pack === "kraft" ? `<g transform="translate(${center} 554)" aria-hidden="true">
-        <circle r="36" fill="#fff5df" stroke="#aa7136" stroke-width="2"/>
-        <image href="assets/buhu-baker.webp" x="-32" y="-32" width="64" height="64"/>
-      </g>` : ""}
-      ${label("Wieder ufmache", 178, 624)}
-    </g>`;
-    boxG.innerHTML = inner;
-    return;
-  }
-
-  if (!isGift) {
-    inner += `<rect x="${center-90}" y="441" width="180" height="171" fill="url(#kraft)"/>`;
-  } else {
-    const width = Math.max(w + 24, 114);
-    inner += `<rect x="${center-width/2}" y="${y-10}" width="${width}" height="${h+21}" rx="8"
-      fill="#fff0d7" stroke="${isGift ? "#bc4825" : "#a47140"}" stroke-width="5"/>`;
-  }
-  inner += label(title, tw, 624);
-
-  const flat = [];
-  COOKIES.forEach((c) => VARIANTS.forEach((v) => {
-    const k = keyOf(c.id, v.id);
-    for (let m = 0; m < (state.items[k] || 0); m++) flat.push({ c, v, k });
-  }));
-  for (let s = 0; s < cap; s++) {
-    const cx = x + (s % cols) * cell + cell / 2;
-    const cy = y + Math.floor(s / cols) * cell + cell / 2;
-    if (flat[s]) {
-      const { c, v, k } = flat[s];
-      // Jede Cookie staht i sim eigene Tütli – drum s'durschichtige Säckli drumume
-      const bw = cell - 2, bh = cell - 1;
-      inner += `<g transform="translate(${cx} ${cy})" data-remove="${k}" class="scene-hot" tabindex="0" role="button" aria-label="${c.name} (${v.label}) wieder usenäh">` +
-        `<rect x="${-bw / 2}" y="${-bh / 2 - 1}" width="${bw}" height="${bh}" rx="2.5" fill="#FFFFFF" fill-opacity="0.5" stroke="#9E9276" stroke-width="0.9"/>` +
-        `<path d="M${-bw / 2} ${-bh / 2 + 2} h${bw}" stroke="#9E9276" stroke-width="0.8" opacity="0.7"/>` +
-        `<circle class="hot-halo" r="${rC + 5}" fill="none" stroke="#F5A11C" stroke-width="2.5"/>` +
-        cookieSVG(c, rC * cookieScale(), v.id === "melt") + `</g>`;
-    } else {
-      inner += `<circle cx="${cx}" cy="${cy}" r="${rC - 1}" fill="none" stroke="#8e5a32" stroke-width="1.5" fill-opacity=".6" stroke-dasharray="3 3"/>`;
-    }
-  }
-  boxG.innerHTML = inner;
-}
-const sceneBoxG = document.getElementById("scene-box");
-function sceneBoxActivate(target) {
-  const open = target.closest("[data-openbox]");
-  if (open) { boxPeek = true; goStep(1); return true; }
-  const g = target.closest("[data-remove]");
-  if (g) { goStep(1); removeCookie(g.dataset.remove); return true; }
-  return false;
-}
-sceneBoxG.addEventListener("click", (e) => { sceneBoxActivate(e.target); });
-sceneBoxG.addEventListener("keydown", (e) => {
-  if (e.key !== "Enter" && e.key !== " ") return;
-  if (sceneBoxActivate(e.target)) e.preventDefault();
-});
-
-
-/* --- Bstelle: ei Frag aufs Mal ---------------------------------------------- */
 const $ = (id) => document.getElementById(id);
 const STEPS = [["Tüte", "Weli Tüte?"], ["Sorte", "Weli Cookies?"], ["Abhole", "Wänn chunsch verbii?"], ["Schicke", "Stimmt alles?"]];
 const variantOf = (c) => (state.melt && !c.plainOnly ? "melt" : "plain");
@@ -1382,7 +1230,7 @@ function goStep(step) {
   $("step-title").focus({ preventScroll: true });
   // D'Siite bewegt sich nur, wenn mer d'Frag susch nöd ganz gsächt.
   const header = document.querySelector(".site-header").offsetHeight, wide = innerWidth >= 960;
-  const from = wide ? $("bstellig").getBoundingClientRect().top - 12 : document.querySelector(".scene-card").getBoundingClientRect().bottom + 4;
+  const from = wide ? $("bstellig").getBoundingClientRect().top - 12 : document.querySelector(".builder").getBoundingClientRect().top;
   if (from < header - 2 || $("bstellig").getBoundingClientRect().top + 420 > innerHeight) scrollBy({ top: from - header, behavior: from < header ? "instant" : "auto" });
 }
 STEPS.forEach(([name], i) => {
@@ -1447,7 +1295,7 @@ function buhuMix() {
     const k = keyOf(c.id, variantOf(c));
     state.items[k] = (state.items[k] || 0) + 1;
   }
-  lastCookie = null; nudge = ""; boxPeek = false;
+  lastCookie = null; nudge = "";
   render();
   $("step-next").focus({ preventScroll: true });
 }
@@ -1460,8 +1308,37 @@ $("faq-allergy").textContent =
 
 /* Sorte: alles sichtbar, nüt zum Ufchlappe */
 const PHOTO = { oreo: "neo-cookies", lotus: "lotus-biscoff-cookie", ovoclassic: "ovomaltine-classic-cookie", ovonoir: "ovomaltine-noir-cookie", cinnamon: "cinnamon-dream-cookie" };
-$("sorten-grid").innerHTML = COOKIES.map((c) => `<li><img src="assets/cookies/${PHOTO[c.id]}.webp" alt="" width="396" height="396"><div><h3>${c.name}</h3><p>${c.note}</p>
-  <small>Mit ${c.allergens.join(", ")}${c.allergenFrom ? " " + c.allergenFrom : ""}.${c.mayContain ? ` Cha ${c.mayContain} enthalte.` : ""}</small></div></li>`).join("");
+const photo = (id) => `<img src="assets/cookies/${PHOTO[id]}.webp" alt="" width="396" height="396">`;
+/* Plakatfarb und Schriftfarb pro Sorte */
+const POSTER = { oreo: ["#f1e6d6", "#2a1710"], lotus: ["#8a3b12", "#fff"], ovoclassic: ["#f6c9a0", "#2a1710"], ovonoir: ["#e9dccb", "#2a1710"], cinnamon: ["#4a2315", "#fff"] };
+$("sorten-grid").innerHTML = COOKIES.map((c) => `<li style="--c:${POSTER[c.id][0]};--t:${POSTER[c.id][1]}">${photo(c.id)}<h3>${c.name}</h3><p>${c.note}</p>
+  <small>Mit ${c.allergens.join(", ")}${c.allergenFrom ? " " + c.allergenFrom : ""}.${c.mayContain ? ` Cha ${c.mayContain} enthalte.` : ""}</small>
+  <button type="button" class="btn" data-add="${c.id}"></button></li>`).join("");
+$("sorten-grid").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-add]");
+  if (!b) return;
+  if (!isFull()) { addCookie(b.dataset.add); return; }
+  goStep(1);
+  $("cafe").scrollIntoView();
+});
+
+/* D'Tüte: jede Platz isch en Kreis, wo sich füllt. Atippe nimmt de Cookie wieder use. */
+const TRAY = { 4: [2, 4], 5: [3, 5], 6: [3, 6], 7: [4, 7], 12: [4, 6], 13: [5, 7] };   // Aazahl Spalte: Computer, Handy
+function renderTray() {
+  const cap = capacity(), [cols, small] = TRAY[cap], el = $("slots");
+  el.style.cssText = `--cols:${cols};--cols-s:${small};--rows:${Math.ceil(cap / cols)};--size:${cookieScale()}`;
+  const inside = COOKIES.flatMap((c) => VARIANTS.flatMap((v) => Array(state.items[keyOf(c.id, v.id)] || 0).fill({ c, v })));
+  el.innerHTML = Array.from({ length: cap }, (_, i) => inside[i]
+    ? `<button type="button" class="slot ${inside[i].v.id}" data-remove="${keyOf(inside[i].c.id, inside[i].v.id)}" aria-label="${inside[i].c.name} (${inside[i].v.label}) usenäh">${photo(inside[i].c.id)}</button>`
+    : `<span class="slot"></span>`).join("");
+  $("tray-count").textContent = `${totalCookies()} vo ${cap}`;
+  $("tray-more").textContent = state.savedBoxes.length ? `+ ${state.savedBoxes.length} Tüte parat` : "";
+  document.querySelector(".tray").classList.toggle("later", state.step > 1);
+}
+$("slots").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-remove]");
+  if (b) removeCookie(b.dataset.remove);
+});
 
 /* Schritt 4: drü Wuche ab Mäntig, z'früehi Täg sind gsperrt */
 const LEAD_DAYS = 2;   // mindeschtens so vill Täg im Vorus bstelle
@@ -1540,7 +1417,7 @@ function trimOverflow() {
 }
 function selectSize(key) {
   state.size = key;
-  boxPeek = false; nudge = "";
+  nudge = "";
   trimOverflow();
   render();
 }
@@ -1549,7 +1426,7 @@ function addCookie(cid) {
   const k = keyOf(cid, variantOf(COOKIES.find((c) => c.id === cid)));
   state.items[k] = (state.items[k] || 0) + 1;
   lastCookie = cid; nudge = "";
-  boxPeek = false; // s'letschte Cookie macht d'Tüte wieder zue
+ 
   render();
 }
 function removeCookie(k) {
@@ -1560,7 +1437,7 @@ function removeCookie(k) {
 function storeBag() {
   if (!state.size || !totalCookies()) return;
   state.savedBoxes.push({ size: state.size, items: { ...state.items }, price: boxPrice(), cookieSize: state.cookieSize, melt: state.melt });
-  state.size = "S"; state.items = {}; boxPeek = false; lastCookie = null;
+  state.size = "S"; state.items = {}; lastCookie = null;
 }
 function editSavedBox(i) {
   const [b] = state.savedBoxes.splice(i, 1);
@@ -1578,19 +1455,6 @@ $("summary-list").addEventListener("click", (e) => {
 });
 
 /* S'Café cha me au diräkt aatippe. Es füehrt immer zum passende Schritt. */
-function onScene(selector, action) {
-  document.querySelectorAll(selector).forEach((el) => {
-    el.addEventListener("click", () => action(el));
-    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); action(el); } });
-  });
-}
-onScene("#g-shelf .scene-hot", (el) => { selectSize(el.dataset.size); goStep(0); });
-onScene("#vitrine-cookies .scene-hot", (el) => {
-  goStep(1);
-  addCookie(el.dataset.cookie);
-});
-onScene("#g-menu-board .scene-hot", (el) => { goStep(2); changeCoffee(el.dataset.coffee, 1); });
-
 /* --- Mail ------------------------------------------------------------------- */
 let orderBody = "";
 const mailText = () => {
@@ -1611,7 +1475,7 @@ $("copy-order").addEventListener("click", async (e) => {
 
 /* --- Alles zeichne ----------------------------------------------------------- */
 // Die Teil werded neu zeichnet. De Tastatur-Fokus söll am gliiche Chnopf bliibe.
-const REDRAWN = ["pickup-calendar", "coffee-content", "scene-box", "summary-list"];
+const REDRAWN = ["pickup-calendar", "coffee-content", "slots", "summary-list"];
 function render() {
   const box = REDRAWN.map($).find((el) => el.contains(document.activeElement));
   const spot = box ? [...box.querySelectorAll("button, input, [tabindex]")].indexOf(document.activeElement) : -1;
@@ -1640,35 +1504,21 @@ function render() {
     b.querySelector("small").textContent = `${Math.round(SIZES[key].discount * 100)}% Rabatt`;
     b.querySelector(".price").textContent = chf(fullBoxPrice(key));
   });
-  document.querySelectorAll("#g-shelf .scene-hot").forEach((el) => {
-    const n = capOf(el.dataset.size), on = el.dataset.size === state.size;
-    el.classList.toggle("is-selected", on);
-    el.setAttribute("aria-pressed", on);
-    el.setAttribute("aria-label", `Tüte mit ${n} Cookies wähle`);
-    el.querySelector("text").textContent = n;
-  });
-
   $("melt").checked = state.melt;
   COOKIES.forEach((c) => {
-    const sceneC = vitrine.querySelector(`[data-cookie="${c.id}"]`);
-    const look = c.id + cookieScale() + variantOf(c);
-    if (sceneC.dataset.look !== look) {
-      sceneC.dataset.look = look;
-      sceneC.querySelector(".c-body").innerHTML = cookieSVG(c, 50 * cookieScale(), variantOf(c) === "melt");
-    }
-    sceneC.querySelector(".po-note")?.classList.toggle("hidden", !state.melt);
     const row = rowRefs[c.id], n = countOf(c.id);
     row.out.textContent = n;
     row.minus.disabled = !n;
     row.plus.disabled = isFull();
+    const add = document.querySelector(`[data-add="${c.id}"]`);
+    add.textContent = isFull() ? "Zur Tüte" : n ? `I d’Tüte (${n})` : "I d’Tüte";
+    add.setAttribute("aria-label", isFull() ? "Zur Tüte" : `${c.name} i d’Tüte lege${n ? `, ${n} sind scho drin` : ""}`);
   });
 
-  $("g-coffee-machine").classList.toggle("hidden", !isCoffeeDay());
-  $("g-menu-board").classList.toggle("hidden", !isCoffeeDay());
   $("other-day").setAttribute("aria-pressed", String(state.otherDay));
   renderPickupCalendar();
   renderCoffee();
-  renderSceneBox();
+  renderTray();
   renderSummary(allBags, coffees, packPrice);
 
   PACKAGING.forEach((p) => {

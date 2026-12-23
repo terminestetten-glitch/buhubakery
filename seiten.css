@@ -1,13 +1,13 @@
 /* Gestaltung für d'Zuesatz-Siite (cookies-bestellen, dessert-zuerich). Gliich wie i de index.html. */
 @font-face { font-family: Inter; src: url("assets/fonts/inter.woff2"); font-weight: 100 900; font-display: swap; }
-:root { color-scheme: light; --ground: #fff; --ink: #111; --ink-soft: #565656; --accent: #d5121e; --line: #d4d4d0; --font: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+:root { color-scheme: light; --ground: #fff; --ink: #111; --ink-soft: #565656; --accent: #111; --honey: #ffb71b; --line: #d4d4d0; --font: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 1.03rem/1.6 var(--font); -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 88rem; margin: 0 auto; padding-inline: clamp(1.15rem, 4vw, 4rem); }
 h1, h2, h3 { font-family: var(--font); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
 h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); font-weight: 700; margin: 0 0 1.1rem; }
 em { font-style: normal; }
-h1 em { color: var(--accent); }
+h1 em { background: linear-gradient(transparent 62%, var(--honey) 62% 92%, transparent 92%); }
 h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 3.6rem 0 0.9rem; }
 h3 { font-size: 1.25rem; margin: 0 0 0.35rem; }
 p { max-width: 42rem; margin: 0 0 1rem; }
@@ -26,7 +26,8 @@ main { padding-block: clamp(2rem, 5vw, 4rem) 4.5rem; }
 @media (min-width: 52rem) { .kopf { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 .lead { font-size: 1.15rem; color: var(--ink-soft); }
 .btn { display: inline-block; margin-top: 0.6rem; padding: 0.8rem 1.5rem; font-weight: 700; text-decoration: none; }
-.btn-primary { background: var(--accent); color: var(--ground); }
+.btn-primary { background: var(--honey); color: var(--ink); }
+.btn-primary:hover { background: var(--ink); color: #fff; }
 .karten { list-style: none; margin: 1.8rem 0; padding: 0; display: grid; gap: 2.4rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); }
 .karten li { margin: 0; }
 .karten img { display: block; width: 10.5rem; height: auto; margin: 0 0 0.9rem -0.4rem; }

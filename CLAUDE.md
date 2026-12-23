@@ -8,15 +8,15 @@
 - Immer schnell eine visuelle Vorschau bereitstellen (Artifact-Tool).
 - **Diese Datei aktuell halten**, wenn sich Entscheidungen ändern.
 
-## Schweizer Stil (Marc, 23.12.2026) – gilt vor allem, was weiter unten steht
+## Gestaltung (Marc, 23.12.2026) – gilt vor allem, was weiter unten steht
 
-- **Swiss Style:** weiss, schwarz, ein Rot (`--accent` #d5121e). Eine Schrift (Inter, lokal). Linksbündig, festes Raster, schwarze Linien, eckige Kanten. Keine Verläufe, Schatten, Pillen, Kursivschrift oder schräge Bilder. Die Wärme kommt nur aus den Aquarellen. Kein Dunkelmodus mehr.
+- **Schweizer Stil mit Buhu-Farben:** Honiggelb `--honey` #ffb71b, Schwarz, Weiss. Eine Schrift (Inter, lokal), linksbündig, festes Raster, eckige Kanten, keine Verläufe oder Schatten. Kein Dunkelmodus. Honiggelb nie als Schriftfarbe auf Weiss (zu wenig Kontrast).
 - **Keine Animationen** (Marc, 23.12.2026: «massiv overkill», «remove the crazy animation»). Der Gang durch die Tür ist weg, auch Buhu steht still. **Nicht wieder einbauen.**
-- **Ganze Seite neu gestaltet** (Marc, 23.12.2026: «10/10 page designed by a professional web agency»). Aufbau: rotes Feld + Ladenbild (`.poster`) → Sorten gross → Bestellen → «So gaht’s» 1–4 → Laura → Fröge → rotes Feld mit der zweiten Hälfte des Slogans → Footer. Abwechselnd weisser und heller Hintergrund (`.section.tint`). «Jetzt bstelle» und der Knopf oben führen direkt zum Bestellen.
+- **Ganze Seite neu gestaltet** (Marc, 23.12.2026: «10/10 page designed by a professional web agency», danach «you can do better»). Die rote Fassung mit dem Ladenbild ist verworfen. Aufbau: grosser Buhu auf Honiggelb (`.hero`, der Geist passt zum «Schreck») → fünf Sorten als farbige Plakate mit «I d’Tüte» (`POSTER`) → Bestellen → Café-Bild mit Saison-Deko → «So gaht’s» → Laura → Fröge → «de letscht» Cookie auf Schwarz (`.last`).
+- **Die Tüte füllt sich sichtbar** (`renderTray`): ein Kreis pro Platz, antippen nimmt den Cookie wieder raus. Das ersetzt das anklickbare Café. `#scene` ist nur noch ein Bild.
 - **Verpackung kostet extra** (Marc, 23.12.2026): Papiertüte inbegriffen, «Schöni Verpackig» 0.50 / ab 10 Cookies 1.00 / ab 30 Cookies 2.50, Geschenkbox 2.50. Gilt pro Bestellung (`PACKAGING`, `state.pack`), Auswahl im letzten Schritt.
-- **Bestellen in 4 Schritten:** 0 Tüte (Grösse + Anzahl, vorgewählt Mocke und 4) → 1 Sorte → 2 Abhole (+ Kaffee) → 3 Schicke. Die Schrittnamen oben sind anklickbar. Kommt ein Schritt dazu oder weg: `STEPS`, `missing`, `data-step`, `updateBuhu` und die `onScene`-Klicks nachziehen.
+- **Bestellen in 4 Schritten:** 0 Tüte (Grösse + Anzahl, vorgewählt Mocke und 4) → 1 Sorte → 2 Abhole (+ Kaffee) → 3 Schicke. Die Schrittnamen oben sind anklickbar. Kommt ein Schritt dazu oder weg: `STEPS`, `missing`, `data-step`, und `updateBuhu` nachziehen.
 - Sorten, Ablauf, Über mich und Fröge stehen offen auf der Seite. «Bald neu» steht bei den Sorten.
-- Buhu spricht nur noch in `.guide`, nicht mehr doppelt in der Szene.
 - `seiten.css` hat denselben Stil. Farben und Schrift immer an beiden Orten ändern.
 
 ## Vereinfachung (Marc, 23.12.2026) – gilt weiterhin, ausser die Schrittzahl oben
