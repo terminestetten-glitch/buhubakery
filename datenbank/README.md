@@ -21,3 +21,15 @@ Gewählt am 23.12.2026: dieselbe Datenbank wie die Buchhaltung (`buhubakery-admi
 6. Laura öffnet `buhubakery.ch/admin`, meldet sich einmal mit dem Passwort an und tippt auf «Passkey iirichte».
 
 Passkeys sind bei Supabase noch als experimentell markiert. Die Anmeldung mit Passwort bleibt darum als Ausweg.
+
+## Mail an Laura bei jeder neuen Bestellung
+
+Kostenlos über Resend (3000 Mails im Monat, höchstens 100 am Tag). Ohne eigene Domain schickt Resend nur an die
+Adresse des Resend-Kontos. Das genügt hier, weil nur Laura diese Mails bekommt.
+
+1. **SQL Editor**: Inhalt von `bestell-mail.sql` einfügen und auf Run klicken.
+2. Laura eröffnet bei resend.com ein Konto **mit derselben E-Mail wie im Admin** und erstellt einen API Key («Sending access»).
+3. **Integrations > Vault > Add new secret**: Name `shop_resend_key`, als Secret den Schlüssel. Er gehört nie in den Code.
+
+Kommt keine Mail: im SQL Editor `select status_code, content, error_msg from net._http_response order by created desc limit 5;`
+(Antworten bleiben sechs Stunden gespeichert).
