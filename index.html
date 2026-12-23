@@ -429,7 +429,10 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
 .coffee { border-top: 1px solid var(--line); padding-top: .7rem; }
 .coffee h4 { margin: 0 0 .2rem; font-size: 1.1rem; font-weight: 650; }
 .note { display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; }
-.note textarea { font: 400 1rem/1.4 var(--font); width: 100%; padding: .6rem .7rem; border: 1px solid var(--ink-soft); border-radius: 0; background: var(--ground); color: var(--ink); resize: vertical; }
+.who { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .8rem; }
+.sold-out { margin-top: auto; padding-block: .95rem; }
+.shop-note { margin: 0; padding: .9rem var(--gutter); background: var(--ink); color: #fff; font-weight: 600; text-align: center; white-space: pre-line; }
+.note :is(textarea, input) { font: 400 1rem/1.4 var(--font); width: 100%; padding: .6rem .7rem; border: 1px solid var(--ink-soft); border-radius: 0; background: var(--ground); color: var(--ink); resize: vertical; }
 
 #summary-list { list-style: none; margin: 0; padding: 0; font-size: .95rem; font-variant-numeric: tabular-nums; }
 #summary-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .3rem 0 .1rem; }
@@ -486,66 +489,7 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
 
 /* --- Admin-Panel ---------------------------------------------------------- */
 .footer-copy { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-#admin-toggle { margin-left: auto; border: 0; min-height: 44px; font-size: inherit; color: inherit; background: transparent; padding: .4rem; }
-@media (max-width: 42rem) {
-  .admin-modal .admin-modal-content, .admin-modal .admin-modal-header { padding: .9rem; }
-  .admin-modal h2 { font-size: 1.35rem; }
-  .admin-calendar .admin-calendar-day { padding: .5rem .1rem; font-size: .78rem; }
-}
-@media (hover: hover) { #admin-toggle:hover { text-decoration: underline; } }
-
-.admin-modal { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; background: var(--ground); overflow: auto; }
-.admin-modal.open { display: flex; }
-.admin-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; border-bottom: 1px solid var(--line); background: var(--raised); }
-.admin-modal-close { border: none; background: transparent; font-size: 1.5rem; cursor: pointer; }
-.admin-modal-header h2 { font-size: 1.6rem; }
-.admin-modal-content { flex: 1; padding: 2rem; }
-.admin-login-wrap { display: flex; justify-content: center; padding-top: 2rem; }
-.admin-login {
-  display: grid; gap: 1rem; width: 100%; max-width: 22rem;
-  background: var(--raised); border: 1px solid var(--line);
-  padding: 2rem 1.75rem;
-}
-.admin-login h3 { text-align: center; margin: 0; font-size: 1.3rem; }
-.admin-login-sub {
-  margin: -0.5rem 0 0.2rem; text-align: center;
-  color: var(--ink-soft); font-size: 0.86rem; line-height: 1.45;
-}
-.admin-login-badge { position: relative; justify-self: center; width: 4.6rem; height: 4.6rem; }
-.admin-login-lock {
-  position: absolute; right: -0.3rem; bottom: -0.3rem;
-  width: 1.9rem; height: 1.9rem; border-radius: 50%;
-  background: var(--accent-bright); border: 2px solid var(--raised);
-  display: grid; place-items: center; font-size: 0.9rem;
-}
-.admin-pass-wrap { position: relative; display: block; }
-.admin-pass-wrap input { width: 100%; padding-right: 2.8rem; }
-.admin-login .admin-pass-wrap button {
-  position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%);
-  margin: 0; padding: 0.35rem 0.5rem; width: auto;
-  background: transparent; border: none; color: var(--ink-soft);
-  font-size: 1rem; line-height: 1; cursor: pointer;
-}
-.admin-login .admin-pass-wrap button[aria-pressed="true"] { color: var(--accent); }
-.admin-login-note { margin: 0; text-align: center; font-size: 0.82rem; min-height: 1.2em; color: var(--ink-soft); }
-.admin-login-note.is-error { color: #C0392B; font-weight: 600; }
-.admin-field { display: grid; gap: 0.4rem; }
-.admin-field span { font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
-.admin-login input {
-  padding: 0.7rem 0.85rem; border: 1.5px solid var(--line);
-  font: inherit; background: var(--ground); color: var(--ink);
-}
-.admin-login input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.admin-login button {
-  padding: 0.8rem; margin-top: 0.3rem; background: var(--accent); color: var(--raised);
-  border: none; font-weight: 700; cursor: pointer; font-size: 1rem;
-}
-@media (hover: hover) { .admin-login button:hover { filter: brightness(1.07); } }
-.admin-calendar { display: grid; gap: 1rem; }
-.admin-calendar-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; }
-.admin-calendar-day { padding: 1rem; border: 1px solid var(--line); text-align: center; background: var(--raised); cursor: pointer; }
-.admin-calendar-day.has-coffee { background: var(--accent-bright); color: #2E2015; border-color: var(--accent); }
-.admin-calendar-day.disabled { opacity: 0.5; cursor: not-allowed; }
+.footer-copy a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (prefers-reduced-motion: no-preference) {
   a, button { transition: color .2s, background-color .2s, box-shadow .2s; }
@@ -591,6 +535,7 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
 </header>
 
 <main id="top">
+  <p class="shop-note" id="shop-note" role="status" hidden></p>
   <section class="hero" aria-label="BuhuBakery">
     <div class="wrap">
       <p data-en="Handmade cookies from Dübendorf near Zurich">Handgmachti Cookies us Dübendorf bi Züri</p>
@@ -651,9 +596,15 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
             <div class="choices" role="group" aria-labelledby="h-pack" id="pack-buttons"></div>
             <label class="switch"><input type="checkbox" role="switch" id="wrap"><span><strong data-en="Every cookie packed beautifully">Jede Cookie einzeln schön verpackt</strong><small id="wrap-price"></small></span></label>
             <ul id="summary-list"></ul>
-            <label class="note"><span id="note-label"></span><textarea id="order-note" rows="2"></textarea></label>
+            <label class="note"><span id="note-label"></span><textarea id="order-note" rows="2" maxlength="1000"></textarea></label>
+            <div class="who">
+              <label class="note"><span data-en="Your name">Din Name</span><input id="cust-name" autocomplete="name" maxlength="100" required></label>
+              <label class="note"><span data-en="Phone or email">Handynummere oder E-Mail</span><input id="cust-contact" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="150" required></label>
+            </div>
+            <p class="small" data-en="I save these only so I can handle your order.">Die Aagabe speicher ich nur für dini Bstellig.</p>
             <button class="quiet" id="add-box-btn" type="button" data-en="+ Add another bag">+ No e Tüte drzue</button>
             <div id="sent-help" hidden>
+              <p id="saved-text"></p>
               <p class="small" data-en="No email window? Copy the text and send it to &lt;strong&gt;bestellung@buhubakery.ch&lt;/strong&gt;.">Isch kei Mail ufgange? Kopier de Text und schick en a <strong>bestellung@buhubakery.ch</strong>.</p>
               <button class="quiet" id="copy-order" type="button" data-en="Copy text">Text kopiere</button>
             </div>
@@ -663,7 +614,7 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
             <button type="button" class="quiet" id="step-back" data-en="Back">Zrugg</button>
             <span id="order-total"></span>
             <button type="button" class="btn btn-primary" id="step-next" data-en="Next">Wiiter</button>
-            <a class="btn btn-primary" id="order-btn" href="#" hidden data-en="Send request">Aafrag schicke</a>
+            <button type="button" class="btn btn-primary" id="order-btn" hidden></button>
           </div>
         </div>
       </div>
@@ -674,7 +625,7 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
     <div class="wrap">
       <h2 data-en="How it works">So gaht’s</h2>
       <ol class="flow">
-        <li><b aria-hidden="true">1</b><h3 data-en="Order">Bstelle</h3><p data-en="Build your bag and send me the request. At least 2 days ahead, so everything is freshly baked.">Stell dini Tüte zäme und schick mer d’Aafrag. Mindeschtens 2 Täg im Vorus, so isch alles frisch bache.</p></li>
+        <li><b aria-hidden="true">1</b><h3 data-en="Order">Bstelle</h3><p data-en="Build your bag and send me the request. At least &lt;span data-lead&gt;2 days&lt;/span&gt; ahead, so everything is freshly baked.">Stell dini Tüte zäme und schick mer d’Aafrag. Mindeschtens <span data-lead>2 Täg</span> im Vorus, so isch alles frisch bache.</p></li>
         <li><b aria-hidden="true">2</b><h3 data-en="Confirmation">Bstätigung</h3><p data-en="I’ll write back. The email has the exact address and the TWINT number.">Ich schriib der zrugg. I de Mail staht di genau Adress und d’Nummere für TWINT.</p></li>
         <li><b aria-hidden="true">3</b><h3 data-en="Pay">Zahle</h3><p data-en="By TWINT, before pickup.">Per TWINT, vor de Abholig.</p></li>
         <li><b aria-hidden="true">4</b><h3 data-en="Pick up">Abhole</h3><p data-en="At my place in Dübendorf, any day. On Sundays there’s coffee to go.">Bi mir z’Dübendorf, a jedem Tag. Am Sunntig gits Kafi zum Mitnäh.</p></li>
@@ -752,7 +703,7 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
     <div>
       <strong data-en="Pickup">Abholig</strong>
       <span>Dübendorf</span>
-      <span data-en="at least 2 days ahead">mindeschtens 2 Täg im Vorus</span>
+      <span data-en="at least &lt;span data-lead&gt;2 days&lt;/span&gt; ahead">mindeschtens <span data-lead>2 Täg</span> im Vorus</span>
       <a href="/cookies-bestellen/" data-en="Flavours &amp;amp; prices (German)">Sorte &amp; Priis</a>
       <a href="/dessert-zuerich/" data-en="Dessert to pick up (German)">Dessert zum Abhole</a>
     </div>
@@ -765,127 +716,48 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
   </div>
   <div class="wrap footer-copy">
     <span data-en="© 2026 BuhuBakery, baked with love in Dübendorf">© 2026 BuhuBakery – mit Liebi bache z’Dübendorf</span>
-    <button id="admin-toggle" aria-label="Admin-Panel öffne">Admin</button>
+    <a href="/admin/" rel="nofollow">Admin</a>
   </div>
 </footer>
 
-<div id="admin-modal" class="admin-modal" role="dialog" aria-modal="true" aria-label="Admin-Panel">
-  <div class="admin-modal-header">
-    <h2>Admin-Panel – Kafi-Täg</h2>
-    <button class="admin-modal-close" aria-label="Schliesse Admin-Panel">×</button>
-  </div>
-  <div class="admin-modal-content">
-    <div id="admin-login" class="admin-login-wrap" style="display:block;">
-      <form class="admin-login" id="admin-login-form" autocomplete="off">
-        <div class="admin-login-badge" aria-hidden="true">
-          <span class="art chef" aria-hidden="true"></span>
-          <span class="admin-login-lock">🔒</span>
-        </div>
-        <h3>Bakery-Verwaltig</h3>
-        <p class="admin-login-sub">Da chasch d'Kafi-Täg und «Bald neu» iistelle.</p>
-        <label class="admin-field">
-          <span>Benutzername</span>
-          <input type="text" id="admin-user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
-        </label>
-        <label class="admin-field">
-          <span>Passwort</span>
-          <span class="admin-pass-wrap">
-            <input type="password" id="admin-pass" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
-            <button type="button" id="admin-pass-toggle" aria-label="Passwort zeige" aria-pressed="false">👁</button>
-          </span>
-        </label>
-        <button id="admin-login-btn" type="submit">Aamälde</button>
-        <p id="admin-hint" class="admin-login-note" role="status"></p>
-      </form>
-    </div>
-    <div id="admin-content" style="display:none;">
-      <h3>Nächsti 4 Wuche – Weli Täg het Kafi?</h3>
-      <p style="color:var(--ink-soft);font-size:0.9rem;">Klick uf en Tag zum Kafi iiträge oder usenäh. D'Änderig speicheret automatisch.</p>
-      <div class="admin-calendar" id="admin-calendar"></div>
-
-      <h3 style="margin-top:1.8rem;">Bald neu 🔜</h3>
-      <p style="color:var(--ink-soft);font-size:0.9rem;">Ein Cookie pro Zile. Erschiint under de Cookies. Läär lah = nüt aazeige.</p>
-      <textarea id="admin-comingsoon" rows="4" placeholder="z.B. Toblerone Brownie" style="width:100%;max-width:26rem;padding:0.7rem;border:1.5px solid var(--line);background:var(--ground);color:var(--ink);font:inherit;resize:vertical;"></textarea>
-      <div><button id="admin-comingsoon-save" style="margin-top:0.6rem;background:var(--accent);color:var(--raised);padding:0.55rem 1.1rem;border:none;font-weight:700;cursor:pointer;">Speichere</button> <span id="admin-comingsoon-msg" style="color:var(--ink-soft);font-size:0.85rem;"></span></div>
-
-      <button id="admin-logout-btn" style="margin-top:2rem;background:var(--line);color:var(--ink);padding:0.6rem 1.2rem;border:none;cursor:pointer;">Abmälde</button>
-    </div>
-  </div>
-</div>
-
+<script src="shop-daten.js"></script>
 <script>
 /* ==========================================================================
    BuhuBakery – Konfiguration
    Hier kann alles Wichtige angepasst werden, ohne den Rest zu verstehen.
    ========================================================================== */
 const CONFIG = {
-  // Wochentage mit "Pick up & Coffee to go": 0=So, 1=Mo, 2=Di, 3=Mi, 4=Do, 5=Fr, 6=Sa
-  // Sunntig isch fix. Wiiteri Täg chöi im Admin-Panel pro Datum aachlickt werde.
-  coffeeDays: [0],
   orderEmail: "bestellung@buhubakery.ch",
   currency: "CHF",
-  // "Bald neu"-Cookies (zeigt's uf de Startsite; über s'Admin-Panel apassbar)
-  comingSoon: ["Toblerone Brownie"],
-  // Globale Selbstbedienig (Supabase). Läär = nur lokal (pro Gerät).
-  // Sobald url + anonKey iträit sind, sind Admin-Änderige für ALLI Chunde sichtbar.
-  supabase: { url: "", anonKey: "" },
 };
 
-/* --- Globale Selbstbedienig via Supabase (optional, nur fetch) ------------- */
-const SB = (CONFIG.supabase && CONFIG.supabase.url) ? CONFIG.supabase : null;
-let adminPw = null; // im Arbeitsspeicher, sobald Admin iiglogged
-const sbHeaders = () => ({ "apikey": SB.anonKey, "Authorization": "Bearer " + SB.anonKey, "Content-Type": "application/json" });
-
-function applyRemoteData(d) {
-  if (!d) return;
-  if (d.coffeeDays !== undefined) localStorage.setItem("buhu_coffeeDays", JSON.stringify(d.coffeeDays));
-  if (d.comingSoon !== undefined) localStorage.setItem("buhu_comingSoon", JSON.stringify(d.comingSoon));
-}
-function collectAdminState() {
-  return {
-    coffeeDays: JSON.parse(localStorage.getItem("buhu_coffeeDays") || "{}"),
-    comingSoon: getComingSoon(),
-  };
-}
-async function loadRemoteState() {
-  if (!SB) return false;
+/* --- Verbindig zum Admin vo de Laura (/admin/) -------------------------------
+   Kaländer, uusverchaufti Sorte, Pause und «Bald neu» chömed us de Datebank (Adrässe: shop-daten.js).
+   Gaht d'Verbindig nöd, gälted die Wärt da, und d'Bstellig chunt wie früehner nur per Mail. */
+let shop = { week: ["coffee", "open", "open", "open", "open", "open", "open"], days: {}, leadDays: 2, paused: false, pausedText: "", soldOut: [], comingSoon: ["Toblerone Brownie"] };
+const DB = typeof SHOP_DB !== "undefined" && SHOP_DB.url ? SHOP_DB : null;
+const dbFetch = (path, body) => fetch(DB.url + "/rest/v1/" + path, {
+  method: body ? "POST" : "GET", headers: { apikey: DB.key, "Content-Type": "application/json" },
+  body: body && JSON.stringify(body), cache: "no-store", signal: AbortSignal.timeout(9000),
+});
+async function loadSettings() {
+  if (!DB) return;
   try {
-    const res = await fetch(`${SB.url}/rest/v1/site_state?id=eq.1&select=data`, { headers: sbHeaders() });
-    if (!res.ok) return false;
-    const rows = await res.json();
-    if (rows[0] && rows[0].data) { applyRemoteData(rows[0].data); return true; }
-  } catch (e) { /* offline: lokal witerläbe */ }
-  return false;
+    const res = await dbFetch("shop_settings?id=eq.1&select=data");
+    if (res.ok) shop = { ...shop, ...(await res.json())[0].data };
+  } catch (e) { return; }
+  // Was nüm gaht, flügt use
+  COOKIES.filter((c) => soldOut(c.id)).forEach((c) => VARIANTS.forEach((v) => { delete state.items[keyOf(c.id, v.id)]; }));
+  if (state.pickupDate && !canPickUp(state.pickupDate)) state.pickupDate = null;
+  renderPosters(); renderComingSoon(); render();
 }
-async function saveRemoteState() {
-  if (!SB || !adminPw) return;
+/* Schickt d'Bstellig a d'Datebank. Git { id }, { refused } oder {} zrugg, wenn d'Verbindig nöd gaht. */
+async function placeOrder(order) {
+  if (!DB) return {};
   try {
-    await fetch(`${SB.url}/rest/v1/rpc/admin_save`, {
-      method: "POST", headers: sbHeaders(),
-      body: JSON.stringify({ pw: adminPw, new_data: collectAdminState() }),
-    });
-  } catch (e) { /* egal, lokal isch scho gspeicheret */ }
-}
-/* SHA-256 vom Passwort. Im Code staht nur de Hash, nöd s'Passwort sälber.
-   Zum es neus setze: buhuHash("nöis Passwort") i de Browser-Konsole ufrüefe
-   und de usgäbeni Wärt bi ADMIN_CREDS.passHash iitrage. */
-async function buhuHash(text) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-async function verifyAdminPw(user, pass) {
-  if (user.toLowerCase() !== ADMIN_CREDS.user) return false;
-  if (!SB) {
-    // Lokal ohni Supabase: Hash-Vergliich. Bremst s'Uspröbiere es bitzli ab.
-    await new Promise((r) => setTimeout(r, 400));
-    try { return (await buhuHash(pass)) === ADMIN_CREDS.passHash; } catch (e) { return false; }
-  }
-  try {
-    const res = await fetch(`${SB.url}/rest/v1/rpc/admin_check`, {
-      method: "POST", headers: sbHeaders(), body: JSON.stringify({ pw: pass }),
-    });
-    return res.ok && (await res.json()) === true;
-  } catch (e) { return false; }
+    const res = await dbFetch("rpc/shop_place_order", order), answer = await res.json();
+    return res.ok ? { id: answer } : ["shop_paused", "bad_date", "day_closed"].includes(answer.message) ? { refused: answer.message } : {};
+  } catch (e) { return {}; }
 }
 
 /* --- Sprach ------------------------------------------------------------------
@@ -994,12 +866,12 @@ function dateKey(date) {
   const two = n => String(n).padStart(2, "0");
   return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
 }
-function isCoffeeDay(date) {
-  if (!date) { if (!state.pickupDate) return false; date = new Date(state.pickupDate + "T00:00:00"); }
-  const dateStr = dateKey(date);
-  const adminDays = JSON.parse(localStorage.getItem("buhu_coffeeDays") || "{}");
-  return adminDays[dateStr] !== undefined ? adminDays[dateStr] : CONFIG.coffeeDays.includes(date.getDay());
-}
+/* Was gilt a dem Tag: "open", "coffee" oder "closed" */
+const dayState = (dateStr) => shop.days[dateStr] ?? shop.week[new Date(dateStr + "T00:00:00").getDay()];
+const isCoffeeDay = (dateStr = state.pickupDate) => Boolean(dateStr) && dayState(dateStr) === "coffee";
+const canPickUp = (dateStr) => dateStr >= dateKey(dayFromToday(shop.leadDays)) && dayState(dateStr) !== "closed";
+const soldOut = (id) => shop.soldOut.includes(id);
+const leadText = () => t(shop.leadDays === 1 ? "1 Tag" : `${shop.leadDays} Täg`, shop.leadDays === 1 ? "1 day" : `${shop.leadDays} days`);
 const totalCookies = (items = state.items) => Object.values(items).reduce((a, b) => a + b, 0);
 const totalCoffees = () => Object.values(state.coffees).reduce((a, b) => a + b, 0);
 /* Bi de chlinste Cookies ("Ein Biss", 15 g) passt überall eine meh i d'Tüte. */
@@ -1031,13 +903,8 @@ function art(id) {
 
 /* --- Bald-neu-Band --------------------------------------------------------- */
 
-function getComingSoon() {
-  const stored = localStorage.getItem("buhu_comingSoon");
-  if (stored !== null) { try { return JSON.parse(stored); } catch (e) { /* egal */ } }
-  return CONFIG.comingSoon || [];
-}
 function renderComingSoon() {
-  const items = getComingSoon().map((s) => String(s).trim()).filter(Boolean);
+  const items = shop.comingSoon.map((s) => String(s).trim()).filter(Boolean);
   const el = document.getElementById("coming-soon");
   el.hidden = !items.length;
   el.innerHTML = `<strong>${t("Bald neu", "Coming soon")}:</strong> ${items.map((t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;")).join(", ")}`;
@@ -1050,7 +917,12 @@ const isFull = () => Boolean(state.size) && totalCookies() >= capacity();
 let sizePicked = false;   // für de Kommentar vom Buhu
 let autoSize = true;      // d’Tüte wachst mit, bis öpper d’Aazahl sälber wählt
 let nudge = "";           // Hiiwiis, wenn öpper z'früeh uf «Wiiter» tippt
-let sent = false;
+let order = {};            // die aktuell Bstellig, so wie si i d'Datebank chunt
+let saved = null;          // die letscht gschickt Bstellig: { key, id }
+let sending = false;
+const orderKey = () => JSON.stringify([order, $("cust-name").value, $("cust-contact").value, $("order-note").value]);
+const isSent = () => Boolean(saved) && saved.key === orderKey();
+const pauseText = () => [t("De Shop macht grad Pause.", "The shop is taking a break right now."), shop.pausedText].filter(Boolean).join(" ");
 
 /* Was fählt no? Läär = Schritt isch fertig. */
 function missing(step) {
@@ -1060,12 +932,18 @@ function missing(step) {
       : t(`Es hät no Platz für ${left} Cookies. Söll ich mische?`, `There’s room for ${left} more cookies. Shall I mix?`);
   }
   if (step === 1 && !state.pickupDate && !state.otherDay) return t("Wähl zerscht en Tag im Kalender.", "Pick a day in the calendar first.");
+  if (step === 2) {
+    if (shop.paused) return pauseText();
+    if (state.otherDay && !$("order-note").value.trim()) return t("Schriib mer no, welles Datum dir passt.", "Please tell me which date suits you.");
+    if (!$("cust-name").value.trim()) return t("Wie heissisch du?", "What’s your name?");
+    if (!/\S+@\S+\.\S+/.test($("cust-contact").value) && $("cust-contact").value.replace(/\D/g, "").length < 9) return t("Wie chan ich dich erreiche? Gib mer dini Handynummere oder E-Mail.", "How can I reach you? Please give me your phone number or email.");
+  }
   return "";
 }
 function goStep(step) {
   if (step === state.step) { render(); return; }
   state.step = step;
-  nudge = ""; sent = false;
+  nudge = "";
   render();
   $("step-title").focus({ preventScroll: true });
   // D'Siite bewegt sich nur, wenn mer d'Frag susch nöd ganz gsächt. Obe söll immer de Titel sii.
@@ -1118,8 +996,10 @@ const countOf = (cid) => VARIANTS.reduce((n, v) => n + (state.items[keyOf(cid, v
 function fillUp() {
   parked = [];
   let last = null;
+  const there = COOKIES.filter((c) => !soldOut(c.id));
+  if (!there.length) return null;
   while (!isFull()) {
-    const c = COOKIES.reduce((a, b) => (countOf(b.id) < countOf(a.id) ? b : a));
+    const c = there.reduce((a, b) => (countOf(b.id) < countOf(a.id) ? b : a));
     const k = keyOf(c.id, variantOf(c));
     state.items[k] = (state.items[k] || 0) + 1;
     last = k;
@@ -1142,7 +1022,7 @@ const photo = (id) => `<img src="assets/cookies/${PHOTO[id]}.webp" alt="" width=
 const POSTER = { oreo: ["#f1e6d6", "#2a1710"], lotus: ["#8a3b12", "#fff"], ovoclassic: ["#f6c9a0", "#2a1710"], ovonoir: ["#e9dccb", "#2a1710"], cinnamon: ["#4a2315", "#fff"] };
 const renderPosters = () => { $("sorten-grid").innerHTML = COOKIES.map((c) => `<li style="--c:${POSTER[c.id][0]};--t:${POSTER[c.id][1]}">${photo(c.id)}<h3>${c.name}</h3><p>${t(c.note, c.en.note)}</p>
   <small>${t("Mit", "With")} ${allergensOf(c)}${c.allergenFrom ? " " + t(c.allergenFrom, c.en.from) : ""}.${c.mayContain ? t(` Cha ${c.mayContain} enthalte.`, ` May contain ${c.en.may}.`) : ""}</small>
-  <button type="button" class="btn" data-add="${c.id}" aria-label="${t("Zur Tüte", "Add to bag")}: ${c.name}">${t("Zur Tüte", "Add to bag")}</button></li>`).join(""); };
+  ${soldOut(c.id) ? `<strong class="sold-out">${t("Grad uusverchauft", "Sold out right now")}</strong>` : `<button type="button" class="btn" data-add="${c.id}" aria-label="${t("Zur Tüte", "Add to bag")}: ${c.name}">${t("Zur Tüte", "Add to bag")}</button>`}</li>`).join(""); };
 $("sorten-grid").addEventListener("click", (e) => {
   const b = e.target.closest("[data-add]");
   if (!b) return;
@@ -1192,7 +1072,6 @@ $("slots").addEventListener("click", (e) => {
 });
 
 /* Schritt 2: drü Wuche ab Mäntig, z'früehi Täg sind gsperrt */
-const LEAD_DAYS = 2;   // mindeschtens so vill Täg im Vorus bstelle
 const weekdays = () => t(["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
 function formatPickupDate(dateStr) {
   const d = new Date(dateStr + "T00:00:00");
@@ -1203,15 +1082,14 @@ function dayFromToday(n) {
   return new Date(y, m - 1, d + n);
 }
 function renderPickupCalendar() {
-  const first = dateKey(dayFromToday(LEAD_DAYS));
-  const back = (dayFromToday(LEAD_DAYS).getDay() + 6) % 7;   // zrugg bis zum Mäntig
+  const back = (dayFromToday(shop.leadDays).getDay() + 6) % 7;   // zrugg bis zum Mäntig
   let html = "<div class='pickup-calendar-week' aria-hidden='true'>" +
     [...weekdays().slice(1), weekdays()[0]].map((d) => `<span class="pickup-dow">${d}</span>`).join("") + "</div>";
   for (let w = 0; w < 3; w++) {
     html += "<div class='pickup-calendar-week'>";
     for (let d = 0; d < 7; d++) {
-      const date = dayFromToday(LEAD_DAYS - back + w * 7 + d), dateStr = dateKey(date);
-      const free = dateStr >= first, coffee = free && isCoffeeDay(date);
+      const date = dayFromToday(shop.leadDays - back + w * 7 + d), dateStr = dateKey(date);
+      const free = canPickUp(dateStr), coffee = free && isCoffeeDay(dateStr);
       html += `<button type="button" class="pickup-day" data-date="${dateStr}" aria-pressed="${state.pickupDate === dateStr}"` +
         ` aria-label="${formatPickupDate(dateStr)}${coffee ? t(", mit Kafi", ", with coffee") : ""}"${free ? "" : " disabled"}>` +
         `${date.getDate()}.${date.getMonth() + 1}.${coffee ? `<span class="cup">☕</span>` : ""}</button>`;
@@ -1346,11 +1224,42 @@ $("summary-list").addEventListener("click", (e) => {
 let orderBody = "";
 const mailText = () => {
   const note = $("order-note").value.trim();
-  return orderBody + (note ? `${t("Bemerkig", "Note")}: ${note}\n` : "") + t("Name: \n\nMerci & en Gruess!", "Name: \n\nThank you and best wishes!");
+  return orderBody + (note ? `${t("Bemerkig", "Note")}: ${note}\n` : "") + `Name: ${$("cust-name").value.trim()}\n${t("Kontakt", "Contact")}: ${$("cust-contact").value.trim()}\n\n` + t("Merci & en Gruess!", "Thank you and best wishes!");
 };
-function syncMail() {
-  $("order-btn").href = `mailto:${CONFIG.orderEmail}?subject=${encodeURIComponent(t("Cookie-Tüte Aafrag – BuhuBakery", "Cookie bag request – BuhuBakery"))}&body=${encodeURIComponent(mailText())}`;
-}
+const mailLink = () => `mailto:${CONFIG.orderEmail}?subject=${encodeURIComponent((saved?.id ? t(`Bstellig ${saved.id}`, `Order ${saved.id}`) : t("Cookie-Tüte Aafrag", "Cookie bag request")) + " – BuhuBakery")}&body=${encodeURIComponent(mailText())}`;
+["order-note", "cust-name", "cust-contact"].forEach((id) => $(id).addEventListener("input", () => {
+  if (nudge || $("sent-help").hidden === isSent()) { nudge = ""; render(); }
+}));
+$("order-btn").addEventListener("click", async () => {
+  if (sending) return;
+  nudge = missing(2);
+  if (nudge) {
+    render();
+    const empty = shop.paused ? null : state.otherDay && !$("order-note").value.trim() ? "order-note" : !$("cust-name").value.trim() ? "cust-name" : "cust-contact";
+    if (empty) $(empty).focus();
+    return;
+  }
+  if (!isSent() || !saved.id) {
+    const key = orderKey();
+    sending = true; render();
+    const answer = await placeOrder({
+      p_name: $("cust-name").value.trim(), p_contact: $("cust-contact").value.trim(), p_note: $("order-note").value.trim(),
+      p_pickup: state.pickupDate, p_items: { ...order.items, lang }, p_total: order.total,
+    });
+    sending = false;
+    if (answer.refused) {
+      await loadSettings();
+      if (!shop.paused) { state.pickupDate = null; goStep(1); nudge = t("Dä Tag gaht leider nüm. Wähl bitte en andere.", "That day is no longer possible. Please pick another one."); }
+      else nudge = pauseText();
+      render();
+      return;
+    }
+    saved = { key, id: answer.id };
+  }
+  render();
+  $("sent-help").scrollIntoView({ block: "center" });
+  location.href = mailLink();
+});
 /* Meh als 12: kei Priis, defür e vorbereiteti Mail mit em, wo scho gwählt isch. */
 function requestMail() {
   const g = cookieSizeOf(state.cookieSize), picked = COOKIES.filter((c) => countOf(c.id)).map((c) => c.name).join(", ");
@@ -1362,8 +1271,6 @@ $("more-link").addEventListener("click", () => {
   nudge = t(`Gärn! Kei Mail ufgange? ${CONFIG.orderEmail}`, `Gladly! No email window? ${CONFIG.orderEmail}`);
   render();
 });
-$("order-note").addEventListener("input", syncMail);
-$("order-btn").addEventListener("click", () => { sent = true; render(); });
 $("copy-order").addEventListener("click", async (e) => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText(mailText()); b.textContent = t("Kopiert ✓", "Copied ✓"); }
@@ -1389,6 +1296,16 @@ function render() {
   const packPrice = allBags.length ? packaging().surcharge(cookies) : 0;
   const wrapPrice = state.wrap ? cookies * WRAP.price : 0;
   const total = allBags.reduce((sum, b) => sum + b.price, 0) + coffees.reduce((sum, k) => sum + k.price * state.coffees[k.id], 0) + packPrice + wrapPrice;
+  // Für d'Laura immer Züridütsch, egal weli Sprach d'Chundin gwählt het
+  order = { total, items: {
+    bags: allBags.map((b) => ({ size: cookieSizeOf(b.cookieSize).name, price: b.price,
+      lines: COOKIES.flatMap((c) => VARIANTS.map((v) => ({ name: c.name, melt: v.id === "melt", n: b.items[keyOf(c.id, v.id)] || 0 }))).filter((l) => l.n) })),
+    extras: [
+      ...coffees.map((k) => ({ text: `${state.coffees[k.id]}× ${k.name}`, price: k.price * state.coffees[k.id] })),
+      ...(coffees.length ? [{ text: state.ownCup ? "Eigene Becher" : "Einweg-Becher" }] : []),
+      { text: packaging().label, price: packPrice },
+      ...(wrapPrice ? [{ text: "Jede Cookie einzeln schön verpackt", price: wrapPrice }] : []),
+    ] } };
 
   document.querySelectorAll(".step").forEach((el) => { el.hidden = Number(el.dataset.step) !== state.step; });
   $("step-title").textContent = t(STEPS[state.step][1], STEPS[state.step][3]);
@@ -1411,7 +1328,9 @@ function render() {
   $("wrap-price").textContent = t(`jede i sim eigete schöne Säckli, + ${chf(WRAP.price)} pro Cookie`, `each in its own pretty bag, + ${chf(WRAP.price)} per cookie`);
   $("more-link").href = requestMail();
   COOKIES.forEach((c) => {
-    document.querySelector(`[data-pick="${c.id}"]`).disabled = isFull();
+    const b = document.querySelector(`[data-pick="${c.id}"]`);
+    b.disabled = isFull() || soldOut(c.id);
+    b.lastChild.textContent = soldOut(c.id) ? t("Uusverchauft", "Sold out") : c.short;
   });
 
   $("other-day").setAttribute("aria-pressed", String(state.otherDay));
@@ -1426,7 +1345,15 @@ function render() {
     b.querySelector(".price").textContent = extra ? `+ ${chf(extra)}` : t("inbegriffe", "included");
   });
   $("note-label").textContent = state.otherDay ? t("Welles Datum wettsch?", "Which date would you like?") : t("Wettsch mer no öppis säge?", "Anything else you’d like to tell me?");
+  const sent = isSent();
   $("sent-help").hidden = !sent;
+  $("saved-text").innerHTML = sent && saved.id ? t(`<strong>Dini Bstellig isch gspeicheret, Nummere ${Number(saved.id)}.</strong> Schick mer bitte no d’Mail, denn gsehn ich si sofort.`, `<strong>Your order is saved, number ${Number(saved.id)}.</strong> Please also send the email, so I see it right away.`)
+    : t("<strong>Schick mer bitte no d’Mail ab.</strong> Erscht denn chunt dini Bstellig aa.", "<strong>Please send the email now.</strong> Your order only reaches me that way.");
+  $("order-btn").textContent = sending ? t("Wird gschickt …", "Sending …") : sent ? t("Mail nomal ufmache", "Open email") : t("Aafrag schicke", "Send request");
+  $("order-btn").disabled = sending;
+  $("shop-note").hidden = !shop.paused;
+  $("shop-note").textContent = pauseText();
+  document.querySelectorAll("[data-lead]").forEach((el) => { el.textContent = leadText(); });
   $("order-total").textContent = total ? chf(total) : "";
   $("step-back").hidden = state.step === 0;
   $("step-next").hidden = state.step === 2;
@@ -1446,7 +1373,6 @@ function render() {
       t(`- Becher: ${state.ownCup ? "ich bring min eigene mit ♻️" : "Einweg bitte"}\n`, `- Cup: ${state.ownCup ? "I’ll bring my own ♻️" : "disposable, please"}\n`) : "") +
     `\n${t("Verpackig", "Packaging")}: ${packName()}${packPrice ? ` (+${chf(packPrice)})` : ""}, ${wrapPrice ? t(`jede Cookie einzeln schön verpackt (+${chf(wrapPrice)})`, `every cookie packed beautifully (+${chf(wrapPrice)})`) : t("jede Cookie einzeln iipackt", "every cookie wrapped individually")}\n` +
     `\nTotal: ${chf(total)}\n\n${t("Wunschtermin für d'Abholig", "Pickup day")}: ${state.pickupDate ? formatPickupDate(state.pickupDate) : t("es spöters Datum, gseh Bemerkig", "a later date, see note")}\n`;
-  syncMail();
   updateBuhu();
 
   if (spot >= 0) box.querySelectorAll("button, input, [tabindex]")[spot]?.focus({ preventScroll: true });
@@ -1480,10 +1406,10 @@ function updateBuhu() {
   } else if (state.step === 1) {
     const day = state.pickupDate && formatPickupDate(state.pickupDate);
     tip = state.otherDay ? t("Kei Problem. Schriib mer s’Datum im nächschte Schritt.", "No problem. Tell me the date in the next step.")
-      : !day ? t("Zwei Täg bruch ich zum Bache. Bi ☕ gits au Kafi.", "I need two days to bake. Days with ☕ have coffee too.")
+      : !day ? t(`${leadText()} bruch ich zum Bache. Bi ☕ gits au Kafi.`, `I need ${leadText()} to bake. Days with ☕ have coffee too.`)
       : isCoffeeDay() ? t(`${day}: da gits au Kafi. Wettsch eine?`, `${day}: there’s coffee too. Would you like one?`) : t(`${day} isch notiert.`, `${day} it is.`);
   } else {
-    tip = sent ? t("Merci! Schick d’Mail no ab, denn mäld ich mi.", "Thank you! Send the email and I’ll get back to you.") : t("Alles parat! Zahle tuesch erscht nach de Bstätigung.", "All set! You only pay after the confirmation.");
+    tip = isSent() ? (saved.id ? t(`Merci! Bstellig ${Number(saved.id)} isch gspeicheret. Schick no d’Mail ab, denn mäld ich mi.`, `Thank you! Order ${Number(saved.id)} is saved. Send the email too, and I’ll get back to you.`) : t("Merci! Schick d’Mail no ab, denn mäld ich mi.", "Thank you! Send the email and I’ll get back to you.")) : t("Alles parat! Zahle tuesch erscht nach de Bstätigung.", "All set! You only pay after the confirmation.");
   }
   if (nudge) tip = nudge;
   const hint = $("buhu-hint");
@@ -1549,154 +1475,9 @@ document.querySelector(".lang").addEventListener("click", (e) => {
   if (!b.offsetParent) document.querySelector('.lang [aria-pressed="false"]').focus();
 });
 
-/* --- Admin-Panel Logik ---------------------------------------------------- */
-/* Achtung: das isch e reini HTML-Site ohni Server. Dä Hash staht im Quälltext und
-   cha theoretisch knackt werde – es isch en Schutz gäge zuefälligs Ummeklicke, kei
-   echti Sicherheit. Für echte Schutz bruucht's de Supabase-Wäg (siehe CONFIG.sb). */
-const ADMIN_CREDS = {
-  user: "laura",
-  passHash: "e5e460cd6c9743a34b6ecf1fc792c2cef778b9e93c2efa2b32fe422c91db4c6a",
-};
-const adminStorage = {
-  getCoffeeDays() { return JSON.parse(localStorage.getItem("buhu_coffeeDays") || "{}"); },
-  setCoffeeDays(days) { localStorage.setItem("buhu_coffeeDays", JSON.stringify(days)); },
-  getSession() { return localStorage.getItem("buhu_adminSession"); },
-  setSession(token) { localStorage.setItem("buhu_adminSession", token); },
-  clearSession() { localStorage.removeItem("buhu_adminSession"); },
-};
-
-const adminPanel = {
-  modal: document.getElementById("admin-modal"),
-  toggle: document.getElementById("admin-toggle"),
-  loginDiv: document.getElementById("admin-login"),
-  contentDiv: document.getElementById("admin-content"),
-  userInput: document.getElementById("admin-user"),
-  passInput: document.getElementById("admin-pass"),
-  loginForm: document.getElementById("admin-login-form"),
-  logoutBtn: document.getElementById("admin-logout-btn"),
-  calendarDiv: document.getElementById("admin-calendar"),
-  csTextarea: document.getElementById("admin-comingsoon"),
-  csSaveBtn: document.getElementById("admin-comingsoon-save"),
-  csMsg: document.getElementById("admin-comingsoon-msg"),
-  closeBtn: document.querySelector(".admin-modal-close"),
-
-  isLoggedIn() { return !SB && !!adminStorage.getSession(); },
-
-  init() {
-    this.toggle.addEventListener("click", () => this.openModal());
-    this.closeBtn.addEventListener("click", () => this.closeModal());
-    this.modal.addEventListener("click", (e) => { if (e.target === this.modal) this.closeModal(); });
-    this.modal.addEventListener("keydown", (e) => { if (e.key === "Escape") this.closeModal(); });
-    this.loginForm.addEventListener("submit", (e) => { e.preventDefault(); this.login(); });
-    this.logoutBtn.addEventListener("click", () => this.logout());
-    this.csSaveBtn.addEventListener("click", () => this.saveComingSoon());
-
-    // Passwort-Sichtbarkeit
-    const eye = document.getElementById("admin-pass-toggle");
-    if (eye) eye.addEventListener("click", () => {
-      const show = this.passInput.type === "password";
-      this.passInput.type = show ? "text" : "password";
-      eye.setAttribute("aria-pressed", String(show));
-      eye.setAttribute("aria-label", show ? "Passwort verstecke" : "Passwort zeige");
-    });
-
-    if (this.isLoggedIn()) this.showContent();
-    else this.showLogin();
-  },
-
-  saveComingSoon() {
-    const items = this.csTextarea.value.split("\n").map((s) => s.trim()).filter(Boolean);
-    localStorage.setItem("buhu_comingSoon", JSON.stringify(items));
-    renderComingSoon();
-    saveRemoteState();
-    this.csMsg.textContent = SB ? "✓ Gspeicheret – für alli sichtbar" : "✓ Gspeicheret";
-    setTimeout(() => { this.csMsg.textContent = ""; }, 2500);
-  },
-
-  openModal() { this.modal.classList.add("open"); document.body.style.overflow = "hidden"; (this.contentDiv.style.display === "none" ? this.userInput : this.closeBtn).focus(); },
-  closeModal() { this.modal.classList.remove("open"); document.body.style.overflow = ""; this.toggle.focus({ preventScroll: true }); },
-
-  async login() {
-    const user = this.userInput.value.trim().toLowerCase();
-    const pass = this.passInput.value.trim();
-    const btn = document.getElementById("admin-login-btn");
-    btn.disabled = true; btn.textContent = "Prüefe…";
-    const ok = await verifyAdminPw(user, pass);
-    btn.disabled = false; btn.textContent = "Aamälde";
-    const note = document.getElementById("admin-hint");
-    if (ok) {
-      adminPw = pass;
-      adminStorage.setSession("logged-in-" + Date.now());
-      if (note) { note.textContent = ""; note.classList.remove("is-error"); }
-      this.showContent();
-    } else {
-      // Bewusst ohni Hiiwiis, weles Fäld falsch isch
-      if (note) { note.textContent = "Stimmt nöd – probier's nomol."; note.classList.add("is-error"); }
-      this.passInput.value = "";
-      this.passInput.focus();
-    }
-  },
-
-  logout() {
-    adminStorage.clearSession();
-    this.userInput.value = "";
-    this.passInput.value = "";
-    this.showLogin();
-  },
-
-  showLogin() {
-    this.loginDiv.style.display = "block";
-    this.contentDiv.style.display = "none";
-  },
-
-  showContent() {
-    this.loginDiv.style.display = "none";
-    this.contentDiv.style.display = "block";
-    this.renderCalendar();
-    this.csTextarea.value = getComingSoon().join("\n");
-  },
-
-  renderCalendar() {
-    const coffeeDays = adminStorage.getCoffeeDays();
-    const today = new Date();
-    let html = "";
-    for (let w = 0; w < 4; w++) {
-      html += "<div class='admin-calendar-week'>";
-      for (let d = 0; d < 7; d++) {
-        const date = new Date(today);
-        date.setDate(today.getDate() + w * 7 + d);
-        const dateStr = dateKey(date);
-        const hasCoffee = isCoffeeDay(date);
-        const dayName = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][date.getDay()];
-        const dayNum = date.getDate();
-        html += `<button type='button' class='admin-calendar-day ${hasCoffee ? "has-coffee" : ""}' aria-pressed='${hasCoffee}' data-date='${dateStr}'>${dayName} ${dayNum}</button>`;
-      }
-      html += "</div>";
-    }
-    this.calendarDiv.innerHTML = html;
-    this.calendarDiv.querySelectorAll(".admin-calendar-day").forEach((el) => {
-      el.addEventListener("click", () => this.toggleCoffee(el.dataset.date));
-    });
-  },
-
-  toggleCoffee(dateStr) {
-    const coffeeDays = adminStorage.getCoffeeDays();
-    coffeeDays[dateStr] = !isCoffeeDay(new Date(dateStr + "T00:00:00"));
-    adminStorage.setCoffeeDays(coffeeDays);
-    saveRemoteState();
-    this.renderCalendar();
-    render(); // Aktualisiere auch die Hauptseite
-  },
-};
-
-adminPanel.init();
-
 setLang(lang);
 
-// Globale Daten vom Server hole (falls Supabase iigrichtet) und Site aktualisiere
-loadRemoteState().then((ok) => {
-  if (ok) { render(); renderComingSoon(); }
-});
+loadSettings();
 </script>
 
 </body>

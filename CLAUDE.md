@@ -294,14 +294,16 @@ Reihenfolge: Header → Hero (mit 3 Fakten + 2 CTAs) → Bald-neu-Band → **Sor
    Entscheid liegt beim User; nicht bei jeder Gelegenheit erneut aufbringen.
 3. **Domain: erledigt.** buhubakery.ch läuft über GitHub Pages, DNS bei GoDaddy zeigt korrekt.
 4. Fotos für Über-mich: **erledigt** – `assets/laura.jpg` ist eingebunden.
-5. Datenschutz-Seite fehlt noch (Impressum steht im Footer). Bestellung läuft per mailto, es werden keine Daten gespeichert.
+5. Datenschutz-Seite fehlt noch (Impressum steht im Footer). Bestellungen (Name, Kontakt) werden seit der Anbindung in Lauras Datenbank gespeichert.
 6. **Go-Live: ERLEDIGT (02.08.2026).** Die Site läuft live auf https://buhubakery.ch.
    Repo ist öffentlich, Pages-Source = "GitHub Actions", Custom Domain gesetzt,
    **Enforce HTTPS aktiv** (`https_enforced: true`, http → https 301). DNS bei GoDaddy zeigt korrekt.
    Deploy passiert automatisch bei jedem Push auf `main` – nichts mehr manuell nötig.
 
-## Admin für Laura (23.12.2026, noch nicht live)
-- `/admin/` (und `/login/`, leitet weiter) ist eine eigene Seite: Bestellungen, Kalender, Einstellungen. Anmeldung mit Passkey über Supabase.
-- `admin/daten.js` spricht mit der Datenbank, `admin/admin.js` zeichnet die Seite. `shop-daten.js` enthält Adresse und öffentlichen Schlüssel. Einrichtung und Rechte: `datenbank/README.md`, `datenbank/shop.sql`.
+## Admin für Laura (23.12.2026) – gilt vor älteren Angaben zu «kein Backend» und zum alten Admin-Panel
+- `/admin/` (und `/login/`, leitet weiter): Bestellungen, Kalender, Einstellungen. Anmeldung mit Passkey über Supabase (Lauras Konto, dieselbe Datenbank wie die Buchhaltung). Das alte Admin-Fenster in `index.html` samt Passwort-Hash ist weg.
+- `admin/daten.js` spricht mit der Datenbank, `admin/admin.js` zeichnet die Seite. `shop-daten.js` enthält Adresse und öffentlichen Schlüssel für Shop und Admin. Einrichtung und Rechte: `datenbank/README.md`, `datenbank/shop.sql`.
+- **Der Shop liest** Kalender, Vorlauf, Ausverkauftes, Pause und «Bald neu» aus der Datenbank (`shop`, `loadSettings`). Ohne Verbindung gelten die Werte in `index.html`; sie müssen gleich sein wie `DEFAULTS` in `admin/admin.js`.
+- **Bestellung:** Name und Kontakt sind Pflicht. «Aafrag schicke» speichert zuerst (`placeOrder`), dann öffnet sich die Mail. Die Mail bleibt, weil Laura sonst nichts von einer neuen Bestellung merkt, und als Ausweg, wenn die Datenbank nicht antwortet. Für Laura sind die Angaben immer auf Züridütsch.
 - Texte aus Bestellungen immer als reinen Text einsetzen (`el()`), nie mit `innerHTML`.
-- Offen: Shop (`index.html`) anschliessen, danach das alte Admin-Fenster samt Passwort-Hash dort entfernen.
+- Die Einstellungen kann jeder lesen: keine Adresse und keine TWINT-Nummer hineinschreiben.

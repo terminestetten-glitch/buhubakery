@@ -5,7 +5,7 @@ const DAYS = ["Sunntig", "Mäntig", "Ziischtig", "Mittwuch", "Dunnschtig", "Frii
 const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "Auguscht", "Septämber", "Oktober", "Novämber", "Dezämber"];
 const STATES = [["open", "Abhole"], ["coffee", "Mit Kafi"], ["closed", "Zue"]];
 const STATUS = { new: "Neu", confirmed: "Bstätigt", done: "Abgholt", cancelled: "Abgseit" };
-const DEFAULTS = { week: ["coffee", "open", "open", "open", "open", "open", "open"], days: {}, leadDays: 2, paused: false, pausedText: "", soldOut: [], comingSoon: ["Cinnamon Cookie Dreams", "Toblerone Brownie"] };
+const DEFAULTS = { week: ["coffee", "open", "open", "open", "open", "open", "open"], days: {}, leadDays: 2, paused: false, pausedText: "", soldOut: [], comingSoon: ["Toblerone Brownie"] };
 
 let settings = DEFAULTS, open = [], past = null, view = "open", month = null, picked = null;
 
