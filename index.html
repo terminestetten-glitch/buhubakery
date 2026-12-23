@@ -134,7 +134,7 @@ svg { max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 :is(a, button, input, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .wrap { width: min(84rem, 100% - var(--gutter) * 2); margin-inline: auto; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
 .hidden { display: none !important; }
 
 /* --- Kopfzeile ----------------------------------------------------------- */
@@ -175,6 +175,7 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
   display: inline-block; padding: .95rem 1.6rem; font-weight: 650; text-decoration: none; text-align: center;
   background: var(--accent); color: #fff; border: 0; transition: background-color .2s;
 }
+.btn[hidden] { display: none; }
 .btn:hover { background: var(--honey); color: var(--ink); }
 .btn[aria-disabled="true"], .btn[aria-disabled="true"]:hover { background: var(--wash); color: var(--ink-soft); }
 
@@ -196,15 +197,24 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 }
 
 /* --- Sorte: feuf Plakat, jedes i sinere Farb ----------------------------------- */
+.posters-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.5rem 1.1rem; }
+.posters-head p { margin: 0; }
 .posters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .posters li { display: flex; flex-direction: column; background: var(--c); color: var(--t, #111); padding: 1.5rem 1.3rem 1.4rem; overflow: hidden; }
 .posters img { display: block; width: 116%; max-width: none; height: auto; aspect-ratio: 1; margin: 0 0 1.5rem -8%; }
 .posters h3 { font-size: clamp(1.5rem, 2.1vw, 2.3rem); font-weight: 750; line-height: 1; letter-spacing: -.05em; }
 .posters p { margin: .8rem 0 .7rem; }
 .posters small { font-size: .85rem; line-height: 1.4; margin-bottom: 1.3rem; }
-.posters .btn { margin-top: auto; width: 100%; background: var(--t, #111); color: var(--c); padding-inline: .8rem; }
+.posters .pick { margin-top: auto; display: flex; gap: .4rem; }
+.posters .btn { flex: 1; background: var(--t, #111); color: var(--c); padding-inline: .8rem; }
+.posters .btn.less { flex: 0 0 3.2rem; padding-inline: 0; }
 .posters .btn:hover { background: var(--honey); color: #111; }
 .posters :focus-visible { outline-color: var(--t, #111); }
+/* D’Chnöpf sölled ohni Scrolle z’gseh sii, au wenn unde d’Ziile mit de Tüte staht. */
+@media (min-width: 64.01rem) {
+  .posters li { padding-top: .8rem; }
+  .posters img { width: clamp(9rem, 100svh - 36.5rem, 116%); margin: 0 0 .9rem 50%; translate: -50%; }
+}
 @media (max-width: 64rem) and (min-width: 40.01rem) {
   .posters { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .posters li { grid-column: span 2; }
@@ -218,11 +228,25 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
   .posters h3 { font-size: 1.7rem; align-self: end; }
   .posters p { margin: .5rem 0; font-size: .97rem; line-height: 1.4; }
   .posters small { margin: 0; align-self: start; }
-  .posters .btn { grid-column: 1 / -1; margin-top: 1rem; }
+  .posters .pick { grid-column: 1 / -1; margin-top: 1rem; }
 }
 .posters-foot { display: grid; gap: .8rem 2rem; padding-block: 1.3rem; }
 .posters-foot p { margin: 0; }
 @media (min-width: 52rem) { .posters-foot { grid-template-columns: 3fr 2fr; } }
+
+/* Fixi Ziile unde: wie voll isch d’Tüte? Verschwindet, sobald d’Tüte sälber z’gseh isch. */
+.bag-bar { position: fixed; inset: auto 0 0; z-index: 15; background: var(--honey); border-top: 2px solid var(--ink); padding: .7rem 0 calc(.7rem + env(safe-area-inset-bottom)); }
+.bag-bar[hidden] { display: none; }
+.bag-bar .wrap { display: flex; align-items: center; gap: 1.2rem; }
+.bag-bar p { margin: 0 auto 0 0; display: flex; align-items: baseline; gap: .9rem; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bag-bar b { font-size: 1.7rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.minis { display: flex; gap: .25rem; }
+.minis i { width: 2.4rem; aspect-ratio: 1; border: 2px dashed #1118; border-radius: 50%; }
+.minis img { width: 2.4rem; height: 2.4rem; }
+.bag-bar .btn:hover { background: #fff; }
+.has-bar { scroll-padding-bottom: 5.5rem; }
+.has-bar .site-footer { padding-bottom: 6.5rem; }
+@media (max-width: 52rem) { .minis { display: none; } }
 
 /* --- Sektione --------------------------------------------------------------- */
 .section { --pad: clamp(3.5rem, 8vw, 7.5rem); padding-block: var(--pad); scroll-margin-top: calc(1.5rem - var(--pad)); }
@@ -277,6 +301,8 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 .tray { background: var(--honey); }
 .slots { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: .7rem; margin: auto; width: 100%; }
 .slot { aspect-ratio: 1; border: 2px dashed #1118; border-radius: 50%; }
+a.slot { display: grid; place-items: center; font-size: 2rem; font-weight: 500; text-decoration: none; }
+a.slot:hover { background: #fff; border-style: solid; }
 button.slot { position: relative; display: grid; place-items: center; padding: 0; background: none; border-color: transparent; }
 button.slot img { width: calc(112% * var(--size)); max-width: none; height: auto; }
 button.slot:hover img { opacity: .75; }
@@ -306,7 +332,7 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
 }
 #cafe h2 { margin-bottom: 1.6rem; }
 @media (max-width: 40rem) { #cafe h2 { font-size: min(2.2rem, 8.2vw); margin-bottom: 1rem; } }
-.progress { list-style: none; margin: 0; padding: 0 0 1.4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.progress { list-style: none; margin: 0; padding: 0 0 1.4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
 .progress button { width: 100%; min-height: 44px; padding: .45rem 0 0; background: none; border: 0; border-top: 3px solid var(--line); text-align: left; font-size: .92rem; font-weight: 500; color: var(--ink-soft); }
 .progress button.done { border-color: var(--ink); color: var(--ink); }
 .progress button[aria-current] { border-color: var(--honey); border-top-width: 8px; padding-top: calc(.45rem - 5px); color: var(--ink); font-weight: 700; }
@@ -334,7 +360,6 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
 
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-row { display: flex; align-items: center; gap: .75rem; padding: .3rem 0; border-bottom: 1px solid var(--line); }
-.item-icon { width: 2.9rem; flex: none; }
 .item-info { flex: 1; min-width: 0; line-height: 1.3; }
 .item-info strong { display: block; font-size: .98rem; }
 .item-info small { color: var(--ink-soft); font-size: .79rem; }
@@ -415,7 +440,6 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
   .site-header .wrap { column-gap: .5rem; }
   .bag-link { padding-inline: .6rem; font-size: .88rem; }
   .item-row { gap: .45rem; }
-  .item-icon { width: 2.1rem; }
   .qty button { width: 38px; }
   .order-nav { gap: .5rem; }
   .order-nav .btn { min-width: 0; padding-inline: .7rem; font-size: .92rem; }
@@ -528,7 +552,7 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
       <a href="#ueber-mich">Über mich</a>
       <a href="#froege">Fröge</a>
     </nav>
-    <a class="bag-link" href="#cafe"><span id="bag-label">Bstelle</span></a>
+    <a class="bag-link" href="#sortiment"><span id="bag-label">Bstelle</span></a>
   </div>
 </header>
 
@@ -538,12 +562,15 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
       <p>Handgmachti Cookies us Dübendorf bi Züri</p>
       <h1><span>De Schreck</span> <span>isch nur,</span> <span>wenn’s kei</span> <span>meh het.</span></h1>
       <img src="assets/buhu-baker.webp" alt="De Buhu: e Biene im Geischterkostüm mit Chochmütze und Honiglöffel" width="1254" height="1254">
-      <a class="btn" href="#cafe">Jetzt bstelle</a>
+      <a class="btn" href="#sortiment">Jetzt bstelle</a>
     </div>
   </section>
 
-  <section id="sortiment" aria-label="Eusi Cookies">
-    <h2 class="sr">Cookies</h2>
+  <section id="sortiment" aria-labelledby="h-pick">
+    <div class="wrap posters-head">
+      <h2 id="h-pick">Wähl dini Cookies</h2>
+      <p>I e Tüte passed 4, 6 oder 12 Cookies. Drei Grössine, ab CHF 1.50 pro Cookie.</p>
+    </div>
     <ul class="posters" id="sorten-grid"></ul>
     <div class="wrap posters-foot">
       <p class="small" id="sortiment-allergy"></p>
@@ -576,18 +603,14 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
             <div class="choices" role="group" aria-labelledby="h-size" id="cookie-size-chips"></div>
             <h4 id="h-count">Aazahl Cookies</h4>
             <div class="choices" role="group" aria-labelledby="h-count" id="size-buttons"></div>
+            <label class="switch"><input type="checkbox" role="switch" id="melt"><span><strong>Mit Soft Melt Chärn</strong><small>flüssig i de Mitti, + CHF 0.50 pro Cookie</small></span></label>
           </div>
           <div class="step" data-step="1" hidden>
-            <ul class="item-list" id="cookie-list"></ul>
-            <label class="switch"><input type="checkbox" role="switch" id="melt"><span><strong>Mit Soft Melt Chärn</strong><small>flüssig i de Mitti, + CHF 0.50 pro Cookie</small></span></label>
-            <p class="small" id="allergy-note"></p>
-          </div>
-          <div class="step" data-step="2" hidden>
             <div class="pickup-calendar" id="pickup-calendar"></div>
             <button type="button" class="quiet" id="other-day" aria-pressed="false">Es spöters Datum</button>
             <div id="coffee-content"></div>
           </div>
-          <div class="step" data-step="3" hidden>
+          <div class="step" data-step="2" hidden>
             <h4 id="h-pack">Verpackig</h4>
             <div class="choices" role="group" aria-labelledby="h-pack" id="pack-buttons"></div>
             <ul id="summary-list"></ul>
@@ -667,13 +690,21 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
     <div class="wrap">
       <div>
         <h2>Drum bstell en jetzt, bevor de Kolleg de letscht wett.</h2>
-        <a class="btn" href="#cafe">Jetzt bstelle</a>
+        <a class="btn" href="#sortiment">Jetzt bstelle</a>
       </div>
       <img src="assets/cookies/lotus-biscoff-cookie.webp" alt="" loading="lazy" width="396" height="396">
     </div>
   </section>
 
 </main>
+
+<div class="bag-bar" id="bag-bar" role="region" aria-label="Dini Tüte" hidden>
+  <div class="wrap">
+    <span class="minis" id="bar-minis" aria-hidden="true"></span>
+    <p aria-live="polite"><b id="bar-count"></b><span id="bar-total"></span></p>
+    <a class="btn" href="#cafe">Zur Tüte</a>
+  </div>
+</div>
 
 <footer class="site-footer">
   <div class="wrap footer-cols">
@@ -861,11 +892,11 @@ const ALLERGY_GENERAL = "Alli Cookies enthalted Gluten, Eier und Milch. Bache wi
 const COOKIES = [
   // Achtung: d'interni id heisst us historische Gründ no "oreo".
   // S'Produkt sind aber Neo-Guetzli vo de Lidl – drum de Name "Neo Cookies".
-  { id: "oreo",       name: "Neo Cookies",        note: "Dunkle Schoggi-Cookie mit wiisser Schoggi-Drizzle & halbem Neo-Guetzli.", tip: "Dunkli Schoggi mit Neo-Guetzli.", allergens: ["Soja"], allergenFrom: "us de Neo-Guetzli" },
-  { id: "lotus",      name: "Lotus (Biscoff)",    note: "Goldige Cookie mit wiisse Schoggi-Stückli, Milchschoggi-Drizzle & Biscoff-Guetzli.", tip: "Mit Biscoff-Guetzli und wiisser Schoggi.", allergens: ["Soja"], allergenFrom: "us de Guetzli und de Schoggi", mayContain: "Nüss (i de wiisse Schoggi)" },
-  { id: "ovoclassic", name: "Ovomaltine Classic", note: "Milchschoggi-Cookie mit Ovi-Stück & Fleur de Sel.",                tip: "Milchschoggi, Ovi und Fleur de Sel.", allergens: ["Haselnuss", "Gerstemalz", "Soja"], allergenFrom: "us de Ovomaltine-Schoggi" },
-  { id: "ovonoir",    name: "Ovomaltine Noir",    note: "Dunkle Schoggi-Cookie mit Ovi-Stück & wiisser Drizzle.",           tip: "Dunkli Schoggi mit Ovi-Stück.", allergens: ["Haselnuss", "Gerstemalz", "Soja"], allergenFrom: "us de Ovomaltine-Schoggi" },
-  { id: "cinnamon",   name: "Cinnamon Dream",     note: "Zimt-Cookie mit Zimt-Swirl & Pekannuss – nur als Cookie, ohni Soft Melt Chärn.", tip: "Zimt-Swirl und Pekannuss.", allergens: ["Pekannuss"], plainOnly: true },
+  { id: "oreo",       name: "Neo Cookies",        note: "Dunkle Schoggi-Cookie mit wiisser Schoggi-Drizzle & halbem Neo-Guetzli.", allergens: ["Soja"], allergenFrom: "us de Neo-Guetzli" },
+  { id: "lotus",      name: "Lotus (Biscoff)",    note: "Goldige Cookie mit wiisse Schoggi-Stückli, Milchschoggi-Drizzle & Biscoff-Guetzli.", allergens: ["Soja"], allergenFrom: "us de Guetzli und de Schoggi", mayContain: "Nüss (i de wiisse Schoggi)" },
+  { id: "ovoclassic", name: "Ovomaltine Classic", note: "Milchschoggi-Cookie mit Ovi-Stück & Fleur de Sel.",                allergens: ["Haselnuss", "Gerstemalz", "Soja"], allergenFrom: "us de Ovomaltine-Schoggi" },
+  { id: "ovonoir",    name: "Ovomaltine Noir",    note: "Dunkle Schoggi-Cookie mit Ovi-Stück & wiisser Drizzle.",           allergens: ["Haselnuss", "Gerstemalz", "Soja"], allergenFrom: "us de Ovomaltine-Schoggi" },
+  { id: "cinnamon",   name: "Cinnamon Dream",     note: "Zimt-Cookie mit Zimt-Swirl & Pekannuss – nur als Cookie, ohni Soft Melt Chärn.", allergens: ["Pekannuss"], plainOnly: true },
 ];
 const VARIANTS = [
   { id: "plain", label: "eifach so",    surcharge: 0 },
@@ -888,7 +919,7 @@ function zurichToday() {
 }
 /* --- Zustand --------------------------------------------------------------- */
 const state = {
-  step: 0,             // 0 Tüte · 1 Sorte · 2 Abhole · 3 Aaluege und schicke
+  step: 0,             // 0 Tüte · 1 Abhole · 2 Aaluege und schicke. D’Sorte wählt mer obe bi de Plakat.
   size: "S",           // Aazahl i de aktuelle Tüte: Schlüssel vo SIZES
   items: {},           // "cookieId:variant" -> Aazahl (aktuelli Tüte)
   cookieSize: "buhu",  // Grössi vo de einzelne Cookies (64g / 25g / 15g)
@@ -956,21 +987,21 @@ function renderComingSoon() {
 }
 
 const $ = (id) => document.getElementById(id);
-const STEPS = [["Tüte", "Weli Tüte?"], ["Sorte", "Weli Cookies?"], ["Abhole", "Wänn chunsch verbii?"], ["Schicke", "Stimmt alles?"]];
+const STEPS = [["Tüte", "Weli Tüte?"], ["Abhole", "Wänn chunsch verbii?"], ["Schicke", "Stimmt alles?"]];
 const variantOf = (c) => (state.melt && !c.plainOnly ? "melt" : "plain");
 const isFull = () => Boolean(state.size) && totalCookies() >= capacity();
 let sizePicked = false;   // für de Kommentar vom Buhu
-let lastCookie = null;
+let autoSize = true;      // d’Tüte wachst mit, bis öpper d’Aazahl sälber wählt
 let nudge = "";           // Hiiwiis, wenn öpper z'früeh uf «Wiiter» tippt
 let sent = false;
 
 /* Was fählt no? Läär = Schritt isch fertig. */
 function missing(step) {
-  if (step === 1 && !isFull()) {
+  if (step === 0 && !isFull() && (totalCookies() || !state.savedBoxes.length)) {
     const left = capacity() - totalCookies();
-    return left === 1 ? "Es hät no Platz für ein Cookie. Welle söll’s sii?" : `Es hät no Platz für ${left} Cookies. Söll ich mische?`;
+    return left === 1 ? "Es hät no Platz für ein Cookie. Söll ich eine uswähle?" : `Es hät no Platz für ${left} Cookies. Söll ich mische?`;
   }
-  if (step === 2 && !state.pickupDate && !state.otherDay) return "Wähl zerscht en Tag im Kalender.";
+  if (step === 1 && !state.pickupDate && !state.otherDay) return "Wähl zerscht en Tag im Kalender.";
   return "";
 }
 function goStep(step) {
@@ -979,10 +1010,9 @@ function goStep(step) {
   nudge = ""; sent = false;
   render();
   $("step-title").focus({ preventScroll: true });
-  // D'Siite bewegt sich nur, wenn mer d'Frag susch nöd ganz gsächt.
-  const header = document.querySelector(".site-header").offsetHeight, wide = innerWidth >= 960;
-  const from = wide ? $("bstellig").getBoundingClientRect().top - 12 : document.querySelector(".builder").getBoundingClientRect().top;
-  if (from < header - 2 || $("bstellig").getBoundingClientRect().top + 420 > innerHeight) scrollBy({ top: from - header, behavior: from < header ? "instant" : "auto" });
+  // D'Siite bewegt sich nur, wenn mer d'Frag susch nöd ganz gsächt. Obe söll immer de Titel sii.
+  const title = document.querySelector("#cafe h2").getBoundingClientRect().top, header = document.querySelector(".site-header").offsetHeight;
+  if (title < header || $("bstellig").getBoundingClientRect().top + 420 > innerHeight) $("cafe").scrollIntoView({ behavior: title < header ? "instant" : "auto" });
 }
 STEPS.forEach(([name], i) => {
   const li = document.createElement("li");
@@ -996,38 +1026,23 @@ $("step-next").addEventListener("click", () => {
   if (nudge) render(); else goStep(state.step + 1);
 });
 
-/* Schritt 1 und 2 */
+/* Schritt 1 */
 COOKIE_SIZES.forEach((g) => {
   const b = document.createElement("button");
   b.type = "button"; b.className = "choice"; b.dataset.cookieSize = g.id;
   b.innerHTML = `<span class="pic" style="--size:${0.4 + 0.6 * Math.sqrt(g.gram / COOKIE_SIZES[0].gram)}">${art("lotus")}</span>
     <strong>${g.name}</strong><small>${g.gram} g</small><span class="price">${chf(g.price)}</span>`;
-  b.addEventListener("click", () => { state.cookieSize = g.id; sizePicked = true; trimOverflow(); render(); });
+  b.addEventListener("click", () => { state.cookieSize = g.id; sizePicked = true; fitSize(); render(); });
   $("cookie-size-chips").appendChild(b);
 });
 Object.keys(SIZES).forEach((key) => {
   const b = document.createElement("button");
   b.type = "button"; b.className = "choice"; b.dataset.count = key;
   b.innerHTML = `<span class="pic num"></span><span class="price"></span><small></small>`;
-  b.addEventListener("click", () => selectSize(key));
+  b.addEventListener("click", () => { autoSize = false; selectSize(key); });
   $("size-buttons").appendChild(b);
 });
 
-/* Schritt 3 */
-const rowRefs = {};
-COOKIES.forEach((c) => {
-  const li = document.createElement("li");
-  li.className = "item-row";
-  const inside = c.allergens.join(", ") + (c.mayContain ? ` · cha ${c.mayContain.split(" ")[0]} enthalte` : "");
-  li.innerHTML = `<span class="item-icon">${art(c.id)}</span>
-    <div class="item-info"><strong>${c.name}</strong><small>Mit ${inside}</small></div>
-    <div class="qty"><button type="button" data-op="−" aria-label="Ein ${c.name} weniger"></button><output aria-label="Aazahl ${c.name}">0</output><button type="button" data-op="+" aria-label="Ein ${c.name} meh"></button></div>`;
-  const [minus, plus] = li.querySelectorAll("button");
-  plus.addEventListener("click", () => addCookie(c.id));
-  minus.addEventListener("click", () => removeCookie(keyOf(c.id, variantOf(c))));
-  rowRefs[c.id] = { out: li.querySelector("output"), plus, minus };
-  $("cookie-list").appendChild(li);
-});
 $("melt").addEventListener("change", (e) => {
   state.melt = e.target.checked;
   const items = {};
@@ -1046,13 +1061,12 @@ function buhuMix() {
     const k = keyOf(c.id, variantOf(c));
     state.items[k] = (state.items[k] || 0) + 1;
   }
-  lastCookie = null; nudge = "";
+  nudge = "";
   render();
   $("step-next").focus({ preventScroll: true });
 }
 
 const ALLERGY_FULL = ALLERGY_GENERAL + " Bi ere schwere Allergie schriib mer bitte churz vorher.";
-$("allergy-note").textContent = ALLERGY_FULL;
 $("sortiment-allergy").textContent = ALLERGY_FULL;
 $("faq-allergy").textContent =
   ALLERGY_FULL + " Was suscht no drin isch, staht bi jedere Sorte – das chunt vo de zuegchaufte Guetzli und de Schoggi.";
@@ -1064,13 +1078,16 @@ const photo = (id) => `<img src="assets/cookies/${PHOTO[id]}.webp" alt="" width=
 const POSTER = { oreo: ["#f1e6d6", "#2a1710"], lotus: ["#8a3b12", "#fff"], ovoclassic: ["#f6c9a0", "#2a1710"], ovonoir: ["#e9dccb", "#2a1710"], cinnamon: ["#4a2315", "#fff"] };
 $("sorten-grid").innerHTML = COOKIES.map((c) => `<li style="--c:${POSTER[c.id][0]};--t:${POSTER[c.id][1]}">${photo(c.id)}<h3>${c.name}</h3><p>${c.note}</p>
   <small>Mit ${c.allergens.join(", ")}${c.allergenFrom ? " " + c.allergenFrom : ""}.${c.mayContain ? ` Cha ${c.mayContain} enthalte.` : ""}</small>
-  <button type="button" class="btn" data-add="${c.id}"></button></li>`).join("");
+  <div class="pick"><button type="button" class="btn less" data-less="${c.id}" aria-label="Ein ${c.name} weniger">−</button><button type="button" class="btn" data-add="${c.id}"></button></div></li>`).join("");
 $("sorten-grid").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-add]");
+  const b = e.target.closest("[data-add], [data-less]");
   if (!b) return;
-  if (!isFull()) { addCookie(b.dataset.add); return; }
-  goStep(1);
-  $("cafe").scrollIntoView();
+  const id = b.dataset.add || b.dataset.less;
+  if (b.dataset.less) {
+    removeCookie(keyOf(id, variantOf(COOKIES.find((c) => c.id === id))));
+    if (b.hidden) b.nextElementSibling.focus();
+  } else if (canAdd()) addCookie(id);
+  else $("cafe").scrollIntoView();
 });
 
 /* D'Tüte: jede Platz isch en Kreis, wo sich füllt. Atippe nimmt de Cookie wieder use. */
@@ -1081,17 +1098,28 @@ function renderTray() {
   const inside = COOKIES.flatMap((c) => VARIANTS.flatMap((v) => Array(state.items[keyOf(c.id, v.id)] || 0).fill({ c, v })));
   el.innerHTML = Array.from({ length: cap }, (_, i) => inside[i]
     ? `<button type="button" class="slot ${inside[i].v.id}" data-remove="${keyOf(inside[i].c.id, inside[i].v.id)}" aria-label="${inside[i].c.name} (${inside[i].v.label}) usenäh">${photo(inside[i].c.id)}</button>`
-    : `<span class="slot"></span>`).join("");
+    : `<a class="slot" href="#sortiment" aria-label="Cookie uswähle">+</a>`).join("");
+  $("bar-minis").innerHTML = Array.from({ length: cap }, (_, i) => inside[i] ? photo(inside[i].c.id) : "<i></i>").join("");
+  $("bar-count").textContent = `${totalCookies()} vo ${cap}`;
+  $("bar-total").textContent = chf(boxPrice());
+  showBar();
   $("tray-count").textContent = `${totalCookies()} vo ${cap}`;
   $("tray-more").textContent = state.savedBoxes.length ? `+ ${state.savedBoxes.length} Tüte parat` : "";
-  document.querySelector(".tray").classList.toggle("later", state.step > 1);
+  document.querySelector(".tray").classList.toggle("later", state.step > 0);
 }
+let bagInView = false;
+function showBar() {
+  const show = totalCookies() > 0 && !bagInView;
+  $("bag-bar").hidden = !show;
+  document.documentElement.classList.toggle("has-bar", show);
+}
+new IntersectionObserver(([e]) => { bagInView = e.isIntersecting; showBar(); }, { rootMargin: "0px 0px -65% 0px" }).observe($("cafe"));
 $("slots").addEventListener("click", (e) => {
   const b = e.target.closest("[data-remove]");
   if (b) removeCookie(b.dataset.remove);
 });
 
-/* Schritt 4: drü Wuche ab Mäntig, z'früehi Täg sind gsperrt */
+/* Schritt 2: drü Wuche ab Mäntig, z'früehi Täg sind gsperrt */
 const LEAD_DAYS = 2;   // mindeschtens so vill Täg im Vorus bstelle
 const WEEKDAY_SHORT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 function formatPickupDate(dateStr) {
@@ -1149,7 +1177,7 @@ $("coffee-content").addEventListener("click", (e) => {
 });
 $("coffee-content").addEventListener("change", (e) => { state.ownCup = e.target.checked; render(); });
 
-/* Schritt 5 */
+/* Schritt 3 */
 PACKAGING.forEach((p) => {
   const b = document.createElement("button");
   b.type = "button"; b.className = "choice"; b.dataset.pack = p.id;
@@ -1166,6 +1194,14 @@ function trimOverflow() {
     while (over > 0 && state.items[k] > 0) { state.items[k]--; over--; }
   }
 }
+/* Die chlinscht Tüte, wo alles ine passt. Vo sälber wird nur e Tüte chliner, wo au vo sälber gwachse isch. */
+function fitSize() {
+  const keys = Object.keys(SIZES), n = totalCookies();
+  const key = keys.find((k) => capOf(k) >= n) || keys.at(-1);
+  if (autoSize || n > capacity()) state.size = key;
+  trimOverflow();
+}
+const canAdd = () => totalCookies() < capOf(Object.keys(SIZES).at(-1));
 function selectSize(key) {
   state.size = key;
   nudge = "";
@@ -1173,39 +1209,40 @@ function selectSize(key) {
   render();
 }
 function addCookie(cid) {
-  if (!state.size || isFull()) return;
+  if (!canAdd()) return;
   const k = keyOf(cid, variantOf(COOKIES.find((c) => c.id === cid)));
   state.items[k] = (state.items[k] || 0) + 1;
-  lastCookie = cid; nudge = "";
- 
+  nudge = "";
+  fitSize();
   render();
 }
 function removeCookie(k) {
   if (state.items[k] > 0) state.items[k]--;
-  lastCookie = null; nudge = "";
+  nudge = "";
+  fitSize();
   render();
 }
 function storeBag() {
   if (!state.size || !totalCookies()) return;
   state.savedBoxes.push({ size: state.size, items: { ...state.items }, price: boxPrice(), cookieSize: state.cookieSize, melt: state.melt });
-  state.size = "S"; state.items = {}; lastCookie = null;
+  state.size = "S"; state.items = {}; autoSize = true;
 }
 function editSavedBox(i) {
   const [b] = state.savedBoxes.splice(i, 1);
   storeBag();   // die aktuell Tüte nöd verlüüre
   Object.assign(state, { size: b.size, items: { ...b.items }, cookieSize: b.cookieSize, melt: b.melt });
-  goStep(1);
+  autoSize = false;
+  goStep(0);
 }
-$("add-box-btn").addEventListener("click", () => { storeBag(); goStep(0); });
+$("add-box-btn").addEventListener("click", () => { storeBag(); goStep(0); $("sortiment").scrollIntoView(); });
 $("summary-list").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.edit === "now") goStep(1);
+  if (b.dataset.edit === "now") goStep(0);
   else if (b.dataset.edit) editSavedBox(Number(b.dataset.edit));
   else { state.savedBoxes.splice(Number(b.dataset.drop), 1); render(); }
 });
 
-/* S'Café cha me au diräkt aatippe. Es füehrt immer zum passende Schritt. */
 /* --- Mail ------------------------------------------------------------------- */
 let orderBody = "";
 const mailText = () => {
@@ -1232,6 +1269,9 @@ function render() {
   const spot = box ? [...box.querySelectorAll("button, input, [tabindex]")].indexOf(document.activeElement) : -1;
   if (!isCoffeeDay()) { state.coffees = {}; state.ownCup = false; }
 
+  // Wird d'Tüte spöter wieder gänderet und isch nüm voll, gahts zrugg zum erschte Schritt.
+  if (state.step > 0 && missing(0)) state.step = 0;
+
   const allBags = [...state.savedBoxes];
   if (state.size && totalCookies()) allBags.push({ size: state.size, items: state.items, price: boxPrice(), cookieSize: state.cookieSize, current: true });
   const coffees = COFFEES.filter((k) => state.coffees[k.id]);
@@ -1257,13 +1297,10 @@ function render() {
   });
   $("melt").checked = state.melt;
   COOKIES.forEach((c) => {
-    const row = rowRefs[c.id], n = countOf(c.id);
-    row.out.textContent = n;
-    row.minus.disabled = !n;
-    row.plus.disabled = isFull();
-    const add = document.querySelector(`[data-add="${c.id}"]`);
-    add.textContent = isFull() ? "Zur Tüte" : n ? `I d’Tüte (${n})` : "I d’Tüte";
-    add.setAttribute("aria-label", isFull() ? "Zur Tüte" : `${c.name} i d’Tüte lege${n ? `, ${n} sind scho drin` : ""}`);
+    const n = countOf(c.id), add = document.querySelector(`[data-add="${c.id}"]`);
+    document.querySelector(`[data-less="${c.id}"]`).hidden = !n;
+    add.textContent = !canAdd() ? "Zur Tüte" : n ? `${n} i de Tüte +` : "I d’Tüte";
+    add.setAttribute("aria-label", !canAdd() ? "D’Tüte isch voll. Zur Tüte" : n ? `${n} i de Tüte +, no ein ${c.name} drzue` : `I d’Tüte: ${c.name}`);
   });
 
   $("other-day").setAttribute("aria-pressed", String(state.otherDay));
@@ -1281,13 +1318,13 @@ function render() {
   $("sent-help").hidden = !sent;
   $("order-total").textContent = total ? chf(total) : "";
   $("step-back").hidden = state.step === 0;
-  $("step-next").hidden = state.step === 3;
-  $("order-btn").hidden = state.step !== 3;
+  $("step-next").hidden = state.step === 2;
+  $("order-btn").hidden = state.step !== 2;
   $("step-next").setAttribute("aria-disabled", String(Boolean(missing(state.step))));
 
   const count = allBags.reduce((n, b) => n + totalCookies(b.items), 0) + totalCoffees();
   $("bag-label").textContent = count ? `Dini Tüte (${count})` : "Bstelle";
-  document.querySelector(".bag-link").hash = count ? "bstellig" : "cafe";
+  document.querySelector(".bag-link").hash = count ? "cafe" : "sortiment";
 
   orderBody = "Hoi BuhuBakery!\n\nIch hätt gärn:\n" + allBags.map((b, i) => {
     const g = cookieSizeOf(b.cookieSize);
@@ -1324,12 +1361,11 @@ function updateBuhu() {
   const left = capacity() - totalCookies(), g = cookieSizeOf(state.cookieSize);
   let tip, mix = false;
   if (state.step === 0) {
-    tip = sizePicked ? `${g.name}: ${g.note}` : state.savedBoxes.length ? "No e Tüte, sehr gern!" : "Hoi, ich bi de Buhu. Wie gross und wie vill dörfed’s sii?";
-  } else if (state.step === 1) {
-    const c = COOKIES.find((x) => x.id === lastCookie);
-    tip = left === 0 ? "D’Tüte isch voll. Mmh, das gseht guet us!" : c ? `${c.tip} No ${left}!` : `Wähl ${left} Cookies. Weisch nöd weli?`;
     mix = left > 0;
-  } else if (state.step === 2) {
+    tip = !left ? (sizePicked ? `${g.name}: ${g.note}` : "D’Tüte isch voll. Mmh, das gseht guet us!")
+      : totalCookies() ? `Es hät no Platz für ${left === 1 ? "ein Cookie" : left + " Cookies"}. Söll ich uffülle?`
+      : state.savedBoxes.length ? "No e Tüte, sehr gern!" : "Hoi, ich bi de Buhu. Weisch nöd, weli Cookies?";
+  } else if (state.step === 1) {
     tip = state.otherDay ? "Kei Problem. Schriib mer s’Datum im nächschte Schritt."
       : !state.pickupDate ? "Zwei Täg bruch ich zum Bache. Bi ☕ gits au Kafi."
       : isCoffeeDay() ? `${formatPickupDate(state.pickupDate)}: da gits au Kafi. Wettsch eine?` : `${formatPickupDate(state.pickupDate)} isch notiert.`;
