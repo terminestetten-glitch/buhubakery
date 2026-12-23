@@ -8,6 +8,16 @@
 - Immer schnell eine visuelle Vorschau bereitstellen (Artifact-Tool).
 - **Diese Datei aktuell halten**, wenn sich Entscheidungen ändern.
 
+## Vereinfachung (Marc, 23.12.2026) – gilt vor allem, was weiter unten steht
+
+- **Die Seite öffnet vor dem Laden.** `.approach` ist der erste Bildschirm (Titel + «Chumm ine»). Scrollen führt durch die Tür ins Café. «Chumm ine» läuft in 2.6 s hinein (`walkIn`), alle anderen Links springen direkt.
+- **Bestellen: eine Frage aufs Mal**, 5 Schritte (`state.step`, `goStep`, `missing`): Grösse → Anzahl → Sorten → Abholtag (+ Kaffee an Kaffee-Tagen) → Kontrolle. «Wiiter» geht erst, wenn der Schritt fertig ist; sonst sagt Buhu, was fehlt. Kein Akkordeon, keine fixe Leiste, kein Zoom mehr.
+- **Buhu bleibt an der Seite** (`.guide`) und hilft in jedem Schritt; auf dem Handy klebt er unter der Kopfzeile. Er fliegt nicht mehr herum. «Buhu, misch du!» füllt die Tüte auf.
+- **Weniger Auswahl:** Tüten mit 4, 6 oder 12 Cookies (Ein Biss: je einer mehr). Weg sind XXS, XS, L und Sonderbestellung 13–30. Papiertüte oder Geschenkbox; «Schöni Verpackig» ist weg. Soft Melt gilt für die ganze Tüte. Kaffee: Cappuccino, Espresso, Kaffee Crème. Einwegbecher ist Standard, eigener Becher ist ein Schalter. Kalender: 3 Wochen, darüber hinaus «Es spöters Datum».
+- **Preise und Rabatte sind unverändert.** Eine Tüte muss voll sein.
+- Kaffee gibt es nur mit gewähltem Kaffee-Tag. Der Knopf «Kafi-Tag simuliere» ist weg, weil Kundinnen damit an falschen Tagen bestellen konnten.
+- **Bewegung:** Licht am aktuellen Ort atmet dreimal und bleibt dann ruhig. Beim Schrittwechsel bewegt sich die Seite nur, wenn die Frage sonst nicht ganz sichtbar wäre. «Bewegige aahalte» im Footer (WCAG 2.2.2).
+
 ## Aktueller Stand des Designs (16.12.2026)
 
 - Der ursprüngliche Logo-Export bleibt als Favicon erhalten. Im Kopfbereich stehen der Aquarell-Buhu, der Slogan und der animierte Buhu neben zwei Cookies am Caféfenster (`assets/window.webp`). Die Cookie-Fotos selbst sind nicht im Projekt. Die Schriften Fraunces, DM Sans und Caveat liegen mit ihren Lizenzen in `assets/fonts/`.

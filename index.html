@@ -104,6 +104,7 @@
  ]
 }
 </script>
+<link rel="preload" as="image" href="assets/entrance.webp" fetchpriority="high">
 <style>
 /* Lokal mitgliefereti Schrifte – Lizenzdateie i assets/fonts */
 @font-face { font-family: Fraunces; src: url("assets/fonts/fraunces.woff2"); font-weight: 100 900; font-display: swap; }
@@ -142,7 +143,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-padding-bottom: 5rem; scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 1rem); }
+html { scroll-padding-bottom: 5rem; scroll-behavior: smooth; scroll-padding-top: var(--header); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
@@ -216,7 +217,7 @@ body::after {
   min-height: var(--header);
   gap: 1rem;
 }
-.brand, .site-nav, .bag-link, .cafe-link {
+.brand, .site-nav, .bag-link {
   display: flex; align-items: center; color: inherit; text-decoration: none;
 }
 .brand { gap: .65rem; font: 660 1.75rem/1 var(--font-display); letter-spacing: -.065em; }
@@ -258,46 +259,6 @@ body::after {
   .bag-link { padding-inline: .6rem; }
 }
 
-/* --- Schritt für Schritt: nur de aktuell Schritt isch offe ----------------- */
-.step-head {
-  display: flex;
-  align-items: center;
-  gap: .7rem;
-  width: 100%;
-  background: none;
-  border: 0;
-  padding: .95rem 0;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.step-sum {
-  margin-left: auto;
-  font-family: var(--font-body);
-  font-size: .78rem;
-  line-height: 1.3;
-  letter-spacing: 0;
-  font-weight: 500;
-  color: var(--ink-soft);
-  text-align: right;
-}
-.step-chev {
-  flex: none;
-  color: var(--ink-soft);
-  font-size: 0;
-  width: 9px; height: 9px;
-  border: solid currentColor; border-width: 0 1.5px 1.5px 0;
-  margin-right: .25rem;
-  transform: rotate(45deg);
-  transition: transform 0.18s ease;
-}
-.panel[data-open="false"] .step-body { display: none; }
-.panel[data-open="false"] h3 { margin-bottom: 0; }
-.panel[data-open="false"] .step-chev { transform: rotate(-45deg); }
-.panel[data-open="false"] .step-head:hover .step-sum { color: var(--accent); }
-@media (prefers-reduced-motion: reduce) { .step-chev { transition: none; } }
-
 /* S’Aquarell het 3 × 3 Motive, mit eme chline Rand pro Motiv. */
 .art {
   display: block; aspect-ratio: 1; width: 100%; flex: none;
@@ -308,63 +269,6 @@ body::after {
 .ovonoir, .cinnamon, .cup { --y: 48.5%; }
 .bag, .bloom { --y: 95.5%; }
 .art.chef { background: url("assets/buhu-baker.webp") center / contain no-repeat; }
-.hero { position: relative; isolation: isolate; overflow: clip; }
-.hero .wrap { display: flex; align-items: center; padding-block: clamp(2.2rem,3.2vw,3.4rem) clamp(1.25rem,2vw,2rem); }
-.hero-copy { width: 53%; }
-.hero .eyebrow { margin-bottom: 1.4rem; font-size: clamp(.68rem,.85vw,.78rem); }
-.hero h1 { font-size: min(4.55vw, 4.1rem); line-height: 1.045; font-weight: 550; margin-bottom: .35em; letter-spacing: -.055em; }
-.hero h1 em { font-weight: 525; }
-.hero .lead { max-width: 95%; font-size: clamp(1rem, 1.3vw, 1.17rem); color: var(--ink-soft); text-wrap: balance; margin: 0; }
-.welcome { display: flex; align-items: center; margin: .85rem 0 0 -.5rem; gap: .5rem; color: var(--ink); }
-.welcome span { font: 560 clamp(1.4rem,2.2vw,2rem) var(--pen); transform: rotate(-3deg); }
-.welcome svg:first-child { width: clamp(5rem,7vw,6.5rem); overflow: visible; transform: rotate(-5deg); }
-.trail { width: 6rem; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-dasharray: 4 5; stroke-linecap: round; }
-
-.hero-art {
-  position: absolute; right: 0; top: 0; height: 100%; width: 55%; z-index: -1;
-  mask-image: linear-gradient(90deg, transparent, #0002 7%, #000c 24%, black 35%);
-}
-.hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 48%; }
-.petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.petals i {
-  position: absolute; left: 91%; top: -5%; background: linear-gradient(125deg,#fff1d9,#f7a6a1);
-  width: 14px; height: 9px; border-radius: 80% 12% 80% 15%; animation: fall 13s linear infinite;
-}
-.petals i:nth-child(2) { left: 55%; animation-delay: -7s; width: 10px; }
-.petals i:nth-child(3) { left: 78%; animation-delay: -3s; animation-duration: 16s; }
-.petals i:nth-child(4) { left: 98%; animation-delay: -9s; animation-duration: 11s; }
-.petals i:nth-child(5) { left: 38%; animation-delay: -1s; width: 9px; }
-@keyframes fall {
-  0% { opacity: 0; transform: translate(0) rotate(0); }
-  15% {opacity: .95;}
-  38% {transform: translate(-7vw, 14rem) rotate(135deg);}
-  70% {opacity:.7; transform: translate(-4vw, 24rem) rotate(310deg);}
-  100% {opacity:0; transform: translate(-14vw, 41rem) rotate(440deg);}
-}
-@media(max-width: 52rem) {
-  .hero h1 { font-size: 4.95vw; }
-  .hero .wrap { padding-block: 2.3rem 1.3rem; }
-  .hero .eyebrow { margin-bottom: 1rem; }
-  .trail { width: 4.5rem; }
-}
-@media(max-width: 23rem) {
-  .welcome .trail { width: 2rem; }
-}
-@media(max-width: 43rem) {
-  .hero .wrap { padding: 1.9rem 0 .25rem; }
-  .hero-copy { width: 100%; text-align: center; }
-  .hero .eyebrow { justify-content: center; font-size: .64rem; letter-spacing: .12em; }
-  .hero h1 { font-size: min(9.05vw, 3.4rem); }
-  .hero .lead { margin-inline: auto; font-size: .96rem; max-width: 21rem; }
-  .welcome { justify-content: center; margin: .6rem 0 0; }
-  .welcome svg:first-child { width: 4.9rem; }
-  .welcome span { white-space: nowrap; }
-  .hero-art {
-    position: relative; width: 100%; height: min(55vw, 17rem); margin-top: -.6rem;
-    mask-image: linear-gradient(transparent, black 24%);
-  }
-  .hero-art img { object-position: 50% 65%; }
-}
 /* --- Uszogeni Sektione (Sortiment / Über mich) ----------------------------- */
 .section[hidden] { display: none; }
 .foldable .wrap { position: relative; }
@@ -383,54 +287,24 @@ body::after {
 }
 .fold-close:hover { color: var(--accent); border-color: var(--accent); }
 
-/* --- Buhu: schwebt, flügelet und fliegt zum nächschte Punkt --------------- */
-#buhu-figure { pointer-events: none; transition: transform 1s cubic-bezier(0.36, 0.02, 0.3, 1); }
+/* --- Buhu: bliibt a sim Platz näbe em Regal und hilft bim Uswähle ----------- */
+#buhu-figure { pointer-events: none; }
 #buhu-scene-bubble { opacity: var(--greeting, 1); }
-#g-counter > g:first-child, #g-variant-scene, #g-shelf, #scene-box, #g-menu-board {
-  opacity: var(--lettering, 1);
-}
-#scene #buhu-scene-bubble { transition: opacity var(--fly-fade, .25s) ease; }
-#buhu-figure.is-flying #buhu-scene-bubble { opacity: 0; }
-#buhu-tilt { transition: transform 0.5s ease-out; }
-#buhu-body { filter: drop-shadow(1px 6px 5px #54250650); animation: buhuFloat 3.2s ease-in-out infinite; }
-#buhu-figure.is-flying #buhu-body { animation-duration: 0.8s; }
-#buhu-scene-bubble .buhu-choice { pointer-events: auto; cursor: pointer; }
-.buhu-wing { transform-origin: 772px 559px; animation: buhuFlapR .24s ease-in-out infinite alternate; }
+#g-counter > g:first-child, #g-shelf, #scene-box, #g-menu-board { opacity: var(--lettering, 1); }
+#buhu-body { filter: drop-shadow(1px 6px 5px #54250650); animation: buhuFloat 3.6s ease-in-out infinite var(--play, running); }
+.buhu-wing { transform-origin: 772px 559px; animation: buhuFlapR .24s ease-in-out infinite alternate var(--play, running); }
 #buhu-dipper.stirring { clip-path: url(#chef-stir); }
-#buhu-figure.is-flying .buhu-wing { animation-duration: 0.1s; }
-/* Schritt-Uflüchte: es blinkt en Rahme um s'Element, wo grad dra isch. */
-.step-glow { animation: var(--step-highlight, stepGlow) 1.4s ease-in-out infinite; }
-@keyframes stepGlow {
-  0%, 100% { filter: drop-shadow(0 6px 8px rgba(46, 32, 21, 0.30)); }
-  50%      { filter: drop-shadow(0 6px 8px rgba(46, 32, 21, 0.30))
-                     drop-shadow(0 0 12px rgba(245, 161, 28, 0.75))
-                     drop-shadow(0 0 5px rgba(245, 161, 28, 0.6))
-                     brightness(1.06); }
-}
-.panel.step-glow-panel[data-open="true"] .step-num { animation: stepGlowPanel 2.5s ease-in-out infinite; }
-@keyframes stepGlowPanel {
-  0%, 100% { box-shadow: none; }
-  50%      { box-shadow: 0 0 0 4px var(--wash); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .step-glow, .panel.step-glow-panel { animation: none; }
-}
-/* Rüehre: de Drähpunkt isch bi de Pfote, drum bliibt d'Hand ruhig und
-   de Bäse-Chopf zieht unde dur de Teig. */
-#buhu-whisk { transform-box: fill-box; transform-origin: 11% 10%; animation: buhuStir 0.9s ease-in-out infinite; }
-@keyframes buhuStir {
-  0%, 100% { transform: rotate(-5deg); }
-  50%      { transform: rotate(7deg); }
-}
-#buhu-sparkles { opacity: 0; transition: opacity 0.3s; }
-#buhu-figure.is-flying #buhu-sparkles { opacity: 0.9; }
+/* Rüehre: de Drähpunkt isch bi de Pfote, drum bliibt d'Hand ruhig. */
+#buhu-whisk { transform-box: fill-box; transform-origin: 11% 10%; animation: buhuStir 0.9s ease-in-out infinite var(--play, running); }
+/* Es warms Liecht am Ort, wo grad dra isch. Es atmet drümal und bliibt denn ruhig. */
+#step-glow { opacity: .55; mix-blend-mode: soft-light; }
+#step-glow.on { animation: glow 1.9s ease-in-out 3; }
+@keyframes glow { 50% { opacity: 1; } }
+@keyframes buhuStir { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
 @keyframes buhuFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @keyframes buhuFlapR { from { transform: rotate(-11deg); } to { transform: rotate(9deg); } }
-@media (prefers-reduced-motion: reduce) {
-  #buhu-figure, #buhu-tilt { transition: none; }
-  #buhu-body, .buhu-wing, #buhu-whisk { animation: none; }
-}
-
+html.still { --play: paused; }
+html.still *, html.still *::before, html.still *::after { animation-play-state: paused !important; }
 
 /* --- Chnöpf --------------------------------------------------------------- */
 .btn {
@@ -554,26 +428,51 @@ body::after {
 }
 
 /* Vom Trottoir dur d’Schiebetüre. Ohni Bewegig oder JS gaht’s direkt is Café. */
-.approach { display: none; }
+.approach { position: relative; z-index: 5; }
+.entry-stage {
+  height: calc(100svh - var(--header)); min-height: 26rem; position: relative; overflow: hidden;
+  background: url("assets/entrance.webp") 50% 50% / cover;
+}
+.entry-stage > :not(.front-copy) { display: none; }
+.front-copy {
+  position: absolute; inset: auto 0 0; display: grid; justify-items: center; text-align: center;
+  padding: clamp(4rem, 11svh, 6rem) var(--gutter) clamp(1.4rem, 4.5svh, 3rem); color: #fff6e4;
+  background: linear-gradient(transparent, #2a1408b8 42%, #241106e6);
+}
+.front-copy p { margin: 0 0 .5rem; font-weight: 600; font-size: .98rem; }
+.front-copy h1 { font-size: clamp(2rem, 4.6vw, 3.9rem); line-height: 1.05; font-weight: 560; margin: 0 0 1.4rem; }
+.front-copy h1 { visibility: visible; }
+.front-copy em { color: #ffcf7d; display: inline-block; }
+@media (max-width: 43rem) { .front-copy em { display: block; } }
+.enter-link {
+  display: flex; align-items: center; gap: .65rem; padding: .85rem 1.7rem; border-radius: 999px;
+  background: #fff5e1; color: #4c301f; font: 650 1.1rem var(--font-body); text-decoration: none; pointer-events: auto;
+}
+.enter-link:hover { background: #fff; }
+.approach .enter-link:focus-visible { outline-color: #fff; }
 @property --arrival-shift {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .approach:not([hidden]) {
+  .approach.live {
     --stage: calc(100svh - var(--header));
-    display: block; position: relative; z-index: 5; pointer-events: none;
-    height: calc(var(--stage) + clamp(48rem, 2.1 * var(--stage), 140rem));
+    pointer-events: none;
+    height: calc(var(--stage) + clamp(44rem, 1.75 * var(--stage), 120rem));
     margin-bottom: calc(-1 * var(--stage));
   }
   .approach.entering + #cafe .scene-card { opacity: 0; }
+  .order-nav { transition: opacity .3s; }
+  .approach.entering + #cafe .order-nav { position: relative; opacity: 0; transition: none; }
   .approach.entering + #cafe { transform: translateY(var(--arrival-shift, 0)); }
-  .entry-stage {
-    position: sticky; top: var(--header); height: var(--stage);
-    overflow: hidden; isolation: isolate; contain: paint;
+  .live .entry-stage {
+    position: sticky; top: var(--header); height: var(--stage); min-height: 0; background: none;
+    isolation: isolate; contain: paint;
   }
-  .entry-stage > * { position: absolute; }
+  .live .entry-stage > :not(.front-copy) { position: absolute; display: block; }
+  /* De Hindergrund vom Café gaht obe wiiter, susch blitzt churz en helle Streife uf. */
+  .approach.entering + #cafe { box-shadow: 0 -9rem 0 color-mix(in srgb,var(--wash) 63%,var(--ground)); }
   .entry-paper { inset: 0; background: color-mix(in srgb,var(--wash) 63%,var(--ground)); }
   .shop-front, .inside-view, .tea-room {
     top: 0; left: 0; max-width: none; transform-origin: 0 0;
@@ -612,22 +511,12 @@ body::after {
   .tea-room .wall-r { clip-path: polygon(1229px 226px,100% 57px,100% 989px,1229px 784px); }
   .tea-room .ceiling { clip-path: polygon(0 0,100% 0,100% 62px,1230px 229px,314px 229px,0 59px); }
   .tea-room .floor { clip-path: polygon(0 988px,314px 781px,1230px 781px,100% 982px,100% 100%,0 100%); }
-  .inside-view { width: 1200px; height: 660px; --fly-fade: 0s; --step-highlight: none; }
+  .inside-view { width: 1200px; height: 660px; }
   .entry-shadow {
     inset: 0;
     background: radial-gradient(ellipse at 50% 45%, transparent 18%, #35150121 62%, #36190a73 110%);
   }
-  .enter-link {
-    inset: 0; display: flex; justify-content: center; align-items: end;
-    padding-bottom: clamp(1rem, 4svh, 2.8rem); text-decoration: none; pointer-events: auto;
-  }
-  .enter-link span {
-    display: flex; align-items: center; gap: .65rem; padding: .75rem 1.35rem;
-    color: #4c301f; font: 600 1.05rem var(--font-body); border-radius: 999px;
-    background: #fff5e1; box-shadow: 0 3px 12px #52271655;
-  }
   .enter-link svg { animation: entryArrow 1.7s ease-in-out infinite; }
-  .enter-link:is(:hover,:focus-visible) span { background: #fffdf5; }
   @keyframes entryArrow { 50% { transform: translateY(3px); } }
 }
 
@@ -636,12 +525,12 @@ body::after {
 #cafe { padding-top: clamp(1.8rem, 3vw, 3rem); }
 .section + .section { border-top: 1px solid var(--line); }
 .section-intro { max-width: 42rem; color: var(--ink-soft); }
-.cafe-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 2rem; gap: 1.1rem; }
+.cafe-head { margin-bottom: 1.4rem; }
 .cafe-head h2 { margin: 0; }
-.cafe-head p { margin: 0; max-width: min(40%, 24rem); color: var(--ink-soft); text-wrap: balance; }
 @media (max-width: 52rem) {
-  .cafe-head { display: block; margin-bottom: 1.2rem; }
-  .cafe-head p { margin-top: .7rem; max-width: 100%; font-size: .9rem; }
+  .cafe-head { margin-bottom: .8rem; }
+  .cafe-head .eyebrow { display: none; }
+  #cafe { padding-top: 1rem; }
 }
 
 .mood-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0; }
@@ -654,268 +543,170 @@ body::after {
   font-size: 0.9rem;
   font-weight: 600;
 }
+.mood-chip[aria-pressed="true"] { background: var(--wash); border-color: var(--accent); }
 
 /* S’Café mit de originale Buhu-Animatione */
 .shop {
   border: 1px solid var(--line); border-radius: 1.2rem; overflow: hidden;
   background: var(--raised); box-shadow: var(--shadow);
 }
-.scene-card { overflow-x: auto; background: #aa936f; }
+.scene-card { background: #aa936f; }
 #scene { width: 100%; display: block; height: auto; }
 .scene-hot, .buhu-choice { cursor: pointer; user-select: none; }
 #scene :is(.scene-hot,.buhu-choice):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 #scene :is(.scene-hot,.buhu-choice):focus:not(:focus-visible) { outline: none; }
-#g-counter > g:first-child, #g-variant-scene, #g-menu-board, #scene-box, #buhu-scene-bubble {
+#g-counter > g:first-child, #g-menu-board, #scene-box, #buhu-scene-bubble {
   filter: drop-shadow(1px 4px 4px #3f1b1340);
 }
-#g-variant-scene rect { fill: #fff0d3; stroke: #935b34; stroke-width: 2; }
-#g-variant-scene text { fill: #54311c; }
-#g-variant-scene [aria-pressed=true] rect { fill: #93401e; stroke: #ffe3ab; }
-#g-variant-scene [aria-pressed=true] text, #g-shelf .is-selected text { fill: #fffaf0; }
-#g-variant-scene .scene-hot:hover rect { stroke-width: 4; }
+#g-shelf .is-selected text { fill: #fffaf0; }
 #g-shelf .hot-halo { fill: #f9cd87; }
 #g-shelf .is-selected .hot-halo { fill: #943d1f; stroke: #ffecbf; stroke-width: 2; }
-#g-shelf .hot-halo, .c-body, #scene-box [data-openbox] { transition: opacity .22s, transform .25s, fill .22s; }
+#g-shelf .hot-halo, #scene-box [data-openbox], .c-body { transition: opacity .22s, transform .25s, fill .22s; }
 #scene-box [data-openbox] { transform-box: fill-box; transform-origin: 50% 100%; }
 #scene-box [data-openbox]:hover, .scene-hot:is(:hover,:focus-visible) .c-body { transform: translateY(-6px) scale(1.06); }
 .c-body { filter: drop-shadow(0 5px 3px #63361650); }
 #buhu-scene-bubble text, #scene-box text { font-family: var(--font-body); }
 #buhu-scene-bubble { text-anchor: middle; }
-#buhu-scene-bubble .speech-title { font: 700 37px var(--pen); fill: #9c401c; }
-#buhu-scene-bubble .speech-copy { font-size: 22px; font-weight: 550; fill: #402918; }
-#buhu-scene-bubble .buhu-choice:is(:hover,:focus-visible) rect { stroke: #e39544; stroke-width: 3; }
-#buhu-hint { text-wrap: pretty; }
-#buhu-hint:has(button) { display: flex; align-items: center; flex-wrap: wrap; column-gap: .4rem; }
-#buhu-figure.is-flying .buhu-choice { pointer-events: none; }
+#buhu-scene-bubble .speech-title { font: 700 46px var(--pen); fill: #9c401c; }
 .hot-halo { opacity: 0; transition: opacity .2s; }
 .scene-hot:is(:hover,:focus-visible,.is-selected) .hot-halo { opacity: 1; }
-.guide { display: flex; align-items: center; gap: .8rem; padding: .9rem 1rem; font-size: .93rem; line-height: 1.4; }
-.guide .chef { width: 3.5rem; }
-#buhu-hint button, #zoom-cafe {
-  font-size: .83rem; color: var(--accent); border: 1px solid var(--line);
-  background: var(--ground); font-weight: 600; padding: .55rem .7rem; border-radius: .7rem;
-}
-#buhu-hint button { margin: .35rem .25rem 0 0; }
-#zoom-cafe { margin-left: auto; display: flex; align-items: center; gap: .45rem; }
-#zoom-cafe:hover, #buhu-hint button:hover { border-color: var(--accent); }
-.builder.wide { grid-template-columns: 1fr; }
-.builder.wide .shop { position: static; }
-.builder.wide #scene { min-width: 60rem; }
-.scene-links { display: none; }
-@media (max-width: 64rem) {
-  .builder.wide .scene-links {
-    display: flex; justify-content: space-evenly; border-bottom: 1px solid var(--line);
-  }
-  .scene-links button { flex: 1; background: none; color: var(--accent); font-size: .87rem; font-weight: 700; border: 0; min-height: 44px; }
-  .scene-links button:hover { background: var(--wash); }
-}
-@media(max-width: 46rem) {
-  .guide { padding: .7rem; font-size: .86rem; gap: .5rem; }
-  .guide .chef { width: 2.85rem; }
-  #zoom-cafe span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-  #zoom-cafe { padding: .65rem; }
-}
-
 .hidden { display: none !important; }
 
-/* --- Box-Builder ----------------------------------------------------------- */
-.builder { display: grid; gap: clamp(1rem, 2.1vw, 2rem); align-items: start; }
+/* --- Bstelle: ei Frag aufs Mal ---------------------------------------------- */
+.builder { display: grid; gap: clamp(.8rem, 2.1vw, 2rem); align-items: start; }
 .builder > * { min-width: 0; }
-@media (min-width: 64rem) {
-  .builder { grid-template-columns: 1.55fr minmax(23rem, 1fr); }
-}
-@media (min-width: 64rem) and (min-height: 52rem) {
+@media (min-width: 60rem) {
+  .builder { grid-template-columns: 1.5fr minmax(24rem, 1fr); }
   .shop { position: sticky; top: calc(var(--header) + 1rem); }
 }
+/* Fixi Mindeschthöchi: so gumpet bim Schrittwächsel nüt drunder. */
+.order {
+  display: flex; flex-direction: column; min-height: 33.5rem;
+  background: var(--raised); border: 1px solid var(--line); border-radius: 1.2rem; box-shadow: var(--shadow);
+  padding: 1.1rem clamp(.9rem, 1.6vw, 1.5rem) 0;
+  scroll-margin-top: .75rem;
+}
+.guide { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: 1.1rem; min-height: 9rem; padding: .7rem 1.4rem .7rem 1rem; }
+.guide svg { width: 100%; overflow: visible; }
+.says { position: relative; background: var(--wash); border-radius: 1.1rem; padding: .75rem 1rem; }
+.says::before { content: ""; position: absolute; left: -.55rem; top: calc(50% - .5rem); border: .5rem solid transparent; border-right-color: var(--wash); border-left: 0; }
+.says p { margin: 0; font-size: 1.08rem; line-height: 1.4; text-wrap: pretty; }
+.says .quiet { display: block; min-height: 2.75rem; padding: 0; }
+/* Ufem Handy bliibt de Buhu under de Chopfzile chläbe, so isch er i jedem Schritt debii. */
+@media (max-width: 59.99rem) {
+  .shop { display: contents; }
+  .scene-card { border-radius: 1.2rem; overflow: hidden; }
+  .guide { position: sticky; top: var(--header); z-index: 3; background: var(--raised); border: 1px solid var(--line); border-radius: 0 0 1.2rem 1.2rem; box-shadow: var(--shadow); }
+}
+@media (max-width: 40rem) {
+  .guide { grid-template-columns: 4.6rem 1fr; gap: .9rem; height: 5.9rem; min-height: 0; padding: .3rem .7rem; }
+  .says { padding: .45rem .8rem; }
+  .says p { font-size: .9rem; line-height: 1.3; }
+  .says .quiet { min-height: 0; padding: .25rem 0; }
+}
+.order-top { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .55rem 1rem; margin: 0 0 1rem; }
+.order-top h3 { margin: 0; font-size: 1.5rem; }
+.order-top h3:focus { outline: none; }
+#step-count { font-size: .88rem; color: var(--ink-soft); }
+.progress { grid-column: 1/-1; display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; }
+.progress i { height: .3rem; border-radius: 1rem; background: var(--line); transition: background .3s; }
+.progress i.done { background: var(--accent); }
+.step[hidden] { display: none; }
+.step { display: grid; gap: .7rem; align-content: start; padding-bottom: 1rem; }
+.small { font-size: .82rem; line-height: 1.45; color: var(--ink-soft); margin: 0; }
 
-.panel {
-  background: var(--raised);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  box-shadow: var(--shadow);
-  padding: 1.4rem;
+.choices { display: grid; gap: .6rem; }
+.choice {
+  display: grid; grid-template-columns: 4rem 1fr auto; align-items: center; gap: .9rem; width: 100%; min-height: 5.2rem;
+  padding: .55rem 1.1rem .55rem .7rem; text-align: left; color: var(--ink);
+  background: var(--ground); border: 2px solid var(--line); border-radius: 1rem;
 }
-.steps { container-type: inline-size; background: var(--raised); border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); }
-.steps .panel { background: transparent; border: 0; border-radius: 0; padding: 0 clamp(.9rem, 1.5vw, 1.45rem); box-shadow: none; }
-.steps .panel + .panel { border-top: 1px solid var(--line); }
-.panel h3 { display: flex; align-items: center; gap: 0.6rem; }
-.steps h3 { margin: 0; font-size: clamp(1.02rem, 1.34vw, 1.24rem); }
-.step-num {
-  display: grid; place-items: center; width: 1.8rem; height: 1.8rem;
-  border-radius: 50%; flex: none; background: var(--wash); color: var(--ink-soft);
-  font: 650 .86rem var(--font-body);
-}
-[data-open="true"] .step-num { background: var(--accent); color: var(--raised); }
-.step-body { padding-bottom: 1.2rem; }
-.step-body > :last-child { margin-bottom: 0; }
-.size-row-cookie { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: .7rem; }
-.cookie-size-chip {
-  display: grid; place-items: center; gap: .08rem;
-  padding: .7rem .2rem; border-radius: .8rem; background: var(--ground); font-size: .93rem;
-}
-.size-art { width: 3.4rem; transform: scale(var(--size)); }
-.cookie-size-chip small { color: var(--ink-soft); font-weight: 500; }
-.cookie-size-chip .price { font-size: .8rem; color: var(--accent); }
-.mood-chip[aria-pressed="true"], .size-btn[aria-pressed="true"], .pickup-day[aria-pressed="true"] {
-  background: var(--wash); color: var(--ink); border-color: var(--accent); box-shadow: inset 0 0 0 .5px var(--accent);
-}
-.mood-chip:hover, .size-btn:hover, .pickup-day:hover { border-color: var(--accent); }
-@media (max-width: 32rem) {
-  .step-head { gap: .5rem; }
-  .pickup-calendar .pickup-calendar-week { gap: .17rem; }
-  .pickup-calendar .pickup-day { font-size: .67rem; padding-inline: 0; min-width: 0; }
-  .cookie-size-chip { font-size: .84rem; }
-  .cookie-size-chip .price { font-size: .73rem; }
-  .size-row-cookie { gap: .35rem; }
-}
+.choice .pic { display: grid; place-items: center; height: 4rem; }
+.choice .art { width: calc(4rem * var(--size, 1)); }
+.choice .num { font: 600 2.2rem/1 var(--font-display); color: var(--accent); letter-spacing: -.04em; }
+.choice strong { display: block; font: 600 1.15rem/1.25 var(--font-display); letter-spacing: -.02em; }
+.choice small { color: var(--ink-soft); font-size: .88rem; }
+.choice .price { font-weight: 700; font-variant-numeric: tabular-nums; }
+.choice:hover { border-color: var(--accent); }
+.choice[aria-pressed="true"] { border-color: var(--accent); background: var(--wash); }
 
-/* Uf schmale Chärtli chunnt d'Uuswahl under d'Frag, ohni de Titel z'verdränge. */
-@container (max-width: 26rem) {
-  .step-head {
-    display: grid; grid-template-columns: auto 1fr auto;
-    gap: .15rem .65rem; padding-block: .85rem;
-  }
-  .step-sum { grid-column: 2; margin-left: 0; text-align: left; font-size: .8rem; }
-  .step-sum:empty { display: none; }
-  .step-num { grid-column: 1; grid-row: 1; }
-  .step-chev { grid-column: 3; grid-row: 1; }
-  .step-head:has(.step-sum:not(:empty)) :is(.step-chev, .step-num) { grid-row: 1/3; }
-}
-
-.size-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.size-btn {
-  border: 1.5px solid var(--line);
-  background: var(--ground);
-  color: var(--ink);
-  border-radius: 0.8rem;
-  padding: .6rem;
-  flex: 1 0 7rem;
-  text-align: left;
-  min-width: 7.2rem;
-}
-.size-btn strong { display: block; font-size: .92rem; }
-.size-btn span { font-size: 0.82rem; color: var(--ink-soft); }
-
-.item-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
-.item-row {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 0.8rem;
-  padding: 0.55rem 0.75rem;
-  background: var(--ground);
-}
-.item-icon { width: 2.6rem; height: 2.6rem; flex-shrink: 0; }
-.item-info { flex: 1; min-width: 0; }
-.item-info strong { display: block; font-size: 0.98rem; }
-.item-info small { color: var(--ink-soft); font-size: 0.8rem; }
-.v-plus { color: var(--accent); font-weight: 700; }
-.item-info small.allergens { display: block; margin-top: 0.2rem; font-size: 0.75rem; color: var(--accent); font-weight: 600; }
-.allergy-note { margin-top: 1rem; padding: 0.7rem 0.9rem; border-left: 3px solid var(--accent); background: var(--ground); border-radius: 0 0.5rem 0.5rem 0; }
-.qty { display: flex; align-items: center; gap: 0.45rem; }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-row { display: flex; align-items: center; gap: .75rem; padding: .3rem 0; border-bottom: 1px solid var(--line); }
+.item-icon { width: 2.9rem; flex: none; }
+.item-info { flex: 1; min-width: 0; line-height: 1.3; }
+.item-info strong { display: block; font-size: .98rem; }
+.item-info small { color: var(--ink-soft); font-size: .79rem; }
+.qty { display: flex; align-items: center; }
 .qty button {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent);
-  background: transparent;
-  color: var(--accent);
-  font-weight: 700;
-  line-height: 1;
+  display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--accent); font-size: 1.25rem; padding: 0;
 }
-.qty button:disabled { opacity: 0.35; cursor: not-allowed; }
-.qty output { min-width: 1.2rem; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
-.vqty { display: grid; gap: 0.35rem; }
-.qty-line { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; }
-.qty-line small { color: var(--ink-soft); font-size: 0.75rem; }
+.qty button::before { content: attr(data-op); display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1.5px solid; border-radius: 50%; line-height: 1; }
+.qty button[data-op="+"]:not(:disabled)::before { background: var(--accent); color: var(--raised); border-color: var(--accent); }
+.qty button:disabled { opacity: .35; cursor: default; }
+.qty output { min-width: 1.4rem; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
 
-/* Uf schmale Bildschirm: Name/Beschriibig chriegt di ganzi Breiti, d'Mängi-Chnöpf
-   rutsched uf e eigeni Zeile drunter – susch wird de Text zämequetscht. */
-@media (max-width: 34rem), (min-width: 64rem) {
-  .item-row { flex-wrap: wrap; row-gap: 0.6rem; }
-  .item-info { flex: 1 1 8rem; }          /* Icon + Text zäme uf de erschte Zeile */
-  .vqty { flex: 1 1 100%; }               /* Mängi-Chnöpf uf e eigeni Zeile drunter */
-  .qty-line { justify-content: space-between; }
-  .qty-line small { font-size: 0.84rem; }
-  .item-row .qty { gap: 0.6rem; }
+.switch { display: flex; align-items: center; gap: .8rem; min-height: 44px; cursor: pointer; line-height: 1.3; }
+.switch input {
+  appearance: none; flex: none; width: 2.9rem; height: 1.7rem; margin: 0; border-radius: 2rem; cursor: pointer;
+  background: var(--raised); border: 2px solid var(--ink-soft); position: relative; transition: background .2s, border-color .2s;
 }
-.sonder-row { margin-top: 0.9rem; font-size: 0.95rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; }
-#sonder-next { margin-top: 1rem; font-size: .9rem; }
-.sonder-row.hidden ~ #sonder-next { display: none; }
-.edit-packaging {
-  background: none; border: 0; padding: 0 .5rem; text-decoration: underline;
-  font-size: .85rem; color: var(--accent);
-}
-.sonder-row input { width: 4.5rem; font: inherit; padding: 0.3rem 0.4rem; border: 1.5px solid var(--line); border-radius: 0.5rem; background: var(--ground); color: var(--ink); }
-.cup-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.switch input::after { content: ""; position: absolute; top: .2rem; left: .2rem; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--ink-soft); transition: translate .2s, background .2s; }
+.switch input:checked { background: var(--accent); border-color: var(--accent); }
+.switch input:checked::after { translate: 1.2rem 0; background: var(--raised); }
+.switch strong { display: block; font-size: .95rem; }
+.switch small { color: var(--ink-soft); font-size: .82rem; }
+:is(input, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.coffee-note { font-size: 0.9rem; color: var(--ink-soft); }
-.demo-toggle {
-  border: 1px dashed var(--accent);
-  background: transparent;
-  color: var(--accent);
-  border-radius: 0.6rem;
-  padding: 0.4rem 0.8rem;
-  font-size: 0.82rem;
-  margin-top: 0.8rem;
+.pickup-calendar { display: grid; gap: .35rem; }
+.pickup-calendar-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
+.pickup-dow { text-align: center; font-size: .8rem; color: var(--ink-soft); }
+.pickup-day {
+  border: 2px solid var(--line); background: var(--ground); color: var(--ink); border-radius: .7rem;
+  height: 3.3rem; padding: 0; line-height: 1.15; font-weight: 650; font-size: .92rem;
+}
+.pickup-day .cup { display: block; font-size: .78rem; }
+.pickup-day:hover { border-color: var(--accent); }
+.pickup-day:disabled { background: none; border-color: transparent; color: var(--ink-soft); opacity: .55; cursor: default; }
+.pickup-day[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--raised); }
+
+.quiet { background: none; border: 0; color: var(--accent); font-weight: 650; min-height: 44px; padding: 0 .3rem; text-decoration: underline; text-underline-offset: .25em; justify-self: start; }
+.quiet[aria-pressed="true"] { background: var(--wash); border-radius: .7rem; padding: 0 .9rem; text-decoration: none; }
+.coffee { border-top: 1px solid var(--line); padding-top: .7rem; }
+.coffee h4 { margin: 0 0 .2rem; font: 600 1.1rem var(--font-display); }
+.note { display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; }
+.note textarea { font: 400 1rem/1.4 var(--font-body); width: 100%; padding: .6rem .7rem; border: 1.5px solid var(--line); border-radius: .7rem; background: var(--ground); color: var(--ink); resize: vertical; }
+
+#summary-list { list-style: none; margin: 0; padding: 0; font-size: .95rem; font-variant-numeric: tabular-nums; }
+#summary-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .3rem 0 .1rem; }
+#summary-list li + li:not(.sub) { border-top: 1px solid var(--line); margin-top: .35rem; padding-top: .45rem; }
+#summary-list .sub { color: var(--ink-soft); font-size: .86rem; padding: 0; }
+#summary-list .tools { justify-content: start; gap: .6rem; padding: 0; }
+#summary-list .quiet { font-size: .86rem; }
+
+.order-nav {
+  position: sticky; bottom: 0; z-index: 2; margin: auto calc(-1 * clamp(.9rem, 1.6vw, 1.5rem)) 0; border-radius: 0 0 1.2rem 1.2rem;
+  display: flex; align-items: center; gap: .8rem; background: var(--raised); border-top: 1px solid var(--line);
+  padding: .7rem clamp(.9rem, 1.6vw, 1.5rem) calc(.7rem + env(safe-area-inset-bottom));
+}
+#order-total { white-space: nowrap; margin-left: auto; font-weight: 750; font-variant-numeric: tabular-nums; }
+.order-nav .btn { min-width: 8rem; text-align: center; transition: background-color .2s, color .2s, border-color .2s; }
+.order-nav [hidden] { display: none; }
+.btn[aria-disabled="true"], .btn[aria-disabled="true"]:hover { filter: none; transform: none; background: var(--wash); border-color: var(--line); color: var(--ink-soft); }
+@media (max-width: 30rem) {
+  .order-top h3 { font-size: 1.35rem; }
+  .pickup-calendar, .pickup-calendar-week { gap: .22rem; }
+  .pickup-day { font-size: .8rem; height: 3rem; }
+  .choice { min-height: 4.7rem; }
+  .order-nav .btn { min-width: 6.6rem; padding-inline: 1.1rem; }
 }
 
-.summary { display: grid; gap: 1rem; margin-top: clamp(1rem, 2.1vw, 2rem); }
-.summary h3 { font-size: 1.45rem; }
-.summary h3 svg { color: var(--accent); }
-.summary .btn { font-size: .95rem; }
-.summary [aria-disabled="true"] { opacity: .52; cursor: not-allowed; }
-@media (min-width: 46rem) {
-  .summary { grid-template-columns: minmax(0, 1fr) 18rem; gap: 8%; align-items: center; padding: 1.8rem 2rem; }
+@media (max-width: 22.5rem) {
+  .item-row { gap: .45rem; }
+  .item-icon { width: 2.1rem; }
+  .qty button { width: 38px; }
+  .order-nav { gap: .5rem; }
+  .order-nav .btn { min-width: 0; padding-inline: 1rem; }
 }
-.summary li span:last-child { flex-shrink: 0; text-align: right; }
-@media (max-width: 34rem) {
-  .summary { padding: 1rem; }
-  .summary li { flex-wrap: wrap; gap: .25rem; }
-  .summary li span:last-child { margin-left: auto; }
-}
-.summary ul:last-child { margin-bottom: 0; }
-.summary ul { list-style: none; margin: 0 0 1rem; padding: 0; }
-.summary li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block: 0.4rem;
-  border-bottom: 1px dashed var(--line);
-  font-size: 0.95rem;
-  font-variant-numeric: tabular-nums;
-}
-.summary .total { font-weight: 700; border-bottom: none; font-size: 1.05rem; }
-.summary .empty { color: var(--ink-soft); border-bottom: none; }
-.fill-state { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.8rem; }
-.fill-state strong { color: var(--ink); }
-.summary .btn { display: block; width: 100%; text-align: center; margin-bottom: 0.6rem; }
-.box-x {
-  border: 1.5px solid var(--accent);
-  background: transparent;
-  color: var(--accent);
-  border-radius: 50%;
-  width: 1.5rem;
-  height: 1.5rem;
-  line-height: 1;
-  font-weight: 700;
-  padding: 0;
-  margin-left: 0.4rem;
-}
-.box-edit {
-  border: 1.5px solid var(--line);
-  background: transparent;
-  border-radius: 50%;
-  width: 1.5rem;
-  height: 1.5rem;
-  line-height: 1;
-  font-size: 0.75rem;
-  padding: 0;
-  margin-left: 0.4rem;
-}
-.box-edit:hover { border-color: var(--accent); }
-.summary li.sub { border-bottom: none; padding-block: 0.1rem; font-size: 0.85rem; color: var(--ink-soft); }
 
 /* --- Über mich / Footer ---------------------------------------------------- */
 .about .wrap { display: grid; gap: 1.5rem; }
@@ -941,55 +732,16 @@ body::after {
   border-top: 1px solid var(--line); font-size: 0.82rem;
 }
 
-/* --- Fixi Schritt-Leiste unde --------------------------------------------- */
-#step-bar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-  background: var(--raised); border-top: 1px solid var(--line);
-  box-shadow: 0 -6px 20px rgba(46, 32, 21, 0.16);
-  padding-bottom: env(safe-area-inset-bottom);
-}
-#step-bar.hidden { display: none !important; }
-.sb-wrap {
-  width: min(100% - 1.6rem, 64rem); margin-inline: auto;
-  display: flex; align-items: center; gap: 0.9rem; padding-block: 0.6rem;
-}
-.sb-info { display: grid; min-width: 0; flex: 1; }
-#sb-step { font-size: 0.9rem; line-height: 1.25; }
-#sb-detail { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.4; text-wrap: pretty; }
-#sb-total { font-weight: 800; font-size: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sb-btn {
-  background: var(--ink); color: var(--ground); text-decoration: none;
-  font-weight: 650; font-size: 0.88rem; border-radius: 2rem;
-  padding: 0.55rem 1.1rem; white-space: nowrap;
-}
-.sb-btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
-/* D'Leiste würd susch de Fuessberiich verdecke */
-body.has-step-bar { padding-bottom: 4.6rem; }
-
-@media (max-width: 30rem) {
-  #sb-total { font-size: 0.85rem; }
-  .sb-wrap { gap: .45rem; }
-  #sb-step { font-size: .82rem; }
-  .sb-btn { padding: .6rem .7rem; font-size: .8rem; }
-  #sb-detail { font-size: .72rem; }
-}
-@media (max-width: 25rem) {
-  .sb-wrap { display: grid; grid-template-columns: 1fr auto; gap: .2rem .7rem; padding-block: .45rem; }
-  .sb-info { grid-row: 1/3; gap: .16rem; }
-  #sb-total { text-align: center; line-height: 1.2; }
-  .sb-btn { padding: .45rem .9rem; text-align: center; }
-  body.has-step-bar { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom)); }
-}
-
 /* --- Admin-Panel ---------------------------------------------------------- */
 .footer-copy { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-#admin-toggle { border: 0; color: inherit; background: transparent; padding: .4rem; }
+#admin-toggle, #motion-toggle { border: 0; min-height: 44px; font-size: inherit; color: inherit; background: transparent; padding: .4rem; }
 @media (max-width: 42rem) {
   .admin-modal .admin-modal-content, .admin-modal .admin-modal-header { padding: .9rem; }
   .admin-modal h2 { font-size: 1.35rem; }
   .admin-calendar .admin-calendar-day { padding: .5rem .1rem; font-size: .78rem; }
 }
-#admin-toggle:hover { text-decoration: underline; }
+#motion-toggle { margin-left: auto; }
+:is(#admin-toggle, #motion-toggle):hover { text-decoration: underline; }
 
 .admin-modal { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; background: var(--ground); overflow: auto; }
 .admin-modal.open { display: flex; }
@@ -1043,25 +795,12 @@ body.has-step-bar { padding-bottom: 4.6rem; }
 .admin-calendar-day.has-coffee { background: var(--accent-bright); color: #2E2015; border-color: var(--accent); }
 .admin-calendar-day.disabled { opacity: 0.5; cursor: not-allowed; }
 
-/* --- Kunde: Abholtag-Kalender ---------------------------------------------- */
-.pickup-calendar { display: grid; gap: 0.4rem; margin-top: 0.8rem; }
-.pickup-calendar-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; }
-.pickup-day {
-  border: 1.5px solid var(--line); background: var(--ground); color: var(--ink);
-  border-radius: 0.6rem; padding: 0.4rem 0.2rem; text-align: center;
-  font-size: 0.75rem; line-height: 1.3; cursor: pointer;
-}
-.pickup-day .dow { display: block; font-size: 0.68rem; color: var(--ink-soft); }
-.pickup-day .dnum { display: block; font-weight: 700; }
-.pickup-day .cup { display: block; font-size: 0.75rem; }
-
 .site-footer .back-top { border: 1px solid var(--line); display: grid; place-items: center; width: 3rem; height: 3rem; position: relative; margin: -1.5rem auto 1.7rem; background: #fff9ed; color: #302620; border-radius: 50%; text-decoration: none; font-size: 1.4rem; }
 .footer-brand { display: flex; gap: .6rem; align-items: center; }
 .footer-brand .chef { width: 2.5rem; }
 @keyframes float { 50% { transform: translateY(-4px) rotate(4deg); } }
 @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media(prefers-reduced-motion: no-preference) {
-  .hero-copy { animation: arrive .65s ease-out both; }
   .sorte-card.present, .about-photo.present .art, .pickup-title.present .art {
     animation: arrive .55s ease-out backwards; animation-delay: var(--delay, 0s);
   }
@@ -1080,15 +819,13 @@ body.has-step-bar { padding-bottom: 4.6rem; }
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <radialGradient id="warm"><stop stop-color="#ffe9a6" stop-opacity=".95"/><stop offset=".55" stop-color="#ffd36e" stop-opacity=".5"/><stop offset="1" stop-color="#ffc24a" stop-opacity="0"/></radialGradient>
     <!-- Usschnitte für d'bewegliche Sache uf de Theke. -->
     <pattern id="kraft" width="1" height="1" viewBox="20 12 575 571" preserveAspectRatio="none">
       <image href="assets/cafe-details.webp" width="1254" height="1254"/>
     </pattern>
     <pattern id="gift" width="1" height="1" viewBox="627 725 624 430">
       <image href="assets/cafe-details.webp" width="1254" height="1254"/>
-    </pattern>
-    <pattern id="ribbon-bag" width="1" height="1" viewBox="40 810 344 410">
-      <image href="assets/menu.webp" width="1254" height="1254"/>
     </pattern>
     <pattern id="espresso-machine" width="1" height="1" viewBox="675 5 540 595">
       <image href="assets/cafe-details.webp" width="1254" height="1254"/>
@@ -1117,33 +854,8 @@ body.has-step-bar { padding-bottom: 4.6rem; }
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-copy">
-        <span class="eyebrow">Handgmachti Cookies us Dübendorf bi Züri</span>
-        <h1>De Schreck isch nur,<br><em>wenn’s kei meh het.</em></h1>
-        <p class="lead">…drum bstell en jetzt, bevor de Kolleg de letscht wett.</p>
-        <div class="welcome">
-          <svg viewBox="-112 -116 224 228" aria-hidden="true"><use href="#buhu-body"/></svg>
-          <span>Hoi, ich bi de Buhu!</span>
-          <svg class="trail" viewBox="0 0 110 50" aria-hidden="true"><path d="M4 22C28 37 68 48 68 22S32 14 49 34Q71 52 106 12"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="hero-art">
-      <img src="assets/window.webp" width="1536" height="1024" fetchpriority="high" alt="En helle Lotus-Cookie und en dunkle Schoggi-Cookie mit wiisser Drizzle am Fänschter vom Café">
-      <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-  </section>
-
-  <section class="coming-soon-band hidden" id="coming-soon">
-    <div class="wrap">
-      <span class="cs-badge">Bald neu</span>
-      <ul class="cs-list" id="coming-soon-list"></ul>
-    </div>
-  </section>
-
-  <div class="approach" hidden>
+  <!-- D’Siite fangt vor em Lade aa. Scrolle oder «Chumm ine» gaht dur d’Schiebetüre is Café. -->
+  <section class="approach" aria-label="Vor de BuhuBakery">
     <div class="entry-stage">
       <div class="entry-paper"></div>
       <div class="tea-room" aria-hidden="true">
@@ -1157,15 +869,17 @@ body.has-step-bar { padding-bottom: 4.6rem; }
       <div class="shop-front" aria-hidden="true">
         <div class="door-track"><i id="slide-left"></i><i id="slide-right"></i></div>
       </div>
-      <a class="enter-link" href="#cafe">
-        <span>Chumm ine
+      <div class="front-copy">
+        <p>Handgmachti Cookies us Dübendorf bi Züri</p>
+        <h1>De Schreck isch nur, <em>wenn’s kei meh het.</em></h1>
+        <a class="enter-link" href="#cafe">Chumm ine
           <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M10 2v15m-6-6 6 6 6-6"/>
           </svg>
-        </span>
-      </a>
+        </a>
+      </div>
     </div>
-  </div>
+  </section>
 
   <section class="section" id="cafe">
     <div class="wrap">
@@ -1174,7 +888,6 @@ body.has-step-bar { padding-bottom: 4.6rem; }
           <span class="eyebrow">S'Café</span>
           <h2>Bau dir dini <em>Cookie-Tüte</em></h2>
         </div>
-        <p>Stell dini Tüte direkt im Café zäme oder folg de fünf Schritt mit Buhu.</p>
       </div>
       <div class="builder">
         <div class="shop">
@@ -1187,14 +900,15 @@ body.has-step-bar { padding-bottom: 4.6rem; }
             <g id="g-holiday-decor"></g>
           </g>
           <g id="g-menu-board" class="hidden" transform="translate(48 82)">
-            <rect width="238" height="258" rx="9" fill="#704022" stroke="#422c1d" stroke-width="3"/>
-            <rect x="7" y="7" width="224" height="244" rx="5" fill="#293d38" stroke="#ecbf80" stroke-width="2"/>
+            <rect width="238" height="190" rx="9" fill="#704022" stroke="#422c1d" stroke-width="3"/>
+            <rect x="7" y="7" width="224" height="176" rx="5" fill="#293d38" stroke="#ecbf80" stroke-width="2"/>
             <text x="119" y="47" text-anchor="middle" font-family="Caveat" font-size="39" fill="#ffebc5">Kafi-Charte</text>
             <path d="M23 61H215" stroke="#e7c894" stroke-dasharray="3 4"/>
           </g>
           <g id="g-coffee-machine" class="hidden">
             <rect x="291" y="228" width="145" height="159" fill="url(#espresso-machine)"/>
           </g>
+          <ellipse id="step-glow" rx="1" ry="1" fill="url(#warm)" pointer-events="none"/>
           <g id="g-shelf" text-anchor="middle" fill="#48291d" font-weight="700"></g>
           <g id="g-counter">
             <g transform="translate(88 399)" text-anchor="middle" aria-hidden="true">
@@ -1202,16 +916,6 @@ body.has-step-bar { padding-bottom: 4.6rem; }
               <rect x="5" y="5" width="250" height="41" rx="4" fill="none" stroke="#f3dcb5"/>
               <text x="130" y="35" font-size="32" font-family="Caveat" font-weight="700" fill="#fff2d7">Buhu Bakery</text>
               <g fill="#f3dcb5"><circle cx="21" cy="25" r="3"/><circle cx="239" cy="25" r="3"/></g>
-            </g>
-            <g id="g-variant-scene" text-anchor="middle" font-size="19" font-weight="700">
-              <g class="scene-hot" data-variant="plain" tabindex="0" role="button" aria-label="Cookies eifach so – ohni Soft Melt Chärn">
-                <rect x="376" y="400" width="140" height="49" rx="10"/>
-                <text x="446" y="431">Eifach so</text>
-              </g>
-              <g class="scene-hot" data-variant="melt" tabindex="0" role="button" aria-label="Cookies mit Soft Melt Chärn">
-                <rect x="524" y="400" width="219" height="49" rx="10"/>
-                <text x="633" y="431">Mit Soft Melt Chärn</text>
-              </g>
             </g>
             <g id="g-vitrine"><g id="vitrine-cookies"></g></g>
           </g>
@@ -1225,11 +929,6 @@ body.has-step-bar { padding-bottom: 4.6rem; }
             <g id="buhu-tilt">
             <g id="buhu-body">
               <!-- D’Figur und de Flügel sind zwei Usschnitte vom gliiche Aquarell. -->
-              <g id="buhu-sparkles" fill="#ffd079">
-                <path d="M-100 -31l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/>
-                <path d="M91 -69l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>
-                <circle cx="-94" cy="37" r="4"/>
-              </g>
               <!-- De Flügel dreit am Flügelansatz hinder em Stoff. -->
               <g transform="scale(.154) translate(-627 -627)">
                 <defs>
@@ -1281,86 +980,62 @@ body.has-step-bar { padding-bottom: 4.6rem; }
 
         </svg>
       </div>
-          <div class="scene-links" role="group" aria-label="Im vergrösserete Café navigiere">
-            <button type="button" data-center=".14" id="jump-coffee">Kafi</button>
-            <button type="button" data-center=".345">Vitrine</button>
-            <button type="button" data-center="buhu">Buhu</button>
-            <button type="button" data-center=".85">Tüte</button>
-          </div>
           <div class="guide">
-            <span class="art chef" aria-hidden="true"></span>
-            <div id="buhu-hint" aria-live="polite"></div>
-            <button id="zoom-cafe" type="button" aria-pressed="false" aria-controls="scene" title="Café vergrössere">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg>
-              <span>Vergrössere</span>
-            </button>
+            <svg viewBox="-112 -116 224 228" aria-hidden="true"><use href="#buhu-body"/></svg>
+            <div class="says"><p id="buhu-hint" aria-live="polite"></p></div>
           </div>
         </div>
-        <div class="steps">
-          <div class="panel" id="cookiesize-panel">
-            <h3><button class="step-head" type="button" aria-expanded="true"><span class="step-num">1</span> Wie gross söll de Cookie sii?<span class="step-sum"></span><span class="step-chev" aria-hidden="true">▾</span></button></h3>
-            <div class="step-body">
-            <p class="coffee-note">Wähl d’Grössi für jede Cookie i dinere Tüte.</p>
-            <div class="mood-row size-row-cookie" role="group" aria-label="Cookie-Grössi wähle" id="cookie-size-chips"></div>
-            </div>
+
+        <!-- Ei Frag aufs Mal. De Buhu näbedra (.guide) hilft i jedem Schritt. -->
+        <div class="order" id="bstellig">
+          <div class="order-top">
+            <h3 id="step-title" tabindex="-1"></h3>
+            <span id="step-count"></span>
+            <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           </div>
-          <div class="panel" id="size-panel">
-            <h3><button class="step-head" type="button" aria-expanded="true"><span class="step-num">2</span> Wie vill Cookies?<span class="step-sum"></span><span class="step-chev" aria-hidden="true">▾</span></button></h3>
-            <div class="step-body">
-            <div class="size-row" role="group" aria-label="Grössi" id="size-buttons"></div>
-            <div class="sonder-row hidden" id="sonder-row">
-              <label>Wie vill Cookies? (13–30)
-                <input type="number" id="sonder-qty" min="13" max="30" value="13">
-              </label>
-              <span class="coffee-note">Für no meh: schriib mer eifach diräkt.</span>
-            </div>
-            <p class="coffee-note" style="margin-top:1rem;" id="packaging-note"></p>
-            <div class="cup-row" role="group" aria-label="Verpackig" id="packaging-buttons"></div>
-            <button type="button" class="btn btn-primary" id="sonder-next">Wiiter zu de Cookies</button>
-            </div>
+
+          <div class="step" data-step="0">
+            <div class="choices" role="group" aria-labelledby="step-title" id="cookie-size-chips"></div>
           </div>
-          <div class="panel" id="cookies-panel">
-            <h3><button class="step-head" type="button" aria-expanded="true"><span class="step-num">3</span> Cookies uswähle<span class="step-sum"></span><span class="step-chev" aria-hidden="true">▾</span></button></h3>
-            <div class="step-body">
-            <p class="coffee-note" style="margin-top:0;"><strong>Und wie wettsch si?</strong> Das gilt für d’Cookies, wo du i de Vitrine aatippsch.</p>
-            <div class="mood-row" role="group" aria-label="Cookie-Variante wählen">
-              <button class="mood-chip variant-chip" data-variant="plain" aria-pressed="true">eifach als Cookie</button>
-              <button class="mood-chip variant-chip" data-variant="melt" aria-pressed="false">mit Soft Melt Chärn</button>
-            </div>
+          <div class="step" data-step="1" hidden>
+            <div class="choices" role="group" aria-labelledby="step-title" id="size-buttons"></div>
+          </div>
+          <div class="step" data-step="2" hidden>
             <ul class="item-list" id="cookie-list"></ul>
-            <p class="coffee-note allergy-note" id="allergy-note"></p>
-            </div>
+            <label class="switch"><input type="checkbox" role="switch" id="melt"><span><strong>Mit Soft Melt Chärn</strong><small>flüssig i de Mitti, + CHF 0.50 pro Cookie</small></span></label>
+            <p class="small" id="allergy-note"></p>
           </div>
-          <div class="panel" id="coffee-panel">
-            <h3><button class="step-head" type="button" aria-expanded="true"><span class="step-num">4</span> Kafi drzue?<span class="step-sum"></span><span class="step-chev" aria-hidden="true">▾</span></button></h3>
-            <div class="step-body">
-            <p class="coffee-note"><strong id="coffee-day-label"></strong> Kafi gits nöd a jedem Tag – nur a de Täg mit ☕-Symbol im Kalender bi Schritt 5.</p>
-            <div id="coffee-content"></div>
-            <button class="demo-toggle" id="coffee-demo" aria-pressed="false">Vorschau: Kafi-Tag simuliere ☕</button>
-            </div>
-          </div>
-          <div class="panel" id="pickup-panel">
-            <h3><button class="step-head" type="button" aria-expanded="true"><span class="step-num">5</span> Wunsch-Abholtag<span class="step-sum"></span><span class="step-chev" aria-hidden="true">▾</span></button></h3>
-            <div class="step-body">
-            <p class="coffee-note">Abhole chasch jede Tag – wähl eifach en Tag i de nächschte 4 Wuche (mindeschtens 2 Täg im Vorus). A de Täg mit ☕ gits au Kafi zum Mitnäh.</p>
+          <div class="step" data-step="3" hidden>
             <div class="pickup-calendar" id="pickup-calendar"></div>
-            <label style="display:block;margin-top:1rem;">
-              <span style="font-size:0.9rem;font-weight:600;">Es anders Datum (wiiter wäg als 4 Wuche) oder en Sonderwunsch?</span>
-              <textarea id="order-note" rows="2" placeholder="z.B. gwünschte Termin i 2 Mönet, Sonderbstellig über 30 Cookies, Allergie-Frag …" style="width:100%;margin-top:0.4rem;padding:0.6rem;border:1.5px solid var(--line);border-radius:0.6rem;background:var(--ground);color:var(--ink);font:inherit;resize:vertical;"></textarea>
-            </label>
+            <button type="button" class="quiet" id="other-day" aria-pressed="false">Es spöters Datum</button>
+            <div id="coffee-content"></div>
+          </div>
+          <div class="step" data-step="4" hidden>
+            <ul id="summary-list"></ul>
+            <label class="switch"><input type="checkbox" role="switch" id="gift-box"><span><strong>Als Gschänk iipacke</strong><small>Gschänk-Box statt Papiertüte, + CHF 2.50</small></span></label>
+            <label class="note"><span id="note-label"></span><textarea id="order-note" rows="2"></textarea></label>
+            <button class="quiet" id="add-box-btn" type="button">+ No e Tüte drzue</button>
+            <div id="sent-help" hidden>
+              <p class="small">Isch kei Mail ufgange? Kopier de Text und schick en a <strong>bestellung@buhubakery.ch</strong>.</p>
+              <button class="quiet" id="copy-order" type="button">Text kopiere</button>
             </div>
+          </div>
+
+          <div class="order-nav">
+            <button type="button" class="quiet" id="step-back">Zrugg</button>
+            <span id="order-total"></span>
+            <button type="button" class="btn btn-primary" id="step-next">Wiiter</button>
+            <a class="btn btn-primary" id="order-btn" href="#" hidden>Aafrag schicke</a>
           </div>
         </div>
       </div>
-      <div class="panel summary" id="bstellig" aria-live="polite">
-          <div class="receipt"><h3><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l1.5 13a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1L5 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg> Dini Bstellig</h3>
-          <p class="fill-state" id="fill-state">Wähl zerscht d’Aazahl Cookies.</p>
-          <ul id="summary-list"></ul></div>
-          <div class="order-actions">
-          <button class="btn" id="add-box-btn" type="button" aria-disabled="true">+ No eini drzue</button>
-          <a class="btn btn-primary" id="order-btn" href="#" aria-disabled="true">Aafrag per E-Mail schicke</a>
-          </div>
-      </div>
+    </div>
+  </section>
+
+  <section class="coming-soon-band hidden" id="coming-soon">
+    <div class="wrap">
+      <span class="cs-badge">Bald neu</span>
+      <ul class="cs-list" id="coming-soon-list"></ul>
     </div>
   </section>
 
@@ -1418,7 +1093,7 @@ body.has-step-bar { padding-bottom: 4.6rem; }
         <li>
           <span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h14v5a7 7 0 0 1-14 0ZM17 10h2a3 3 0 1 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></svg></span>
           <strong>Kafi-Täg</strong>
-          <span>Am Sunntig chasch en Kafi zum Mitnäh bstelle. Alli Kafi-Täg findsch im Kalender.</span>
+          <span>Am Sunntig chasch en Kafi zum Mitnäh bstelle. D’Kafi-Täg händ im Kalender es ☕.</span>
         </li>
         <li>
           <span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h3"/></svg></span>
@@ -1445,13 +1120,12 @@ body.has-step-bar { padding-bottom: 4.6rem; }
         </details>
         <details class="faq-item">
           <summary>Wie isch das mit de Verpackig?</summary>
-          <div>Jede Cookie chunt einzeln iipackt. Ab 4 Cookies chunt d'ganzi Bstellig zuesätzlich i e bruni Papiertüte –
-            die isch im Priis inbegriffe. Uf Wunsch gits e <strong>schöni Verpackig</strong> mit Bändeli und Sticker
-            (+50 Rp. bis 9 Cookies, +1.– bis 29, +2.50 ab 30) oder e <strong>Gschänk-Box</strong> für +2.50.</div>
+          <div>Jede Cookie chunt einzeln iipackt. D'ganzi Bstellig chunt zuesätzlich i e bruni Papiertüte –
+            die isch im Priis inbegriffe. Uf Wunsch gits e <strong>Gschänk-Box</strong> für CHF 2.50 meh.</div>
         </details>
         <details class="faq-item">
-          <summary>Chan ich meh als 30 Cookies bstelle?</summary>
-          <div>Klar – schriib mer eifach, denn mach ich der es Aagebot.</div>
+          <summary>Chan ich meh als 12 Cookies bstelle?</summary>
+          <div>Klar – leg am Schluss eifach no e Tüte drzue. Für es Fäscht schriib mer a <a href="mailto:bestellung@buhubakery.ch">bestellung@buhubakery.ch</a>, denn mach ich der es Aagebot.</div>
         </details>
       </div>
     </div>
@@ -1486,24 +1160,12 @@ body.has-step-bar { padding-bottom: 4.6rem; }
   </div>
   <div class="wrap footer-copy">
     <span>© 2026 BuhuBakery – mit Liebi bache z’Dübendorf</span>
+    <button id="motion-toggle" type="button" aria-pressed="false">Bewegige aahalte</button>
     <button id="admin-toggle" aria-label="Admin-Panel öffne">Admin</button>
   </div>
 </footer>
 
-<!-- Fixi Leiste unde: zeigt de aktuell Schritt, de Füllstand und de Priis.
-     Si isch immer erreichbar, egal wo me uf de Sitte staht. -->
-<div id="step-bar" class="hidden" role="status">
-  <div class="sb-wrap">
-    <div class="sb-info">
-      <strong id="sb-step"></strong>
-      <span id="sb-detail"></span>
-    </div>
-    <span id="sb-total"></span>
-    <a id="sb-action" class="sb-btn" href="#bstellig">Wiiter</a>
-  </div>
-</div>
-
-<div id="admin-modal" class="admin-modal">
+<div id="admin-modal" class="admin-modal" role="dialog" aria-modal="true" aria-label="Admin-Panel">
   <div class="admin-modal-header">
     <h2>Admin-Panel – Kafi-Täg</h2>
     <button class="admin-modal-close" aria-label="Schliesse Admin-Panel">×</button>
@@ -1632,9 +1294,9 @@ async function verifyAdminPw(user, pass) {
    Aazahl Cookies × Priis vo de gwählte Grössi - drum het d'Tüte-Grössi
    sälber kei feste Priis meh, si seit nur no wieviel ine gönd. */
 const COOKIE_SIZES = [
-  { id: "buhu",   name: "Mocke",     gram: 64, price: 5,    note: "de Chlassiker, en rächte Brocke i de Hand" },
-  { id: "halb",   name: "Zwei Biss",   gram: 25, price: 2,    note: "grad rächt für zwüschedure" },
-  { id: "bienli", name: "Ein Biss",  gram: 15, price: 1.50, note: "verschwindet i eim Biss – und es hät überall eis meh i de Tüte" },
+  { id: "buhu",   name: "Mocke",     gram: 64, price: 5,    note: "de Chlassiker, en rächte Brocke i de Hand." },
+  { id: "halb",   name: "Zwei Biss",   gram: 25, price: 2,    note: "grad rächt für zwüschedure." },
+  { id: "bienli", name: "Ein Biss",  gram: 15, price: 1.50, note: "verschwindet i eim Biss – und i jedi Tüte chunt eine meh." },
 ];
 const cookieSizeOf = (id) => COOKIE_SIZES.find((g) => g.id === id) || COOKIE_SIZES[0];
 /* Zeichnigs-Faktor: nöd linear nach Gwicht, susch wär de 15g-Cookie winzig.
@@ -1647,32 +1309,16 @@ const cookieScale = () => {
 /* Mängerabatt: je grösser d'Tüte, deschto günstiger pro Cookie. I Prozänt statt
    i Franke, susch stimmt er nur bi eire Cookie-Grössi. */
 const SIZES = {
-  XXS: { capacity: 1,  cols: 1, discount: 0 },
-  XS:  { capacity: 2,  cols: 2, discount: 0 },
-  S:   { capacity: 4,  cols: 2, discount: 0.05 },
-  M:   { capacity: 6,  cols: 3, discount: 0.08 },
-  L:   { capacity: 9,  cols: 3, discount: 0.10 },
-  XL:  { capacity: 12, cols: 4, discount: 0.12 },
+  S:  { capacity: 4,  cols: 2, discount: 0.05 },
+  M:  { capacity: 6,  cols: 3, discount: 0.08 },
+  XL: { capacity: 12, cols: 4, discount: 0.12 },
 };
-
-const SONDER = { min: 13, max: 30, meltSurcharge: 0.5, discount: 0.15 };
+const MELT_SURCHARGE = 0.5;   // pro Cookie, nöd rabattiert
 /* Uf 5 Rappe runde, wie's i de Schwiiz üblich isch */
 const round05 = (v) => Math.round(v * 20) / 20;
-const sizeDiscount = () => (state.size === "SONDER" ? SONDER.discount : (SIZES[state.size] || {}).discount || 0);
-/* Verpackig (Prise vom User bestätigt, 02.08.2026): jede Cookie isch immer einzeln
-   iipackt. D'ganzi Bstellig chunt denn i EI Ussevrpackig – drü Stuefe zur Uuswahl.
-   De Uufpriis für d'schöni Verpackig isch gstaffelt nach Bstellgrössi (vom User,
-   02.08.2026): bis und mit L (9 Cookies) 0.50, drüber 1.00, ab 30 Cookies 2.50.
-   `surcharge` isch drum e Funktion, wo d'Aazahl Cookies vo de ganze Bstellig übercht. */
-const PACKAGING = [
-  { id: "tuete",    label: "Papiertüte",        short: "Papiertüte",        surcharge: () => 0,
-    note: "bruus Chraftpapier, eifach und schlicht" },
-  { id: "schoen",   label: "Schöni Verpackig",  short: "Schöni Verpackig",
-    surcharge: (n) => (n >= 30 ? 2.5 : n > 9 ? 1 : 0.5),
-    note: "mit Bändeli und Sticker" },
-  { id: "geschenk", label: "Gschänk-Box",    short: "Gschänk-Box",       surcharge: () => 2.5,
-    note: "fertig zum verschänke" },
-];
+/* Verpackig: jede Cookie isch einzeln iipackt, d'ganzi Bstellig chunt i ei Papiertüte.
+   Einzigi Uuswahl isch d'Gschänk-Box – eimal pro Bstellig, nöd pro Tüte. */
+const GIFT_PRICE = 2.5;
 
 /* Allergene: `allergens` isch s'Bsundrige pro Sorte. Gluten, Eier und Milch hend
    ALLI – das staht eimal zentral in ALLERGY_GENERAL statt bi jedere Sorte. */
@@ -1680,11 +1326,11 @@ const ALLERGY_GENERAL = "Alli Cookies enthalted Gluten, Eier und Milch. Bache wi
 const COOKIES = [
   // Achtung: d'interni id heisst us historische Gründ no "oreo".
   // S'Produkt sind aber Neo-Guetzli vo de Lidl – drum de Name "Neo Cookies".
-  { id: "oreo",       name: "Neo Cookies",        note: "Dunkle Schoggi-Cookie mit wiisser Schoggi-Drizzle & halbem Neo-Guetzli.", allergens: ["Soja"], allergenFrom: "us de Neo-Guetzli" },
-  { id: "lotus",      name: "Lotus (Biscoff)",    note: "Goldige Cookie mit wiisse Schoggi-Stückli, Milchschoggi-Drizzle & Biscoff-Guetzli.", allergens: ["Soja"], allergenFrom: "us de Guetzli und de Schoggi", mayContain: "Nüss (i de wiisse Schoggi)" },
-  { id: "ovoclassic", name: "Ovomaltine Classic", note: "Milchschoggi-Cookie mit Ovi-Stück & Fleur de Sel.",                allergens: ["Haselnuss", "Gerstemalz", "Soja"], allergenFrom: "us de Ovomaltine-Schoggi" },
-  { id: "ovonoir",    name: "Ovomaltine Noir",    note: "Dunkle Schoggi-Cookie mit Ovi-Stück & wiisser Drizzle.",           allergens: ["Haselnuss", "Gerstemalz", "Soja"], allergenFrom: "us de Ovomaltine-Schoggi" },
-  { id: "cinnamon",   name: "Cinnamon Dream",     note: "Zimt-Cookie mit Zimt-Swirl & Pekannuss – nur als Cookie, ohni Soft Melt Chärn.", allergens: ["Pekannuss"], plainOnly: true },
+  { id: "oreo",       name: "Neo Cookies",        note: "Dunkle Schoggi-Cookie mit wiisser Schoggi-Drizzle & halbem Neo-Guetzli.", tip: "Dunkli Schoggi mit Neo-Guetzli.", allergens: ["Soja"], allergenFrom: "us de Neo-Guetzli" },
+  { id: "lotus",      name: "Lotus (Biscoff)",    note: "Goldige Cookie mit wiisse Schoggi-Stückli, Milchschoggi-Drizzle & Biscoff-Guetzli.", tip: "Mit Biscoff-Guetzli und wiisser Schoggi.", allergens: ["Soja"], allergenFrom: "us de Guetzli und de Schoggi", mayContain: "Nüss (i de wiisse Schoggi)" },
+  { id: "ovoclassic", name: "Ovomaltine Classic", note: "Milchschoggi-Cookie mit Ovi-Stück & Fleur de Sel.",                tip: "Milchschoggi, Ovi und Fleur de Sel.", allergens: ["Haselnuss", "Gerstemalz", "Soja"], allergenFrom: "us de Ovomaltine-Schoggi" },
+  { id: "ovonoir",    name: "Ovomaltine Noir",    note: "Dunkle Schoggi-Cookie mit Ovi-Stück & wiisser Drizzle.",           tip: "Dunkli Schoggi mit Ovi-Stück.", allergens: ["Haselnuss", "Gerstemalz", "Soja"], allergenFrom: "us de Ovomaltine-Schoggi" },
+  { id: "cinnamon",   name: "Cinnamon Dream",     note: "Zimt-Cookie mit Zimt-Swirl & Pekannuss – nur als Cookie, ohni Soft Melt Chärn.", tip: "Zimt-Swirl und Pekannuss.", allergens: ["Pekannuss"], plainOnly: true },
 ];
 const VARIANTS = [
   { id: "plain", label: "eifach so",    surcharge: 0 },
@@ -1692,15 +1338,9 @@ const VARIANTS = [
 ];
 
 const COFFEES = [
-  { id: "americano",  name: "Americano",    price: 4.20 },
   { id: "cappuccino", name: "Cappuccino",   price: 4.80 },
-  { id: "schale",     name: "Schale",       price: 4.50 },
   { id: "espresso",   name: "Espresso",     price: 3.50 },
   { id: "creme",      name: "Kaffee Crème", price: 4.00 },
-];
-const CUPS = [
-  { id: "eigene", label: "Bring min eigene Becher mit ♻️" },
-  { id: "einweg", label: "Einweg-Becher" },
 ];
 
 const HOLIDAYS = [
@@ -1747,17 +1387,17 @@ const effectiveHoliday = (v) => (v === "auto" || v === null ? autoHoliday() : v)
 
 /* --- Zustand --------------------------------------------------------------- */
 const state = {
-  size: null,        // aktuelli Box
-  sonderQty: 13,
-  items: {},         // "cookieId:variant" -> Aazahl (aktuelli Box)
+  step: 0,             // 0 Grössi · 1 Aazahl · 2 Sorte · 3 Abholtag · 4 Aaluege
+  size: null,          // Aazahl i de aktuelle Tüte: Schlüssel vo SIZES
+  items: {},           // "cookieId:variant" -> Aazahl (aktuelli Tüte)
   cookieSize: "buhu",  // Grössi vo de einzelne Cookies (64g / 25g / 15g)
-  packaging: "tuete", // Ussevrpackig vo dere Bstellig: "tuete" oder "geschenk"
-  savedBoxes: [],    // fertigi Boxe: { size, sonderQty, items, price }
-  coffees: {},       // coffeeId -> Aazahl
-  cup: null,
-  variant: "plain",
-  demoCoffee: false,
-  pickupDate: null, // "YYYY-MM-DD"
+  melt: false,         // Soft Melt gilt für d'ganzi Tüte
+  gift: false,         // Gschänk-Box statt Papiertüte
+  savedBoxes: [],      // fertigi Tüte: { size, items, price, cookieSize, melt }
+  coffees: {},         // coffeeId -> Aazahl
+  ownCup: false,
+  pickupDate: null,    // "YYYY-MM-DD"
+  otherDay: false,     // spöters Datum, staht i de Bemerkig
 };
 const keyOf = (cid, vid) => cid + ":" + vid;
 // De Datum im Kalender und i de Mail muess au kurz nach Mitternacht de gliich sii.
@@ -1766,8 +1406,7 @@ function dateKey(date) {
   return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
 }
 function isCoffeeDay(date) {
-  if (state.demoCoffee) return true;
-  if (!date) date = state.pickupDate ? new Date(state.pickupDate + "T00:00:00") : new Date();
+  if (!date) { if (!state.pickupDate) return false; date = new Date(state.pickupDate + "T00:00:00"); }
   const dateStr = dateKey(date);
   const adminDays = JSON.parse(localStorage.getItem("buhu_coffeeDays") || "{}");
   return adminDays[dateStr] !== undefined ? adminDays[dateStr] : CONFIG.coffeeDays.includes(date.getDay());
@@ -1776,47 +1415,19 @@ const totalCookies = (items = state.items) => Object.values(items).reduce((a, b)
 const totalCoffees = () => Object.values(state.coffees).reduce((a, b) => a + b, 0);
 /* Bi de chlinste Cookies ("Ein Biss", 15 g) passt überall eine meh i d'Tüte. */
 const MINI_SIZE = "bienli";
-const capBonus = () => (state.cookieSize === MINI_SIZE ? 1 : 0);
-const capOf = (key) => key === "SONDER" ? state.sonderQty : SIZES[key].capacity + capBonus();
-const capacity = () => !state.size ? 0 : capOf(state.size);
-/* Priis vo de aktuelle Tüte: jede Cookie zellt mit em Priis vo de gwählte
-   Grössi, Soft Melt chostet pro Stück 50 Rappe meh. */
+const capOf = (key, cookieSize = state.cookieSize) => SIZES[key].capacity + (cookieSize === MINI_SIZE ? 1 : 0);
+const capacity = () => state.size ? capOf(state.size) : 0;
+/* Rabatt gilt uf d'Cookies, nöd uf de Soft-Melt-Uufpriis. */
 function boxPrice() {
   if (!state.size) return 0;
-  const g = cookieSizeOf(state.cookieSize);
-  const n = totalCookies();
-  const meltCount = Object.entries(state.items).reduce((sum, [k, c]) => k.includes("melt") ? sum + c : sum, 0);
-  // Rabatt gilt uf d'Cookies, nöd uf de Soft-Melt-Uufpriis
-  return round05(n * g.price * (1 - sizeDiscount())) + meltCount * SONDER.meltSurcharge;
+  const melts = Object.entries(state.items).reduce((sum, [k, n]) => k.endsWith(":melt") ? sum + n : sum, 0);
+  return round05(totalCookies() * cookieSizeOf(state.cookieSize).price * (1 - SIZES[state.size].discount)) + melts * MELT_SURCHARGE;
 }
 /* Was e volli Tüte vo dere Grössi choschtet */
-const fullBoxPrice = (key) => {
-  const d = key === "SONDER" ? SONDER.discount : (SIZES[key] || {}).discount || 0;
-  return round05(capOf(key) * cookieSizeOf(state.cookieSize).price * (1 - d));
-};
-/* D'Verpackig gilt für d'ganzi Bstellig, drum eimal uf s'Total statt pro Box.
-   Ab 4 Cookies gits e Ussevrpackig – drunter (XXS, XS) chunt me d'einzeln
-   iipackte Cookies eifach so über, ohni Tüte. */
-const PACKAGING_MIN_COOKIES = 4;
-/* Zellt wird d'Boxgrössi, nöd was scho drin liit: wär e S-Box wählt, chriegt e Tüte –
-   au wenn si na läär isch. Susch würd d'Tüte erscht bim viertä Cookie erschiine. */
-const boxCapacityOf = (b) => (b.size === "SONDER" ? b.sonderQty : SIZES[b.size].capacity + (b.cookieSize === MINI_SIZE ? 1 : 0));
-const orderCookieCount = () =>
-  state.savedBoxes.reduce((sum, b) => sum + boxCapacityOf(b), 0) + capacity();
-const needsOuterPackaging = () => orderCookieCount() >= PACKAGING_MIN_COOKIES;
-const packagingChoice = () => PACKAGING.find((p) => p.id === state.packaging) || PACKAGING[0];
-/* Uufpriis vo de gwählte Verpackig – hängt vo de Gsamt-Aazahl Cookies ab. */
-const packagingPrice = (p) => (p || packagingChoice()).surcharge(orderCookieCount());
-const boxCols = () => state.size === "SONDER" ? 6 : SIZES[state.size].cols + capBonus();
+const fullBoxPrice = (key) => round05(capOf(key) * cookieSizeOf(state.cookieSize).price * (1 - SIZES[key].discount));
+const boxCols = () => SIZES[state.size].cols + (state.cookieSize === MINI_SIZE ? 1 : 0);
 const chf = (n) => CONFIG.currency + " " + n.toFixed(2);
-/* Bezeichnig i de Zämefassig und i de Bstell-Mail. Ab 4 Cookies gits e Tüte,
-   drunter chömed d'Cookies eifach einzeln iipackt – drum kei Behälter-Wort. */
-const boxTitle = (size, qty, cSize) => {
-  if (size === "SONDER") return `Sonderbstellig (${qty} Cookies)`;
-  const cap = SIZES[size].capacity + ((cSize || state.cookieSize) === MINI_SIZE ? 1 : 0);
-  if (cap < PACKAGING_MIN_COOKIES) return `${size} (${cap} Cookie${cap > 1 ? "s" : ""})`;
-  return `Tüte ${size} (${cap} Cookies)`;
-};
+const boxTitle = (size, cookieSize) => `Tüte mit ${capOf(size, cookieSize)} Cookies`;
 function boxContentLines(items) {
   const out = [];
   COOKIES.forEach((c) => VARIANTS.forEach((v) => {
@@ -2021,21 +1632,13 @@ function renderComingSoon() {
 
 /* --- Szene: Cookies in der Vitrine ---------------------------------------- */
 // Koordinate im 1200 × 660-Bild, uf de Etikette vo de gmôle Tüte.
-const shelfLabels = [
-  ["XXS",955,180], ["XS",1038,180], ["S",1124,180],
-  ["M",955,276], ["L",1041,276], ["XL",1128,276], ["SONDER",1042,371],
-];
-document.getElementById("g-shelf").innerHTML = shelfLabels.map(([size,x,y]) => {
-  const custom = size === "SONDER";
-  const width = custom ? 138 : y === 180 ? 44 : 52;
-  const height = custom ? 39 : y === 180 ? 28 : 33;
-  const label = custom ? "13+ Cookies" : size;
-  return `<g class="scene-hot" role="button" tabindex="0" id="shelf-${size}" data-size="${size}" transform="translate(${x} ${y})">
-    <rect x="${custom?-92:-40}" y="-55" width="${custom?184:80}" height="80" fill="transparent"/>
-    <rect class="hot-halo" x="${-width/2}" y="${-height/2}" width="${width}" height="${height}" rx="4"/>
-    <text y="7" font-size="${size === "XXS" ? 18 : 21}">${label}</text>
-  </g>`;
-}).join("");
+const shelfLabels = [["S",955,276], ["M",1041,276], ["XL",1128,276]];
+document.getElementById("g-shelf").innerHTML = shelfLabels.map(([size,x,y]) =>
+  `<g class="scene-hot" role="button" tabindex="0" data-size="${size}" transform="translate(${x} ${y})">
+    <rect x="-42" y="-58" width="84" height="90" fill="transparent"/>
+    <rect class="hot-halo" x="-26" y="-16.5" width="52" height="33" rx="4"/>
+    <text y="9" font-size="27"></text>
+  </g>`).join("");
 const board = document.getElementById("g-menu-board");
 COFFEES.forEach((c, i) => {
   board.insertAdjacentHTML("beforeend", `<g class="scene-hot" role="button" tabindex="0" data-coffee="${c.id}" aria-label="${c.name} bstelle" transform="translate(16 ${68+i*35})" fill="#fff4df" font-size="19">
@@ -2060,7 +1663,7 @@ COOKIES.forEach((c, i) => {
     `<g class="c-body"></g>` +
     (c.plainOnly
       ? `<g class="po-note hidden"><rect x="-54" y="28" width="108" height="25" rx="6" fill="#fff1d7" stroke="#7e461b"/>` +
-        `<text y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#542b17">nur eifach</text></g>`
+        `<text y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#542b17">ohni Chärn</text></g>`
       : "");
   vitrine.appendChild(g);
 });
@@ -2097,26 +1700,22 @@ function renderSceneBox() {
     return;
   }
   const cap = capacity(), cols = boxCols(), rows = Math.ceil(cap / cols);
-  const isGift = state.packaging === "geschenk";
-  const isFancy = state.packaging === "schoen";
-  const bare = !needsOuterPackaging();
+  const isGift = state.gift;
   const container = isGift ? "Box" : "Tüte";
-  const title = bare
-    ? (cap === 1 ? "Din Cookie" : `Dini ${cap} Cookies`)
-    : (state.size === "SONDER" ? "Dini Sonderbstellig" : `Dini ${state.size}-${container}`);
-  const tw = Math.max(130, title.length * 9 + 23);
-  const closed = !bare && totalCookies() >= cap && !boxPeek;
+  const title = `${totalCookies()} vo ${cap}`;
+  const tw = 112;
+  const closed = totalCookies() >= cap && !boxPeek;
   const cell = Math.min(44, 143 / cols, 94 / rows);
   const rC = cell * .405;
   const w = cols * cell, h = rows * cell;
   const x = center - w / 2, y = 551 - h / 2;
   inner += `<ellipse cx="${center}" cy="604" rx="87" ry="12" fill="#7b3a16" opacity=".27"/>`;
   if (closed) {
-    const art = isGift ? "gift" : isFancy ? "ribbon-bag" : "kraft";
+    const art = isGift ? "gift" : "kraft";
     inner += `<g data-openbox="1" class="scene-hot" tabindex="0" role="button" aria-label="${container} isch voll – atippe zum wieder ufmache">
       <title>Tipp zum wieder ufmache</title>
       <rect x="${center-90}" y="447" width="180" height="165" fill="url(#${art})"/>
-      ${!isGift && !isFancy ? `<g transform="translate(${center} 554)" aria-hidden="true">
+      ${!isGift ? `<g transform="translate(${center} 554)" aria-hidden="true">
         <circle r="36" fill="#fff5df" stroke="#aa7136" stroke-width="2"/>
         <use href="#buhu-paint" transform="scale(.051) translate(-627 -627)"/>
       </g>` : ""}
@@ -2126,9 +1725,8 @@ function renderSceneBox() {
     return;
   }
 
-  if (!bare && !isGift) {
+  if (!isGift) {
     inner += `<rect x="${center-90}" y="441" width="180" height="171" fill="url(#kraft)"/>`;
-    if (isFancy) inner += `<path d="M${center-80} 510l160 -6" stroke="#ab3924" stroke-width="7"/>`;
   } else {
     const width = Math.max(w + 24, 114);
     inner += `<rect x="${center-width/2}" y="${y-10}" width="${width}" height="${h+21}" rx="8"
@@ -2162,9 +1760,9 @@ function renderSceneBox() {
 const sceneBoxG = document.getElementById("scene-box");
 function sceneBoxActivate(target) {
   const open = target.closest("[data-openbox]");
-  if (open) { boxPeek = true; render(); return true; }
+  if (open) { boxPeek = true; goStep(2); return true; }
   const g = target.closest("[data-remove]");
-  if (g) { removeCookie(g.dataset.remove); return true; }
+  if (g) { goStep(2); removeCookie(g.dataset.remove); return true; }
   return false;
 }
 sceneBoxG.addEventListener("click", (e) => { sceneBoxActivate(e.target); });
@@ -2174,103 +1772,107 @@ sceneBoxG.addEventListener("keydown", (e) => {
 });
 
 
-/* --- Bedienelemente (HTML-Spiegel) ----------------------------------------- */
-const sizeButtons = document.getElementById("size-buttons");
-Object.entries(SIZES).forEach(([key, s]) => {
-  const b = document.createElement("button");
-  b.className = "size-btn";
-  b.dataset.size = key;
-  b.setAttribute("aria-pressed", "false");
-  b.innerHTML = `<strong class="size-label"></strong><span class="size-price"></span>`;
-  b.addEventListener("click", () => selectSize(key, true));
-  sizeButtons.appendChild(b);
-});
-const sonderBtn = document.createElement("button");
-sonderBtn.className = "size-btn";
-sonderBtn.dataset.size = "SONDER";
-sonderBtn.setAttribute("aria-pressed", "false");
-sonderBtn.innerHTML = `<strong>Sonderbstellig · 13+</strong><span class="size-price"></span>`;
-sonderBtn.dataset.cap = 0;   // 0 = pro Cookie statt Gsamtpriis
-sonderBtn.addEventListener("click", () => selectSize("SONDER"));
-sizeButtons.appendChild(sonderBtn);
+/* --- Bstelle: ei Frag aufs Mal ---------------------------------------------- */
+const $ = (id) => document.getElementById(id);
+const calm = () => document.documentElement.classList.contains("still") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STEPS = ["Wie gross?", "Wie vill Cookies?", "Weli Sorte?", "Wänn abhole?", "Stimmt alles?"];
+const variantOf = (c) => (state.melt && !c.plainOnly ? "melt" : "plain");
+const isFull = () => Boolean(state.size) && totalCookies() >= capacity();
+let sizePicked = false;   // für de Kommentar vom Buhu
+let lastCookie = null;
+let nudge = "";           // Hiiwiis, wenn öpper z'früeh uf «Wiiter» tippt
+let sent = false;
 
-/* Verpackigs-Wahl: gilt für d'ganzi Bstellig, drum nur eimal und nöd pro Box. */
-const packagingButtons = document.getElementById("packaging-buttons");
-PACKAGING.forEach((p) => {
-  const b = document.createElement("button");
-  b.className = "mood-chip";
-  b.dataset.packaging = p.id;
-  b.setAttribute("aria-pressed", String(state.packaging === p.id));
-  b.innerHTML = `${p.label} <small class="pk-price" style="opacity:0.75"></small>`;
-  b.title = p.note;
-  b.addEventListener("click", () => { state.packaging = p.id; render(); });
-  packagingButtons.appendChild(b);
+/* Was fählt no? Läär = Schritt isch fertig. */
+function missing(step) {
+  if (step === 1 && !state.size) return "Säg mer zerscht, wie vill Cookies du wettsch.";
+  if (step === 2 && !isFull()) {
+    const left = capacity() - totalCookies();
+    return left === 1 ? "Es hät no Platz für ein Cookie. Welle söll’s sii?" : `Es hät no Platz für ${left} Cookies. Söll ich mische?`;
+  }
+  if (step === 3 && !state.pickupDate && !state.otherDay) return "Wähl zerscht en Tag im Kalender.";
+  return "";
+}
+function goStep(step) {
+  if (step > 1 && !state.size) step = 1;
+  if (step === state.step) { render(); return; }
+  const forward = step > state.step;
+  state.step = step;
+  nudge = ""; sent = false;
+  render();
+  $("step-title").focus({ preventScroll: true });
+  if (!calm()) document.querySelector(`.step[data-step="${step}"]`).animate(
+    [{ opacity: 0, transform: `translateX(${forward ? 14 : -14}px)` }, { opacity: 1, transform: "none" }], { duration: 240, easing: "ease-out" });
+  // D'Siite bewegt sich nur, wenn mer d'Frag susch nöd ganz gsächt.
+  const header = document.querySelector(".site-header").offsetHeight, wide = innerWidth >= 960;
+  const from = wide ? $("bstellig").getBoundingClientRect().top - 12 : document.querySelector(".scene-card").getBoundingClientRect().bottom + 4;
+  if (from < header - 2 || $("bstellig").getBoundingClientRect().top + 420 > innerHeight) scrollBy({ top: from - header, behavior: calm() || from < header ? "instant" : "smooth" });
+}
+$("step-back").addEventListener("click", () => goStep(state.step - 1));
+$("step-next").addEventListener("click", () => {
+  nudge = missing(state.step);
+  if (nudge) render(); else goStep(state.step + 1);
 });
 
-/* Chips für d'Cookie-Grössi */
-const cookieSizeChips = document.getElementById("cookie-size-chips");
+/* Schritt 1 und 2 */
 COOKIE_SIZES.forEach((g) => {
   const b = document.createElement("button");
-  b.className = "mood-chip cookie-size-chip";
-  b.dataset.cookieSize = g.id;
-  b.setAttribute("aria-pressed", String(state.cookieSize === g.id));
-  b.innerHTML = `<span class="size-art" style="--size:${0.4 + 0.6 * Math.sqrt(g.gram / COOKIE_SIZES[0].gram)}">${art("lotus")}</span>
-    <strong>${g.name}</strong><small>${g.gram} g</small><span class="price">${chf(g.price)}</span>`;
-  b.title = g.note;
-  b.addEventListener("click", () => { state.cookieSize = g.id; cookieSizePicked = true; trimOverflow(); render(true); });
-  cookieSizeChips.appendChild(b);
+  b.type = "button"; b.className = "choice"; b.dataset.cookieSize = g.id;
+  b.innerHTML = `<span class="pic" style="--size:${0.4 + 0.6 * Math.sqrt(g.gram / COOKIE_SIZES[0].gram)}">${art("lotus")}</span>
+    <span><strong>${g.name}</strong><small>${g.gram} g</small></span><span class="price">${chf(g.price)}</span>`;
+  b.addEventListener("click", () => { state.cookieSize = g.id; sizePicked = true; trimOverflow(); render(); });
+  $("cookie-size-chips").appendChild(b);
+});
+Object.keys(SIZES).forEach((key) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "choice"; b.dataset.count = key;
+  b.innerHTML = `<span class="pic num"></span><span><strong>Cookies</strong><small></small></span><span class="price"></span>`;
+  b.addEventListener("click", () => selectSize(key));
+  $("size-buttons").appendChild(b);
 });
 
-const sonderInput = document.getElementById("sonder-qty");
-function updateQuantity() {
-  let v = parseInt(sonderInput.value, 10);
-  if (isNaN(v)) v = SONDER.min;
-  state.sonderQty = Math.max(SONDER.min, Math.min(SONDER.max, v));
-  trimOverflow();
-  render();
-}
-sonderInput.addEventListener("input", () => {
-  if (sonderInput.value && sonderInput.validity.valid) updateQuantity();
-});
-sonderInput.addEventListener("change", () => {
-  if (!sonderInput.value || !sonderInput.validity.valid) updateQuantity();
-});
-
-const cookieList = document.getElementById("cookie-list");
-const rowRefs = {}; // "cookieId:variant" -> { out, plus, minus }
+/* Schritt 3 */
+const rowRefs = {};
 COOKIES.forEach((c) => {
   const li = document.createElement("li");
   li.className = "item-row";
-  li.dataset.cookie = c.id;
-  const variantsForC = c.plainOnly ? VARIANTS.filter((v) => v.id === "plain") : VARIANTS;
-  const vhtml = variantsForC.map((v) =>
-    `<div class="qty-line"><small>${v.label}${v.surcharge ? ` <span class="v-plus">+${chf(v.surcharge).replace("CHF ", "")}</span>` : ""}</small><div class="qty">` +
-    `<button data-op="-" data-v="${v.id}" aria-label="Ein ${c.name} (${v.label}) weniger">−</button>` +
-    `<output data-v="${v.id}">0</output>` +
-    `<button data-op="+" data-v="${v.id}" aria-label="Ein ${c.name} (${v.label}) meh">+</button>` +
-    `</div></div>`).join("");
-  li.innerHTML =
-    `<span class="item-icon">${art(c.id)}</span>` +
-    `<div class="item-info"><strong>${c.name}</strong><small>${c.note}</small>` +
-    (c.allergens && c.allergens.length ? `<small class="allergens">Au drin: ${c.allergens.join(", ")}${c.allergenFrom ? " – " + c.allergenFrom : ""}</small>` : "") +
-    (c.mayContain ? `<small class="allergens may">Cha ${c.mayContain} enthalte</small>` : "") +
-    `</div>` +
-    `<div class="vqty">${vhtml}</div>`;
-  variantsForC.forEach((v) => {
-    const k = keyOf(c.id, v.id);
-    const plus = li.querySelector(`button[data-op="+"][data-v="${v.id}"]`);
-    const minus = li.querySelector(`button[data-op="-"][data-v="${v.id}"]`);
-    plus.addEventListener("click", () => addCookie(c.id, v.id, true));
-    minus.addEventListener("click", () => removeCookie(k));
-    rowRefs[k] = { out: li.querySelector(`output[data-v="${v.id}"]`), plus, minus };
-  });
-  cookieList.appendChild(li);
+  const inside = c.allergens.join(", ") + (c.mayContain ? ` · cha ${c.mayContain.split(" ")[0]} enthalte` : "");
+  li.innerHTML = `<span class="item-icon">${art(c.id)}</span>
+    <div class="item-info"><strong>${c.name}</strong><small>Mit ${inside}</small></div>
+    <div class="qty"><button type="button" data-op="−" aria-label="Ein ${c.name} weniger"></button><output aria-label="Aazahl ${c.name}">0</output><button type="button" data-op="+" aria-label="Ein ${c.name} meh"></button></div>`;
+  const [minus, plus] = li.querySelectorAll("button");
+  plus.addEventListener("click", () => addCookie(c.id));
+  minus.addEventListener("click", () => removeCookie(keyOf(c.id, variantOf(c))));
+  rowRefs[c.id] = { out: li.querySelector("output"), plus, minus };
+  $("cookie-list").appendChild(li);
 });
+$("melt").addEventListener("change", (e) => {
+  state.melt = e.target.checked;
+  const items = {};
+  COOKIES.forEach((c) => {
+    const n = countOf(c.id);
+    if (n) items[keyOf(c.id, variantOf(c))] = n;
+  });
+  state.items = items;
+  render();
+});
+const countOf = (cid) => VARIANTS.reduce((n, v) => n + (state.items[keyOf(cid, v.id)] || 0), 0);
+/* De Buhu füllt uf: immer die Sorte, wo's am wenigschte drvo hät. */
+function buhuMix() {
+  while (!isFull()) {
+    const c = COOKIES.reduce((a, b) => (countOf(b.id) < countOf(a.id) ? b : a));
+    const k = keyOf(c.id, variantOf(c));
+    state.items[k] = (state.items[k] || 0) + 1;
+  }
+  lastCookie = null; nudge = ""; boxPeek = false;
+  render();
+  $("step-next").focus({ preventScroll: true });
+}
 
 const ALLERGY_FULL = ALLERGY_GENERAL + " Bi ere schwere Allergie schriib mer bitte churz vorher.";
-document.getElementById("allergy-note").textContent = ALLERGY_FULL;
-document.getElementById("sortiment-allergy").textContent = ALLERGY_FULL;
-document.getElementById("faq-allergy").textContent =
+$("allergy-note").textContent = ALLERGY_FULL;
+$("sortiment-allergy").textContent = ALLERGY_FULL;
+$("faq-allergy").textContent =
   ALLERGY_FULL + " Was suscht no drin isch, staht bi jedere Sorte – das chunt vo de zuegchaufte Guetzli und de Schoggi.";
 
 /* Sortiment: Sorte atippe für Beschriibig, Variante und Allergene. */
@@ -2304,642 +1906,311 @@ COOKIES.forEach(c => {
   sortenGrid.appendChild(item);
 });
 
-const pickupCalendarEl = document.getElementById("pickup-calendar");
+
+/* Schritt 4: drü Wuche ab Mäntig, z'früehi Täg sind gsperrt */
+const LEAD_DAYS = 2;   // mindeschtens so vill Täg im Vorus bstelle
 const WEEKDAY_SHORT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 function formatPickupDate(dateStr) {
   const d = new Date(dateStr + "T00:00:00");
   return `${WEEKDAY_SHORT[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
 }
+function dayFromToday(n) {
+  const { y, m, d } = zurichToday();
+  return new Date(y, m - 1, d + n);
+}
 function renderPickupCalendar() {
-  const today = new Date();
-  let html = "";
-  for (let w = 0; w < 4; w++) {
+  const first = dateKey(dayFromToday(LEAD_DAYS));
+  const back = (dayFromToday(LEAD_DAYS).getDay() + 6) % 7;   // zrugg bis zum Mäntig
+  let html = "<div class='pickup-calendar-week' aria-hidden='true'>" +
+    ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((d) => `<span class="pickup-dow">${d}</span>`).join("") + "</div>";
+  for (let w = 0; w < 3; w++) {
     html += "<div class='pickup-calendar-week'>";
     for (let d = 0; d < 7; d++) {
-      const date = new Date(today);
-      date.setDate(today.getDate() + w * 7 + d);
-      const dateStr = dateKey(date);
-      const selected = state.pickupDate === dateStr;
-      html += `<button type="button" class="pickup-day" data-date="${dateStr}" aria-pressed="${selected}">` +
-        `<span class="dow">${WEEKDAY_SHORT[date.getDay()]}</span>` +
-        `<span class="dnum">${date.getDate()}.${date.getMonth() + 1}.</span>` +
-        `<span class="cup">${isCoffeeDay(date) ? "☕" : ""}</span></button>`;
+      const date = dayFromToday(LEAD_DAYS - back + w * 7 + d), dateStr = dateKey(date);
+      const free = dateStr >= first, coffee = free && isCoffeeDay(date);
+      html += `<button type="button" class="pickup-day" data-date="${dateStr}" aria-pressed="${state.pickupDate === dateStr}"` +
+        ` aria-label="${formatPickupDate(dateStr)}${coffee ? ", mit Kafi" : ""}"${free ? "" : " disabled"}>` +
+        `${date.getDate()}.${date.getMonth() + 1}.${coffee ? `<span class="cup">☕</span>` : ""}</button>`;
     }
     html += "</div>";
   }
-  pickupCalendarEl.innerHTML = html;
-  pickupCalendarEl.querySelectorAll(".pickup-day").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.pickupDate = state.pickupDate === btn.dataset.date ? null : btn.dataset.date;
-      render();
-    });
-  });
+  $("pickup-calendar").innerHTML = html;
 }
-
-const coffeeContent = document.getElementById("coffee-content");
-function renderCoffeePanel() {
-  const label = document.getElementById("coffee-day-label");
-  const dayRef = state.pickupDate ? `Dini Wahl (${formatPickupDate(state.pickupDate)})` : "Hüt";
-  if (!isCoffeeDay()) {
-    label.textContent = "";
-    coffeeContent.innerHTML = `<p class="coffee-note">${dayRef} isch kei Abhol-Tag mit Kafi. Wähl bi Schritt 5 en Kafi-Tag (☕), denn gsehsch da d’Kafi-Charte.</p>`;
-    return;
-  }
-  label.textContent = `${dayRef} isch Kafi-Tag! ☕`;
-  coffeeContent.innerHTML = "";
-  const ul = document.createElement("ul");
-  ul.className = "item-list";
-  COFFEES.forEach((k) => {
-    const li = document.createElement("li");
-    li.className = "item-row";
-    li.innerHTML =
-      `<div class="item-info"><strong>${k.name}</strong><small>${chf(k.price)}</small></div>` +
-      `<div class="qty">` +
-      `<button data-op="-" aria-label="Ein ${k.name} weniger">−</button>` +
-      `<output>${state.coffees[k.id] || 0}</output>` +
-      `<button data-op="+" aria-label="Ein ${k.name} meh">+</button>` +
-      `</div>`;
-    li.querySelector('[data-op="+"]').addEventListener("click", () => { state.coffees[k.id] = (state.coffees[k.id] || 0) + 1; render(); });
-    li.querySelector('[data-op="-"]').addEventListener("click", () => { state.coffees[k.id] = Math.max(0, (state.coffees[k.id] || 0) - 1); render(); });
-    ul.appendChild(li);
-  });
-  coffeeContent.appendChild(ul);
-  if (totalCoffees() > 0) {
-    const p = document.createElement("p");
-    p.className = "coffee-note";
-    p.style.marginTop = "0.9rem";
-    p.textContent = "Und wohii mit em Kafi?";
-    coffeeContent.appendChild(p);
-    const row = document.createElement("div");
-    row.className = "cup-row";
-    row.setAttribute("role", "group");
-    row.setAttribute("aria-label", "Becher-Wahl");
-    CUPS.forEach((cu) => {
-      const b = document.createElement("button");
-      b.className = "mood-chip";
-      b.setAttribute("aria-pressed", String(state.cup === cu.id));
-      b.textContent = cu.label;
-      b.addEventListener("click", () => { state.cup = cu.id; render(); });
-      row.appendChild(b);
-    });
-    coffeeContent.appendChild(row);
-  }
+$("pickup-calendar").addEventListener("click", (e) => {
+  const day = e.target.closest(".pickup-day:not(:disabled)");
+  if (!day) return;
+  state.pickupDate = day.dataset.date; state.otherDay = false; nudge = "";
+  render();
+});
+$("other-day").addEventListener("click", () => {
+  state.otherDay = !state.otherDay; nudge = "";
+  if (state.otherDay) state.pickupDate = null;
+  render();
+});
+function renderCoffee() {
+  const box = $("coffee-content");
+  if (!isCoffeeDay()) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="coffee"><h4>En Kafi drzue?</h4><ul class="item-list">` + COFFEES.map((k) =>
+    `<li class="item-row"><div class="item-info"><strong>${k.name}</strong><small>${chf(k.price)}</small></div>
+      <div class="qty"><button type="button" data-coffee="${k.id}" data-op="−" aria-label="Ein ${k.name} weniger"${state.coffees[k.id] ? "" : " disabled"}></button><output>${state.coffees[k.id] || 0}</output><button type="button" data-coffee="${k.id}" data-op="+" aria-label="Ein ${k.name} meh"></button></div></li>`).join("") +
+    `</ul>${totalCoffees() ? `<label class="switch"><input type="checkbox" role="switch" id="own-cup"${state.ownCup ? " checked" : ""}><span><strong>Ich bring min Becher mit ♻️</strong></span></label>` : ""}</div>`;
 }
+function changeCoffee(id, by) {
+  state.coffees[id] = Math.max(0, (state.coffees[id] || 0) + by);
+  render();
+}
+$("coffee-content").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-coffee]");
+  if (b) changeCoffee(b.dataset.coffee, b.dataset.op === "+" ? 1 : -1);
+});
+$("coffee-content").addEventListener("change", (e) => { state.ownCup = e.target.checked; render(); });
 
-/* --- Aktionen --------------------------------------------------------------- */
+/* Schritt 5 */
+$("gift-box").addEventListener("change", (e) => { state.gift = e.target.checked; render(); });
+
+/* --- Aktione --------------------------------------------------------------- */
 function trimOverflow() {
   let over = totalCookies() - capacity();
-  const keys = Object.keys(state.items).reverse();
-  for (const k of keys) {
+  for (const k of Object.keys(state.items).reverse()) {
     while (over > 0 && state.items[k] > 0) { state.items[k]--; over--; }
   }
 }
-function selectSize(key, fromSteps = false) {
+function selectSize(key) {
   state.size = key;
-  // D'Sonderbstellig brucht no e Mängi, drum bliibt Schritt 2 offe.
-  if (key === "SONDER") {
-    openStep = 1;
-    lastAutoStep = naturalStep();
-  } else if (openStep === 1) {
-    lastAutoStep = -1;
-  }
-  boxPeek = false;
-  document.getElementById("sonder-row").classList.toggle("hidden", key !== "SONDER");
+  boxPeek = false; nudge = "";
   trimOverflow();
-  render(fromSteps);
-  if (key === "SONDER") {
-    sonderInput.focus({ preventScroll: true });
-    sonderInput.select();
-    sonderInput.scrollIntoView({ block: "center" });
-  }
+  render();
 }
-document.getElementById("sonder-next").addEventListener("click", () => {
-  openStep = 2;
-  renderSteps(true);
-});
-function addCookie(cid, vid, fromList = false) {
-  if (!state.size) selectSize("M"); // ohni Uuswahl: fründliche Standard statt Fähler
-  if (totalCookies() >= capacity()) return;
-  const k = keyOf(cid, vid);
+function addCookie(cid) {
+  if (!state.size || isFull()) return;
+  const k = keyOf(cid, variantOf(COOKIES.find((c) => c.id === cid)));
   state.items[k] = (state.items[k] || 0) + 1;
-  boxPeek = false; // s'letschte Cookie macht d'Box wieder zue
-  render(fromList);
+  lastCookie = cid; nudge = "";
+  boxPeek = false; // s'letschte Cookie macht d'Tüte wieder zue
+  render();
 }
 function removeCookie(k) {
   if (state.items[k] > 0) state.items[k]--;
+  lastCookie = null; nudge = "";
   render();
 }
-function addBoxToOrder() {
-  if (!state.size || totalCookies() === 0) return;
-  state.savedBoxes.push({
-    size: state.size,
-    sonderQty: state.sonderQty,
-    items: { ...state.items },
-    price: boxPrice(),
-    cookieSize: state.cookieSize,
-  });
-  state.size = null;
-  cookieSizePicked = false;
-  state.items = {};
-  boxPeek = false;
-  document.getElementById("sonder-row").classList.add("hidden");
-  render();
+function storeBag() {
+  if (!state.size || !totalCookies()) return;
+  state.savedBoxes.push({ size: state.size, items: { ...state.items }, price: boxPrice(), cookieSize: state.cookieSize, melt: state.melt });
+  state.size = null; state.items = {}; boxPeek = false; lastCookie = null;
 }
-/* E scho zuegleiti Box wieder uf de Tisch hole zum bearbeite.
-   Wenn grad e aagfangeni Box offe isch, wird die zerscht zuegleit, dass nüt verloht gaht. */
 function editSavedBox(i) {
-  const b = state.savedBoxes[i];
+  const [b] = state.savedBoxes.splice(i, 1);
+  storeBag();   // die aktuell Tüte nöd verlüüre
+  Object.assign(state, { size: b.size, items: { ...b.items }, cookieSize: b.cookieSize, melt: b.melt });
+  goStep(2);
+}
+$("add-box-btn").addEventListener("click", () => { storeBag(); goStep(0); });
+$("summary-list").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
   if (!b) return;
-  if (state.size && totalCookies() > 0) addBoxToOrder();
-  const idx = state.savedBoxes.indexOf(b);
-  state.savedBoxes.splice(idx, 1);
-  state.size = b.size;
-  state.sonderQty = b.sonderQty;
-  state.items = { ...b.items };
-  if (b.cookieSize) state.cookieSize = b.cookieSize;
-  cookieSizePicked = true;
-  boxPeek = false;
-  document.getElementById("sonder-row").classList.toggle("hidden", b.size !== "SONDER");
-  render();
-  document.getElementById("scene").scrollIntoView({ block: "center", behavior: "auto" });
+  if (b.dataset.edit === "now") goStep(2);
+  else if (b.dataset.edit) editSavedBox(Number(b.dataset.edit));
+  else { state.savedBoxes.splice(Number(b.dataset.drop), 1); render(); }
+});
+
+/* S'Café cha me au diräkt aatippe. Es füehrt immer zum passende Schritt. */
+function onScene(selector, action) {
+  document.querySelectorAll(selector).forEach((el) => {
+    el.addEventListener("click", () => action(el));
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); action(el); } });
+  });
 }
-function removeSavedBox(i) {
-  state.savedBoxes.splice(i, 1);
-  render();
-}
+onScene("#g-shelf .scene-hot", (el) => { selectSize(el.dataset.size); goStep(1); });
+onScene("#vitrine-cookies .scene-hot", (el) => {
+  if (!state.size) { goStep(1); nudge = missing(1); render(); return; }
+  goStep(2);
+  addCookie(el.dataset.cookie);
+});
+onScene("#g-menu-board .scene-hot", (el) => { goStep(3); changeCoffee(el.dataset.coffee, 1); });
 
-/* Szene-Klicks */
-document.querySelectorAll("#g-shelf .scene-hot").forEach((el) => {
-  const go = () => {
-    selectSize(el.dataset.size);
-    if (builder.classList.contains("wide")) centerCafe(.345);
-  };
-  el.addEventListener("click", go);
-  el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-});
-vitrine.querySelectorAll(".scene-hot").forEach((el) => {
-  const go = () => {
-    const c = COOKIES.find((cc) => cc.id === el.dataset.cookie);
-    addCookie(el.dataset.cookie, c && c.plainOnly ? "plain" : state.variant);
-  };
-  el.addEventListener("click", go);
-  el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-});
-document.querySelectorAll("#g-menu-board .scene-hot").forEach((el) => {
-  const go = () => {
-    if (!isCoffeeDay()) return;
-    state.coffees[el.dataset.coffee] = (state.coffees[el.dataset.coffee] || 0) + 1;
-    render();
-  };
-  el.addEventListener("click", go);
-  el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-});
-
-/* Varianten-Chips */
-document.querySelectorAll("#g-variant-scene .scene-hot").forEach((el) => {
-  const go = () => { state.variant = el.dataset.variant; render(); };
-  el.addEventListener("click", go);
-  el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-});
-
-document.querySelectorAll(".variant-chip").forEach((chip) => {
-  chip.addEventListener("click", () => { state.variant = chip.dataset.variant; render(); });
-});
-
-/* Kafi-Tag-Vorschau */
-document.getElementById("coffee-demo").addEventListener("click", (e) => {
-  state.demoCoffee = !state.demoCoffee;
-  e.currentTarget.setAttribute("aria-pressed", String(state.demoCoffee));
-  render();
-});
-
-/* Box-Knopf & Bstellig */
-document.getElementById("add-box-btn").addEventListener("click", (e) => {
-  if (e.currentTarget.getAttribute("aria-disabled") === "true") return;
-  addBoxToOrder();
-  document.getElementById("cookiesize-panel").scrollIntoView({ block: "start" });
-});
-document.getElementById("summary-list").addEventListener("click", (e) => {
-  const ed = e.target.closest(".box-edit");
-  if (ed) { editSavedBox(parseInt(ed.dataset.edit, 10)); return; }
-  const b = e.target.closest(".box-x");
-  if (b) removeSavedBox(parseInt(b.dataset.i, 10));
-});
-document.getElementById("order-btn").addEventListener("click", (e) => {
-  if (e.currentTarget.getAttribute("aria-disabled") === "true") e.preventDefault();
-});
-
-// Au d'Bemerkig direkt i beidi Mail-Links übernäh.
+/* --- Mail ------------------------------------------------------------------- */
 let orderBody = "";
-function syncMailLinks() {
-  const note = document.getElementById("order-note").value.trim();
-  const body = orderBody + (note ? `Bemerkig: ${note}\n` : "") + "Name: \n\nMerci & en Gruess!";
-  const href = `mailto:${CONFIG.orderEmail}?subject=${encodeURIComponent("Cookie-Tüte Aafrag – BuhuBakery")}&body=${encodeURIComponent(body)}`;
-  document.getElementById("order-btn").href = href;
-  document.getElementById("sb-action").href = href;
+const mailText = () => {
+  const note = $("order-note").value.trim();
+  return orderBody + (note ? `Bemerkig: ${note}\n` : "") + "Name: \n\nMerci & en Gruess!";
+};
+function syncMail() {
+  $("order-btn").href = `mailto:${CONFIG.orderEmail}?subject=${encodeURIComponent("Cookie-Tüte Aafrag – BuhuBakery")}&body=${encodeURIComponent(mailText())}`;
 }
-document.getElementById("order-note").addEventListener("input", () => {
-  if (orderBody) syncMailLinks();
+$("order-note").addEventListener("input", syncMail);
+$("order-btn").addEventListener("click", () => { sent = true; render(); });
+$("copy-order").addEventListener("click", async (e) => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(mailText()); b.textContent = "Kopiert ✓"; }
+  catch { b.textContent = "Het nöd klappt"; }
+  setTimeout(() => { b.textContent = "Text kopiere"; }, 2500);
 });
 
-/* --- Alles zeichnen & Bestell-Mail ----------------------------------------- */
-function render(fromSteps = false) {
+/* --- Alles zeichne ----------------------------------------------------------- */
+// Die Teil werded neu zeichnet. De Tastatur-Fokus söll am gliiche Chnopf bliibe.
+const REDRAWN = ["pickup-calendar", "coffee-content", "scene-box", "summary-list"];
+function render() {
+  const box = REDRAWN.map($).find((el) => el.contains(document.activeElement));
+  const spot = box ? [...box.querySelectorAll("button, input, [tabindex]")].indexOf(document.activeElement) : -1;
+  if (!isCoffeeDay()) { state.coffees = {}; state.ownCup = false; }
+
+  const allBags = [...state.savedBoxes];
+  if (state.size && totalCookies()) allBags.push({ size: state.size, items: state.items, price: boxPrice(), cookieSize: state.cookieSize, current: true });
+  const coffees = COFFEES.filter((k) => state.coffees[k.id]);
+  const total = allBags.reduce((sum, b) => sum + b.price, 0) + coffees.reduce((sum, k) => sum + k.price * state.coffees[k.id], 0) +
+    (state.gift && allBags.length ? GIFT_PRICE : 0);
+
+  document.querySelectorAll(".step").forEach((el) => { el.hidden = Number(el.dataset.step) !== state.step; });
+  $("step-title").textContent = STEPS[state.step];
+  $("step-count").textContent = `Schritt ${state.step + 1} vo ${STEPS.length}`;
+  document.querySelectorAll(".progress i").forEach((el, i) => el.classList.toggle("done", i <= state.step));
+
+  document.querySelectorAll("[data-cookie-size]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cookieSize === state.cookieSize)));
+  document.querySelectorAll("[data-count]").forEach((b) => {
+    const key = b.dataset.count;
+    b.setAttribute("aria-pressed", String(key === state.size));
+    b.querySelector(".num").textContent = capOf(key);
+    b.querySelector("small").textContent = `${Math.round(SIZES[key].discount * 100)}% Rabatt`;
+    b.querySelector(".price").textContent = chf(fullBoxPrice(key));
+  });
   document.querySelectorAll("#g-shelf .scene-hot").forEach((el) => {
-    const size = el.dataset.size;
-    el.classList.toggle("is-selected", size === state.size);
-    el.setAttribute("aria-pressed", size === state.size);
-    el.setAttribute("aria-label", size === "SONDER" ? "Sonderbstellig wähle, 13 oder meh Cookies" : "Grössi " + boxTitle(size) + " wähle");
-  });
-
-  document.querySelectorAll(".size-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.size === state.size)));
-  sonderInput.value = state.sonderQty;
-
-  // Verpackigs-Wahl gits erscht ab 4 Cookies – drunter chunt me d'Cookies eifach so über
-  const outerPk = needsOuterPackaging();
-  document.getElementById("packaging-buttons").classList.toggle("hidden", !outerPk);
-  document.getElementById("packaging-note").textContent = outerPk
-    ? "Jede Cookie chunt einzeln iipackt. Und wie söll d'ganzi Bstellig verpackt sii?"
-    : `Jede Cookie chunt einzeln iipackt. E Tüte oder Gschänk-Box gits ab ${PACKAGING_MIN_COOKIES} Cookies.`;
-  // Cookie-Grössi: Chips markiere und d'Prise uf de Tüte-Chnöpf nachefüehre
-  document.querySelectorAll("[data-cookie-size]").forEach((b) =>
-    b.setAttribute("aria-pressed", String(b.dataset.cookieSize === state.cookieSize)));
-  document.querySelectorAll(".size-btn").forEach((b) => {
-    const el = b.querySelector(".size-price");
-    if (!el) return;
-    const key = b.dataset.size;
-    const lbl = b.querySelector(".size-label");
-    if (key === "SONDER") {
-      el.textContent = chf(round05(cookieSizeOf(state.cookieSize).price * (1 - SONDER.discount))) + " pro Cookie";
-    } else {
-      const cap = capOf(key);
-      if (lbl) lbl.textContent = `${key} · ${cap} Cookie${cap > 1 ? "s" : ""}`;
-      el.textContent = chf(fullBoxPrice(key));
-    }
-  });
-  document.querySelectorAll("[data-packaging]").forEach((b) => {
-    b.setAttribute("aria-pressed", String(b.dataset.packaging === state.packaging));
-    const p = PACKAGING.find((x) => x.id === b.dataset.packaging);
-    const pr = packagingPrice(p);
-    b.querySelector(".pk-price").textContent = pr > 0 ? "+" + chf(pr) : "inbegriffe";
-  });
-  document.querySelectorAll(".variant-chip").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.variant === state.variant)));
-  document.querySelectorAll("#g-variant-scene .scene-hot").forEach((el) => {
-    const on = el.dataset.variant === state.variant;
+    const n = capOf(el.dataset.size), on = el.dataset.size === state.size;
+    el.classList.toggle("is-selected", on);
     el.setAttribute("aria-pressed", on);
+    el.setAttribute("aria-label", `Tüte mit ${n} Cookies wähle`);
+    el.querySelector("text").textContent = n;
   });
 
-  const full = state.size && totalCookies() >= capacity();
+  $("melt").checked = state.melt;
   COOKIES.forEach((c) => {
     const sceneC = vitrine.querySelector(`[data-cookie="${c.id}"]`);
-    sceneC.querySelector(".c-body").innerHTML = cookieSVG(c, 50 * cookieScale(), !c.plainOnly && state.variant === "melt");
-    const po = sceneC.querySelector(".po-note");
-    if (po) po.classList.toggle("hidden", state.variant !== "melt");
-    const row = cookieList.querySelector(`[data-cookie="${c.id}"]`);
-    (c.plainOnly ? VARIANTS.filter((v) => v.id === "plain") : VARIANTS).forEach((v) => {
-      const k = keyOf(c.id, v.id);
-      rowRefs[k].out.textContent = state.items[k] || 0;
-      rowRefs[k].minus.disabled = !(state.items[k] > 0);
-      rowRefs[k].plus.disabled = !!full;
-    });
+    const look = c.id + cookieScale() + variantOf(c);
+    if (sceneC.dataset.look !== look) {
+      sceneC.dataset.look = look;
+      sceneC.querySelector(".c-body").innerHTML = cookieSVG(c, 50 * cookieScale(), variantOf(c) === "melt");
+    }
+    sceneC.querySelector(".po-note")?.classList.toggle("hidden", !state.melt);
+    const row = rowRefs[c.id], n = countOf(c.id);
+    row.out.textContent = n;
+    row.minus.disabled = !n;
+    row.plus.disabled = isFull();
   });
 
-  const coffeeOn = isCoffeeDay();
-  document.getElementById("g-coffee-machine").classList.toggle("hidden", !coffeeOn);
-  document.getElementById("g-menu-board").classList.toggle("hidden", !coffeeOn);
-  document.getElementById("jump-coffee").hidden = !coffeeOn;
-
-  if (!coffeeOn) { state.coffees = {}; state.cup = null; }
-  renderCoffeePanel();
-  renderSceneBox();
+  $("g-coffee-machine").classList.toggle("hidden", !isCoffeeDay());
+  $("g-menu-board").classList.toggle("hidden", !isCoffeeDay());
+  $("other-day").setAttribute("aria-pressed", String(state.otherDay));
   renderPickupCalendar();
+  renderCoffee();
+  renderSceneBox();
+  renderSummary(allBags, coffees);
 
-  // Zämezug
-  const fill = document.getElementById("fill-state");
-  const list = document.getElementById("summary-list");
-  const addBoxBtn = document.getElementById("add-box-btn");
-  const orderBtn = document.getElementById("order-btn");
-  list.innerHTML = "";
-  let total = 0;
-  const addLine = (l, r, cls) => {
-    const li = document.createElement("li");
-    if (cls) li.className = cls;
-    li.innerHTML = `<span>${l}</span><span>${r || ""}</span>`;
-    list.appendChild(li);
-    return li;
-  };
+  $("gift-box").checked = state.gift;
+  $("note-label").textContent = state.otherDay ? "Welles Datum wettsch?" : "Wettsch mer no öppis säge?";
+  $("sent-help").hidden = !sent;
+  $("order-total").textContent = total ? chf(total) : "";
+  $("step-back").hidden = state.step === 0;
+  $("step-next").hidden = state.step === 4;
+  $("order-btn").hidden = state.step !== 4;
+  $("step-next").setAttribute("aria-disabled", String(Boolean(missing(state.step))));
 
-  state.savedBoxes.forEach((b, i) => {
-    total += b.price;
-    const li = addLine(`${boxTitle(b.size, b.sonderQty, b.cookieSize)}`, chf(b.price));
-    const edit = document.createElement("button");
-    edit.className = "box-edit";
-    edit.dataset.edit = i;
-    edit.setAttribute("aria-label", `Tüte ${i + 1} wieder bearbeite`);
-    edit.textContent = "✎";
-    li.lastElementChild.appendChild(edit);
-    const btn = document.createElement("button");
-    btn.className = "box-x";
-    btn.dataset.i = i;
-    btn.setAttribute("aria-label", `Tüte ${i + 1} us de Bstellig entferne`);
-    btn.textContent = "×";
-    li.lastElementChild.appendChild(btn);
-    const gb = cookieSizeOf(b.cookieSize);
-    addLine(`· ${gb.name} (${gb.gram} g)`, "", "sub");
-    boxContentLines(b.items).forEach((t) => addLine("· " + t, "", "sub"));
-  });
-
-  const curValid = state.size && totalCookies() > 0;
-  if (!state.size) {
-    fill.innerHTML = state.savedBoxes.length > 0
-      ? "Wettsch <strong>no eini</strong>? Wähl eifach wieder e Grössi im Regal – susch schick d'Aafrag ab!"
-      : "Wähl d’Aazahl Cookies im Café oder bi Schritt 2.";
-  } else {
-    let f = `Aktuelli Tüte: <strong>${totalCookies()} vo ${capacity()}</strong> Plätzli belegt ${full ? "– voll!" : ""}`;
-    if (totalCoffees() > 0 && !state.cup) f += "<br>→ Wähl bi Schritt 4 no, öb du en eigene Becher mitbringsch.";
-    fill.innerHTML = f;
-    if (curValid) {
-      total += boxPrice();
-      addLine(boxTitle(state.size, state.sonderQty), chf(boxPrice()));
-      const g = cookieSizeOf(state.cookieSize);
-      addLine(`· ${g.name} (${g.gram} g) à ${chf(g.price)}`, "", "sub");
-      boxContentLines(state.items).forEach((t) => addLine("· " + t, "", "sub"));
-    }
-  }
-  COFFEES.forEach((k) => {
-    const n = state.coffees[k.id] || 0;
-    if (n > 0) { total += n * k.price; addLine(`${n}× ${k.name}`, chf(n * k.price)); }
-  });
-  if (totalCoffees() > 0 && state.cup) {
-    addLine(state.cup === "eigene" ? "Eigene Becher ♻️" : "Einweg-Becher", "");
-  }
-  // Verpackig: eimal für d'ganzi Bstellig, nöd pro Box – und erscht ab 4 Cookies
-  const hasSomething = state.savedBoxes.length > 0 || curValid;
-  if (hasSomething && needsOuterPackaging()) {
-    const pk = packagingChoice(), pkPrice = packagingPrice(pk);
-    total += pkPrice;
-    const pack = addLine(pk.short,
-      pkPrice > 0 ? chf(pkPrice) : "inbegriffe");
-    const change = document.createElement("button");
-    change.className = "edit-packaging";
-    change.textContent = "ändere";
-    change.setAttribute("aria-label", "Verpackig ändere");
-    change.addEventListener("click", () => {
-      openStep = 1;
-      renderSteps();
-      packagingButtons.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
-      packagingButtons.scrollIntoView({ block: "center" });
-    });
-    pack.firstElementChild.appendChild(change);
-  } else if (hasSomething) {
-    addLine("Einzeln iipackt", "inbegriffe");
-  }
-  if (state.pickupDate) {
-    addLine("Wunschtag", formatPickupDate(state.pickupDate));
-  }
-  if (list.children.length === 0) {
-    addLine("Dini Tüte isch no läär.", "", "empty");
-  } else {
-    addLine("Total", chf(total), "total");
-  }
-
-  addBoxBtn.setAttribute("aria-disabled", String(!curValid));
-  const ready = Boolean(hasSomething && (totalCoffees() === 0 || state.cup));
-  orderBtn.setAttribute("aria-disabled", String(!ready));
-  if (ready) {
-    let body = "Hoi BuhuBakery!\n\nIch hätt gärn:\n";
-    const allBoxes = [...state.savedBoxes];
-    if (curValid) allBoxes.push({ size: state.size, sonderQty: state.sonderQty, items: state.items, price: boxPrice(), cookieSize: state.cookieSize });
-    allBoxes.forEach((b, i) => {
-      const g = cookieSizeOf(b.cookieSize);
-      body += `\nTüte ${i + 1}: ${boxTitle(b.size, b.sonderQty, b.cookieSize)} – ${chf(b.price)}\n`;
-      body += `   Cookie-Grössi: ${g.name} (${g.gram} g)\n`;
-      boxContentLines(b.items).forEach((t) => { body += `   • ${t}\n`; });
-    });
-    const coffeeLines = COFFEES.filter((k) => (state.coffees[k.id] || 0) > 0);
-    if (coffeeLines.length > 0) {
-      body += "\n";
-      coffeeLines.forEach((k) => { body += `- ${state.coffees[k.id]}× ${k.name}\n`; });
-      body += `- Becher: ${state.cup === "eigene" ? "ich bring min eigene mit ♻️" : "Einweg bitte"}\n`;
-    }
-    if (needsOuterPackaging()) {
-      const pk = packagingChoice(), pkPrice = packagingPrice(pk);
-      body += `\nVerpackig: ${pk.short}${pkPrice > 0 ? ` (+${chf(pkPrice)})` : ""}\n`;
-      body += "   • jede Cookie einzeln iipackt\n";
-    } else {
-      body += "\nVerpackig: jede Cookie einzeln iipackt (kei Tüte nötig)\n";
-    }
-    const pickupLine = state.pickupDate ? formatPickupDate(state.pickupDate) : "";
-    orderBody = body + `\nTotal: ${chf(total)}\n\nWunschtermin für d'Abholig: ${pickupLine}\n`;
-    syncMailLinks();
-  } else {
-    orderBody = "";
-    orderBtn.href = "#";
-  }
-  const count = state.savedBoxes.reduce((n, box) => n + totalCookies(box.items), totalCookies()) + totalCoffees();
-  document.getElementById("bag-label").textContent = count ? `Dini Tüte (${count})` : "Tüte baue";
+  const count = allBags.reduce((n, b) => n + totalCookies(b.items), 0) + totalCoffees();
+  $("bag-label").textContent = count ? `Dini Tüte (${count})` : "Tüte baue";
   document.querySelector(".bag-link").hash = count ? "bstellig" : "cafe";
-  renderSteps(fromSteps);
-  updateStepBar(total, ready);
-  updateBuhu(ready);
+
+  orderBody = "Hoi BuhuBakery!\n\nIch hätt gärn:\n" + allBags.map((b, i) => {
+    const g = cookieSizeOf(b.cookieSize);
+    return `\nTüte ${i + 1}: ${capOf(b.size, b.cookieSize)} Cookies – ${chf(b.price)}\n   Cookie-Grössi: ${g.name} (${g.gram} g)\n` +
+      boxContentLines(b.items).map((t) => `   • ${t}\n`).join("");
+  }).join("") +
+    (coffees.length ? "\n" + coffees.map((k) => `- ${state.coffees[k.id]}× ${k.name}\n`).join("") +
+      `- Becher: ${state.ownCup ? "ich bring min eigene mit ♻️" : "Einweg bitte"}\n` : "") +
+    `\nVerpackig: ${state.gift ? `Gschänk-Box (+${chf(GIFT_PRICE)})` : "Papiertüte"}, jede Cookie einzeln iipackt\n` +
+    `\nTotal: ${chf(total)}\n\nWunschtermin für d'Abholig: ${state.pickupDate ? formatPickupDate(state.pickupDate) : "es spöters Datum, gseh Bemerkig"}\n`;
+  syncMail();
+  updateBuhu();
+
+  if (spot >= 0) box.querySelectorAll("button, input, [tabindex]")[spot]?.focus({ preventScroll: true });
+}
+function renderSummary(bags, coffees) {
+  let html = "";
+  bags.forEach((b, i) => {
+    const g = cookieSizeOf(b.cookieSize);
+    html += `<li><strong>${boxTitle(b.size, b.cookieSize)}</strong><span>${chf(b.price)}</span></li><li class="sub">${g.name} (${g.gram} g)</li>` +
+      boxContentLines(b.items).map((t) => `<li class="sub">${t}</li>`).join("") +
+      `<li class="sub tools"><button type="button" class="quiet" data-edit="${b.current ? "now" : i}" aria-label="Tüte ${i + 1} ändere">Ändere</button>` +
+      (b.current ? "" : `<button type="button" class="quiet" data-drop="${i}" aria-label="Tüte ${i + 1} entferne">Entferne</button>`) + "</li>";
+  });
+  coffees.forEach((k) => { html += `<li><span>${state.coffees[k.id]}× ${k.name}</span><span>${chf(k.price * state.coffees[k.id])}</span></li>`; });
+  if (coffees.length) html += `<li class="sub">${state.ownCup ? "Eigene Becher ♻️" : "Im Einweg-Becher"}</li>`;
+  html += `<li><span>Abhole</span><strong>${state.pickupDate ? formatPickupDate(state.pickupDate) : "spöters Datum"}</strong></li>`;
+  $("summary-list").innerHTML = html;
 }
 
-/* Fixi Leiste unde: säit i eim Satz, was jetzt dra isch, wieviel scho i de
-   Tüte isch und was es choschtet. Si erschiint erscht, wenn öppis los isch. */
-function updateStepBar(total, ready) {
-  const bar = document.getElementById("step-bar");
-  if (!bar) return;
-  const stepEl = document.getElementById("sb-step");
-  const detailEl = document.getElementById("sb-detail");
-  const totalEl = document.getElementById("sb-total");
-  const actionEl = document.getElementById("sb-action");
-
-  const cap = capacity(), n = totalCookies();
-  const gspeicheret = state.savedBoxes.length;
-  const öppisLos = gspeicheret > 0 || state.size;
-  bar.classList.toggle("hidden", !öppisLos);
-  document.body.classList.toggle("has-step-bar", öppisLos);
-  if (!öppisLos) return;
-
-  const g = cookieSizeOf(state.cookieSize);
-  if (!state.size) {
-    stepEl.textContent = `${gspeicheret} Tüte parat`;
-    detailEl.textContent = "No e Tüte oder d’Aafrag schicke?";
-  } else if (n < cap) {
-    stepEl.textContent = `Schritt 3 · Cookies uswähle`;
-    detailEl.textContent = `${n} vo ${cap} · ${g.name} (${g.gram} g)`;
-  } else if (!ready) {
-    stepEl.textContent = "Fascht parat";
-    detailEl.textContent = totalCoffees() > 0 && !state.cup
-      ? "Bringsch din Becher mit?"
-      : "Tüte isch voll";
+/* --- Buhu: bliibt a de Siite und hilft bim Uswähle ------------------------- */
+const BUHU = { x: 700, y: 294, bubble: 540 };
+$("buhu-figure").setAttribute("transform", `translate(${BUHU.x} ${BUHU.y})`);
+// Wo s'Liecht häre zeigt: [x, y, Breiti, Höchi] im 1200 × 660-Bild
+const GLOW = [null, [1041, 262, 190, 95], [414, 515, 440, 100], null, [964, 535, 160, 130]];
+let shownTitle = "";
+function updateBuhu() {
+  const left = capacity() - totalCookies(), g = cookieSizeOf(state.cookieSize);
+  let title, tip, mix = false;
+  if (state.step === 0) {
+    title = state.savedBoxes.length ? "No e Tüte!" : "Hoi, schön bisch da!";
+    tip = sizePicked ? `${g.name}: ${g.note}` : "Ich bi de Buhu und hilf der bim Uswähle. Wie gross sölled dini Cookies sii?";
+  } else if (state.step === 1) {
+    title = "Wie vill dörfed’s sii?";
+    tip = state.size ? `${capOf(state.size)} Cookies, gueti Wahl! Tipp uf «Wiiter», denn fülled mer d’Tüte.` : "Je meh Cookies i de Tüte, deschto günstiger wird jede einzelni.";
+  } else if (state.step === 2) {
+    title = left === 0 ? "D’Tüte isch voll!" : totalCookies() ? (left === 1 ? "No ein Cookie!" : `No ${left} Cookies!`) : "Was dörf’s sii?";
+    const c = COOKIES.find((x) => x.id === lastCookie);
+    tip = left === 0 ? "Mmh, das gseht guet us! Jetzt no de Abholtag." : c ? c.tip : "Tipp uf dini Lieblingssorte. Weisch nöd weli?";
+    mix = left > 0;
+  } else if (state.step === 3) {
+    title = "Wänn chunsch verbii?";
+    tip = state.otherDay ? "Kei Problem. Schriib mer s’Datum im nächschte Schritt."
+      : !state.pickupDate ? "Zwei Täg bruch ich zum Bache. A de Täg mit ☕ gits au Kafi zum Mitnäh."
+      : isCoffeeDay() ? `${formatPickupDate(state.pickupDate)}, da gits au Kafi! Wettsch eine?` : `${formatPickupDate(state.pickupDate)} isch notiert.`;
   } else {
-    stepEl.textContent = "Alles parat";
-    detailEl.textContent = "Schick mer d'Aafrag";
+    title = sent ? "Merci vielmal!" : "Alles parat!";
+    tip = sent ? "Schick d’Mail no ab, denn mäld ich mi mit de Bstätigung." : "Lueg nomal drüber und schick mer d’Aafrag per Mail. Zahlt wird erscht nach de Bstätigung.";
   }
-  totalEl.textContent = chf(total);
-  actionEl.textContent = ready ? "Aafrag schicke" : "Zur Bstellig";
-  actionEl.setAttribute("href", ready ? document.getElementById("order-btn").href : "#bstellig");
-}
-
-/* --- Buhu, de Café-Mitarbeiter (füehrt dur d'Schritt) --------------------- */
-// Buhu flügt vor em Fänschter. D'Blase bliibt zwüsche Kafi-Charte und Tüteregal.
-const BUHU_STEPS = {
-  greet:  { x: 674, y: 294, bcx: 569 },
-  select: { x: 520, y: 295, bcx: 630 },
-  coffee: { x: 543, y: 292, bcx: 662 },
-  cup:    { x: 540, y: 297, bcx: 673 },
-  pack:   { x: 714, y: 295, bcx: 587 },
-  bye:    { x: 640, y: 289, bcx: 520 },
-};
-let buhuBye = false;
-let coffeeChoice = null; // null = no gfragt, "yes" oder "no"
-let buhuPos = null, buhuFlyTimer = null;
-const PACK_LINES = ["Alles parat!", "Ab i d’Chuchi!", "Ich leg grad los!", "Mmh, dä Teig!"];
-const packLine = Math.floor(Math.random() * PACK_LINES.length);
-
-/* De Buhu flügt zum nöie Punkt: er leit sich i d'Flugrichtig, flüglet schnäller,
-   funklet – und d'Sprächblase blendet während em Flug us. */
-function flyBuhuTo(pos) {
-  const fig = document.getElementById("buhu-figure");
-  const tilt = document.getElementById("buhu-tilt");
-  const from = buhuPos;
-  fig.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
-  buhuPos = pos;
-  if (!from || (from.x === pos.x && from.y === pos.y) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const dx = pos.x - from.x, dy = pos.y - from.y;
-  const lean = Math.max(-15, Math.min(15, dx / 20));
-  fig.classList.add("is-flying");
-  tilt.style.transform = `rotate(${lean.toFixed(1)}deg) translateY(${dy > 0 ? 5 : -8}px)`;
-  clearTimeout(buhuFlyTimer);
-  buhuFlyTimer = setTimeout(() => {
-    fig.classList.remove("is-flying");
-    tilt.style.transform = "rotate(0deg)";
-  }, 1000);
-}
-
-// Kurzi Ziile im Bild. D’Hilf under em Café bliibt au bim Zoome läsbar.
-function setBuhuBubble(pos, title, line, tip, choices, onChoice) {
-  const hint = document.getElementById("buhu-hint");
-  hint.textContent = tip;
-  const bubble = document.getElementById("buhu-scene-bubble");
-  const width = choices.length ? 366 : 330;
-  const h = choices.length ? 136 : 96;
-  const x = pos.bcx - pos.x, y = -125 - h;
-  const side = Math.sign(x);
-  const anchor = -side * 92;
-  bubble.setAttribute("transform", `translate(${x} ${y})`);
-  let markup = `<rect x="${-width/2}" width="${width}" height="${h}" rx="26" fill="#fff8e9"/>
-    <path d="M${anchor-15} ${h-3} q9 15 ${-side*24+15} 21 q${side*7} -8 ${side*24+15} -21" fill="#fff8e9"/>
-    <text y="40" class="speech-title">${title}</text>
-    <text y="73" class="speech-copy">${line}</text>`;
-  choices.forEach((choice,i) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = choice.label;
-    button.addEventListener("click", () => onChoice(choice.value));
-    hint.appendChild(button);
-    markup += `<g class="buhu-choice" role="button" tabindex="0" data-choice="${choice.value}"
-      transform="translate(${i ? 83 : -83} 105)">
-      <rect x="-78" y="-19" width="156" height="38" rx="19" fill="${i ? "#f4e3c9" : "#964220"}"/>
-      <text y="6" font-size="18" font-weight="700" fill="${i ? "#4b2b19" : "#fffaf0"}">${choice.label}</text>
-    </g>`;
-  });
-  bubble.innerHTML = markup;
-  bubble.querySelectorAll(".buhu-choice").forEach(g => {
-    g.addEventListener("click", () => onChoice(g.dataset.choice));
-    g.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onChoice(g.dataset.choice); }
-    });
-  });
-}
-
-/* Wo im Café + i de Liste uflüchtet, je nach Schritt wo grad dra isch */
-function setBuhu(step, ready) {
-  const s = BUHU_STEPS[step];
-  if (!s) return;
-  flyBuhuTo(s);
-  setStepGlow(step);
-  // Wenn d'Tüte voll isch, rüehrt de Buhu hinter de Theke Teig aa
-  const mixing = step === "pack";
-  const mix = document.getElementById("buhu-mixing");
-  const dip = document.getElementById("buhu-dipper");
-  if (mix) mix.classList.toggle("hidden", !mixing);
-  if (dip) dip.classList.toggle("stirring", mixing);
-  let title, line, tip, choices = [], onChoice;
-  if (step === "greet") {
-    title = state.savedBoxes.length ? "No e Tüte?" : "Hoi, schön bisch da!";
-    line = "Wähl e Tüte im Regal.";
-    tip = "Tipp rächts uf dini Grössi. Jede Tüte chasch sälber fülle.";
-  } else if (step === "select") {
-    const left = capacity() - totalCookies();
-    title = totalCookies() ? (left === 1 ? "No ein Cookie!" : `No ${left} Cookies!`) : "Was dörf’s sii?";
-    line = "Tipp uf dini Lieblingssorte.";
-    tip = "Tipp uf en Cookie i de Vitrine zum Iipacke. Tipp en i de Tüte aa, zum en wieder usenäh.";
-  } else if (step === "coffee") {
-    if (coffeeChoice === "yes") {
-      title = "Sehr gern!";
-      line = "Wähl din Kafi uf de Charte.";
-      tip = "Links uf de Charte findsch alli Kafis. Für zwei Tasse tippsch eifach zweimal.";
-    } else {
-      title = "En Kafi drzue?";
-      line = "Hüt isch Kafi-Tag.";
-      tip = "Dörf’s no en Kafi zu dine Cookies sii?";
-      choices = [{value:"yes", label:"Ja, gern"}, {value:"no", label:"Nei, merci"}];
-      onChoice = v => { coffeeChoice = v; render(); };
+  if (nudge) tip = nudge;
+  const hint = $("buhu-hint");
+  if (hint.dataset.tip !== tip + mix) {
+    hint.dataset.tip = tip + mix;
+    hint.textContent = tip;
+    if (mix) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "quiet"; b.textContent = "Buhu, misch du!";
+      b.addEventListener("click", buhuMix);
+      hint.appendChild(b);
     }
-  } else if (step === "cup") {
-    title = "Din Becher";
-    line = "Bringsch din eigene mit?";
-    tip = "Hesch en eigene Becher debii oder bruchsch eine vo mir?";
-    choices = [{value:"eigene", label:"Ja, min eigene"}, {value:"einweg", label:"Bruch eine"}];
-    onChoice = v => { state.cup = v; render(); };
-  } else if (step === "pack") {
-    title = ready ? PACK_LINES[packLine] : "Alles iipackt!";
-    line = ready ? "Schick mer dini Aafrag." : "Wänn chunsch verbii?";
-    tip = ready ? "Lueg dini Bstellig nomal aa und schick mer dini Aafrag per Mail." : "Wähl im Kalender, wänn du dini Cookies abhole möchtisch.";
-  } else {
-    title = "Merci vielmal!";
-    line = "Bis bald i de BuhuBakery.";
-    tip = "Ich freu mi scho uf din Bsuech!";
   }
-  setBuhuBubble(s, title, line, tip, choices, onChoice);
-}
-function updateBuhu(ready) {
-  if (buhuBye) return;
-  const cap = capacity(), n = totalCookies();
-  let step;
-  if (totalCoffees() > 0 && !state.cup) step = "cup";
-  else if (!state.size) step = "greet";   // Kafi gwählt → sofort d'Becher-Frag
-  else if (n < cap) step = "select";
-  else if (isCoffeeDay() && totalCoffees() === 0 && coffeeChoice !== "no") step = "coffee";
-  else step = "pack";
-  setBuhu(step, ready);
-}
+  if (title !== shownTitle) {
+    shownTitle = title;
+    const bubble = $("buhu-scene-bubble"), w = Math.max(230, title.length * 19 + 50);
+    bubble.setAttribute("transform", `translate(${BUHU.bubble - BUHU.x} -196)`);
+    bubble.innerHTML = `<rect x="${-w / 2}" width="${w}" height="74" rx="26" fill="#fff8e9"/>
+      <path d="M74 71 q9 15 39 21 q-7 -8 -9 -21" fill="#fff8e9"/><text y="51" class="speech-title">${title}</text>`;
+    if (!calm()) bubble.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
+  }
+  $("buhu-mixing").classList.toggle("hidden", state.step !== 4);
+  $("buhu-dipper").classList.toggle("stirring", state.step === 4);
 
-/* Lat s'Element uflüchte, wo bim aktuelle Schritt dra isch. Es isch immer nur
-   eis am Lüchte – susch weiss me nüm, wo me häre luege söll. */
-function setStepGlow(step) {
-  const target =
-    step === "greet" || (step === "select" && !state.size) ? "#g-shelf" :
-    step === "select" ? "#g-vitrine" :
-    step === "coffee" ? "#g-menu-board" :
-    step === "cup" ? "#g-coffee-machine" :
-    step === "pack" ? "#scene-box" : null;
-  document.querySelectorAll(".step-glow").forEach((el) => el.classList.remove("step-glow"));
-  const el = target && document.querySelector(target);
-  if (el && !el.classList.contains("hidden")) el.classList.add("step-glow");
-
-  // S'zueghörige Panel unte lüchtet mit, dass au dört klar isch wo's wiitergaht
-  const panel =
-    step === "greet" || (step === "select" && !state.size) ? (cookieSizePicked ? "size-panel" : "cookiesize-panel") :
-    step === "select" ? "cookies-panel" :
-    step === "coffee" || step === "cup" ? "coffee-panel" :
-    step === "pack" ? "pickup-panel" : null;
-  document.querySelectorAll(".step-glow-panel").forEach((el) => el.classList.remove("step-glow-panel"));
-  const p = panel && document.getElementById(panel);
-  if (p) p.classList.add("step-glow-panel");
+  const glow = $("step-glow"), spot = GLOW[state.step], where = String(spot);
+  if (glow.dataset.where !== where) {
+    glow.dataset.where = where;
+    glow.classList.remove("on");
+    glow.style.display = spot ? "" : "none";
+    if (spot) {
+      ["cx", "cy", "rx", "ry"].forEach((a, i) => glow.setAttribute(a, spot[i]));
+      glow.getBoundingClientRect();
+      glow.classList.add("on");
+    }
+  }
 }
-
 
 /* --- Admin-Panel Logik ---------------------------------------------------- */
 /* Achtung: das isch e reini HTML-Site ohni Server. Dä Hash staht im Quälltext und
@@ -2979,6 +2250,7 @@ const adminPanel = {
     this.toggle.addEventListener("click", () => this.openModal());
     this.closeBtn.addEventListener("click", () => this.closeModal());
     this.modal.addEventListener("click", (e) => { if (e.target === this.modal) this.closeModal(); });
+    this.modal.addEventListener("keydown", (e) => { if (e.key === "Escape") this.closeModal(); });
     this.loginForm.addEventListener("submit", (e) => { e.preventDefault(); this.login(); });
     this.logoutBtn.addEventListener("click", () => this.logout());
     this.csSaveBtn.addEventListener("click", () => this.saveComingSoon());
@@ -3005,8 +2277,8 @@ const adminPanel = {
     setTimeout(() => { this.csMsg.textContent = ""; }, 2500);
   },
 
-  openModal() { this.modal.classList.add("open"); },
-  closeModal() { this.modal.classList.remove("open"); },
+  openModal() { this.modal.classList.add("open"); document.body.style.overflow = "hidden"; (this.contentDiv.style.display === "none" ? this.userInput : this.closeBtn).focus(); },
+  closeModal() { this.modal.classList.remove("open"); document.body.style.overflow = ""; this.toggle.focus({ preventScroll: true }); },
 
   async login() {
     const user = this.userInput.value.trim().toLowerCase();
@@ -3059,10 +2331,10 @@ const adminPanel = {
         const date = new Date(today);
         date.setDate(today.getDate() + w * 7 + d);
         const dateStr = dateKey(date);
-        const hasCoffee = coffeeDays[dateStr];
+        const hasCoffee = isCoffeeDay(date);
         const dayName = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][date.getDay()];
         const dayNum = date.getDate();
-        html += `<div class='admin-calendar-day ${hasCoffee ? "has-coffee" : ""}' data-date='${dateStr}'>${dayName} ${dayNum}</div>`;
+        html += `<button type='button' class='admin-calendar-day ${hasCoffee ? "has-coffee" : ""}' aria-pressed='${hasCoffee}' data-date='${dateStr}'>${dayName} ${dayNum}</button>`;
       }
       html += "</div>";
     }
@@ -3074,7 +2346,7 @@ const adminPanel = {
 
   toggleCoffee(dateStr) {
     const coffeeDays = adminStorage.getCoffeeDays();
-    coffeeDays[dateStr] = !coffeeDays[dateStr];
+    coffeeDays[dateStr] = !isCoffeeDay(new Date(dateStr + "T00:00:00"));
     adminStorage.setCoffeeDays(coffeeDays);
     saveRemoteState();
     this.renderCalendar();
@@ -3103,93 +2375,6 @@ const adminPanel = {
 
 adminPanel.init();
 
-// Buhu winkt zum Abschied, sobald d'Aafrag abgschickt wird
-document.getElementById("order-btn").addEventListener("click", () => {
-  if (document.getElementById("order-btn").getAttribute("aria-disabled") === "true") return;
-  buhuBye = true;
-  setBuhu("bye");
-  setTimeout(() => { buhuBye = false; render(); }, 6500);
-});
-
-/* --- Schritt für Schritt --------------------------------------------------
-   S'Café isch 3.3 Bildschirm lang gsi, wil alli fünf Schritt uf eimal offe
-   gsi sind. Jetzt isch nur de aktuell offe; die andere schrumpfed uf ei Zile
-   mit dem, wo scho gwählt isch. De User cha jede Schritt vo Hand ufmache. */
-const STEP_PANELS = ["cookiesize-panel", "size-panel", "cookies-panel", "coffee-panel", "pickup-panel"];
-let openStep = 0;      // wele Schritt grad offe isch
-let cookieSizePicked = false;  // het de Kund d'Cookie-Grössi scho bestätigt?
-let lastAutoStep = -1; // dass mer nur bi ere echte Änderig automatisch witerschaltet
-
-/* Wo staht de User grad? */
-function naturalStep() {
-  // Schritt 1 het zwar e Vorwahl, blibt aber offe, bis de Kund öppis gwählt het -
-  // susch landet me bim Aachoo mitten i de Leitere statt am Aafang.
-  if (!cookieSizePicked && !state.size) return 0;
-  if (!state.size) return 1;
-  if (totalCookies() < capacity()) return 2;
-  return 4;
-}
-/* Ei Zile, wo zeigt was i dem zuegklappte Schritt gwählt isch */
-function stepSummary(i) {
-  if (i === 0) {
-    const g = cookieSizeOf(state.cookieSize);
-    return `${g.name} · ${g.gram} g`;
-  }
-  if (i === 1) {
-    if (!state.size) return "nonig gwählt";
-    const nm = state.size === "SONDER" ? `Sonderbstellig · ${state.sonderQty}` : `${state.size} · ${capacity()}`;
-    return `${nm} Cookie${capacity() > 1 ? "s" : ""} · ${needsOuterPackaging() ? packagingChoice().short : "einzeln iipackt"}`;
-  }
-  if (i === 2) {
-    if (!state.size) return "";
-    const n = totalCookies();
-    return n === 0 ? "no läär" : `${n} vo ${capacity()} iipackt`;
-  }
-  if (i === 3) {
-    const n = totalCoffees();
-    return n === 0 ? "kei Kafi" : `${n} Kafi`;
-  }
-  if (i === 4) return state.pickupDate ? formatPickupDate(state.pickupDate) : "kei Datum gwählt";
-  return "";
-}
-function renderSteps(fromSteps = false) {
-  const auto = naturalStep();
-  const previous = document.querySelector(".steps [data-open=true]");
-  if (auto !== lastAutoStep) { lastAutoStep = auto; openStep = auto; }
-  STEP_PANELS.forEach((id, i) => {
-    const panel = document.getElementById(id);
-    if (!panel) return;
-    const open = i === openStep;
-    panel.dataset.open = String(open);
-    const head = panel.querySelector(".step-head");
-    if (head) head.setAttribute("aria-expanded", String(open));
-    const sum = panel.querySelector(".step-sum");
-    if (sum) sum.textContent = open ? "" : stepSummary(i);
-  });
-  // Bi lange Lischte cha de nächscht Schritt nach em Zueklappe über em Bildschirm lande.
-  const current = document.getElementById(STEP_PANELS[openStep]);
-  if (current && current !== previous && previous && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    current.querySelector(".step-body").animate([{opacity:0, transform:"translateY(-6px)"}, {opacity:1, transform:"none"}], {duration:300, easing:"ease-out"});
-  }
-  if (current && current !== previous && fromSteps) {
-    const head = current.querySelector(".step-head");
-    head.focus({ preventScroll: true });
-    const y = head.getBoundingClientRect().top;
-    if (y < document.querySelector(".site-header").offsetHeight || y > window.innerHeight - 220) {
-      current.scrollIntoView({ block: "start" });
-    }
-  }
-}
-STEP_PANELS.forEach((id, i) => {
-  const head = document.getElementById(id)?.querySelector(".step-head");
-  if (!head) return;
-  head.addEventListener("click", () => {
-    openStep = (openStep === i) ? -1 : i;  // nomal drufklicke macht wieder zue
-    renderSteps(true);
-  });
-});
-
-
 /* --- Sortiment und Über mich: erscht uf Chlick us de Navigation ------------
    Si stönd standardmässig zue, dass me sofort bim Café isch. De Link obe
    macht si uf, de Chnopf rächts obe wieder zue. */
@@ -3199,14 +2384,14 @@ function openFold(id, scroll = true) {
   if (!sec) return;
   sec.hidden = false;
   document.querySelector(`.site-nav a[href="#${id}"]`).setAttribute("aria-expanded", "true");
-  if (scroll) requestAnimationFrame(() => sec.scrollIntoView({ behavior: "auto", block: "start" }));
+  if (scroll) requestAnimationFrame(() => sec.scrollIntoView({ behavior: "instant", block: "start" }));
 }
 function closeFold(id) {
   const sec = document.getElementById(id);
   if (!sec) return;
   sec.hidden = true;
   document.querySelector(`.site-nav a[href="#${id}"]`).setAttribute("aria-expanded", "false");
-  document.getElementById("cafe")?.scrollIntoView({ behavior: "auto", block: "start" });
+  document.getElementById("cafe").scrollIntoView({ behavior: "instant", block: "start" });
 }
 FOLDABLE.forEach((id) => {
   const sec = document.getElementById(id);
@@ -3236,28 +2421,6 @@ function revealHash() {
 window.addEventListener("hashchange", revealHash);
 revealHash();
 
-const zoomCafe = document.getElementById("zoom-cafe");
-const builder = document.querySelector(".builder");
-function centerCafe(fraction) {
-  const frame = document.querySelector(".scene-card");
-  frame.scrollTo({left: frame.scrollWidth * fraction - frame.clientWidth / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
-}
-function toggleCafe() {
-  const large = builder.classList.toggle("wide");
-  zoomCafe.setAttribute("aria-pressed", String(large));
-  zoomCafe.querySelector("span").textContent = large ? "Verchlinere" : "Vergrössere";
-  zoomCafe.title = large ? "Café verchlinere" : "Café vergrössere";
-  if (large) centerCafe(state.size ? .345 : .86);
-  builder.scrollIntoView({block: "start"});
-}
-zoomCafe.addEventListener("click", toggleCafe);
-document.querySelectorAll(".scene-links button").forEach(button => {
-  button.addEventListener("click", () => centerCafe(button.dataset.center === "buhu" ? buhuPos.bcx / 1200 : Number(button.dataset.center)));
-});
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && builder.classList.contains("wide")) toggleCafe();
-});
-
 render();
 renderThemeDecor();
 renderComingSoon();
@@ -3271,11 +2434,12 @@ function startEntrance() {
   const scene = stage.querySelector(".inside-view");
   const paper = stage.querySelector(".entry-paper");
   const shadow = stage.querySelector(".entry-shadow");
-  const enter = stage.querySelector(".enter-link");
   const left = stage.querySelector("#slide-left");
   const right = stage.querySelector("#slide-right");
   const counter = document.querySelector(".scene-card");
   const cafe = document.getElementById("cafe");
+  const builder = document.querySelector(".builder");
+  const copy = stage.querySelector(".front-copy"), enter = copy.querySelector(".enter-link");
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   const mix = (a, b, t) => a + (b - a) * t;
   const clamp = x => Math.max(0, Math.min(1, x));
@@ -3344,7 +2508,7 @@ function startEntrance() {
     const width = Math.max(w*1.12,h*1.72) * (.80 + .40*advance);
     const zoom = width / 1536;
     const depth = .22 * cross;
-    const cx = w/2 + sway*.62 - (portrait ? (buhuPos.x-600)*.52*zoom*advance : 0);
+    const cx = w/2 + sway*.62 - (portrait ? (BUHU.x-600)*.52*zoom*advance : 0);
     const cy = h/2 + rise*.62 + h * (.033 - .063 * advance);
     const tx = cx - 772*zoom;
     const ty = cy - 497*zoom;
@@ -3352,7 +2516,7 @@ function startEntrance() {
       const k = 1 - depth;
       plane.style.transform = `matrix3d(${k},0,0,${-depth*dx},0,${k},0,${-depth*dy},0,0,1,0,0,0,0,1)`;
     }
-    room.style.opacity = 1 - ease(p,.65,.808);
+    room.style.opacity = 1 - ease(p,.68,.86);
     shadow.style.opacity = 1 - ease(p,.32,.72);
 
     // De gliich Tresen lauft ohni Bildwechsel i d'Bstellig über.
@@ -3366,15 +2530,15 @@ function startEntrance() {
     // bis d'Wänd verschwunde sind. D'Bestellschritt folged em gliiche Ziel.
     const rx = sw / 845, ry = sh / 445;
     room.style.transform = `translate3d(${sx - 349*rx}px,${sy - 257*ry}px,0) scale(${rx},${ry})`;
-    if (p > .78) cafe.style.setProperty("--arrival-shift", -offset + "px");
+    if (p > .66) cafe.style.setProperty("--arrival-shift", -offset + "px");
     else cafe.style.removeProperty("--arrival-shift");
     scene.style.transform = `translate3d(${sx}px,${sy}px,0) scale(${sw/1200},${sh/660})`;
     scene.style.borderRadius = `${19*settle*1200/sw}px ${19*settle*1200/sw}px 0 0`;
     scene.style.setProperty("--greeting", ease(p, .53, .66));
     scene.style.setProperty("--lettering", portrait ? ease(p,.84,.95) : ease(p,.58,.72));
-    paper.style.opacity = 1 - ease(p, .81, .93);
-    enter.style.opacity = 1 - ease(p,.005,.165);
-    enter.style.pointerEvents = p > .965 ? "none" : "auto";
+    paper.style.opacity = 1 - ease(p, .72, .88);
+    copy.style.opacity = 1 - ease(p,.01,.13);
+    enter.style.visibility = p > .13 ? "hidden" : "inherit";
   }
 
   function draw(now) {
@@ -3387,6 +2551,7 @@ function startEntrance() {
     if (!visible) {
       approach.classList.remove("entering");
       stage.style.visibility = "hidden";
+      copy.style.opacity = 0;   // d'Überschrift bliibt für Vorläser und Suechmaschine da
       active = false;
       return;
     }
@@ -3420,7 +2585,7 @@ function startEntrance() {
     measuring = true;
     schedule();
   }
-  approach.hidden = false;
+  approach.classList.add("live");
   draw(performance.now());
   window.addEventListener("scroll", schedule, {passive:true});
   window.addEventListener("resize", resize);
@@ -3428,11 +2593,50 @@ function startEntrance() {
   motion.addEventListener("change", resize);
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(resize);
-    [stage, counter, document.querySelector(".hero"), document.querySelector(".cafe-head"),
-     document.getElementById("coming-soon")].forEach(el => observer.observe(el));
+    [stage, counter, document.querySelector(".cafe-head")].forEach(el => observer.observe(el));
   }
 }
 startEntrance();
+
+/* Links: «Chumm ine» lauft gmüetlich dur d'Türe. Alli andere Links, wo über de Iigang
+   ewäg gönd, springed diräkt – susch jagt s'ganze Café i eme halbe Sekündli verbii. */
+let ride = 0;
+const stopRide = () => { cancelAnimationFrame(ride); ride = 0; };
+["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => addEventListener(t, stopRide, { passive: true }));
+function walkIn(to) {
+  stopRide();
+  const from = scrollY, time = 2600;
+  let start = null;
+  const go = (now) => {
+    start ??= now;
+    const t = Math.min(1, (now - start) / time);
+    scrollTo({ top: from + (to - from) * (1 - Math.cos(Math.PI * t)) / 2, behavior: "instant" });
+    ride = t < 1 ? requestAnimationFrame(go) : 0;
+  };
+  ride = requestAnimationFrame(go);
+}
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("a[href]");
+  if (!link || link.href.split("#")[0] !== location.href.split("#")[0] || e.defaultPrevented || link.hash.length < 2) return;
+  const target = document.querySelector(link.hash);
+  if (!target) return;
+  const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+  const to = link.hash === "#top" ? 0 : Math.max(0, target.getBoundingClientRect().top + scrollY - pad);
+  const door = document.getElementById("cafe").getBoundingClientRect().top + scrollY - pad - 2;
+  if (Math.min(scrollY, to) >= door) return;   // alles under em Iigang: normal sanft scrolle
+  e.preventDefault();
+  history.replaceState(null, "", link.hash);
+  if (link.classList.contains("enter-link") && !calm()) walkIn(to);
+  else scrollTo({ top: to, behavior: "instant" });
+  if (link.hash !== "#top") { target.tabIndex = -1; target.focus({ preventScroll: true }); }
+});
+
+/* WCAG 2.2.2: Wer d'Bewegige störend findet, cha si aahalte. */
+document.getElementById("motion-toggle").addEventListener("click", (e) => {
+  const still = document.documentElement.classList.toggle("still");
+  e.currentTarget.setAttribute("aria-pressed", String(still));
+  e.currentTarget.textContent = still ? "Bewegige wieder aa" : "Bewegige aahalte";
+});
 
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const appear = new IntersectionObserver(entries => {
