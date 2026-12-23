@@ -5,6 +5,10 @@ Einstellungen, für alle lesbar, darum nichts Privates hineinschreiben) und `sho
 
 ## Einmalig einrichten (Supabase-Dashboard)
 
+Gewählt am 23.12.2026: dieselbe Datenbank wie die Buchhaltung (`buhubakery-admin`), im Supabase-Konto von Laura.
+
+0. **Authentication > Sign In / Providers**: «Allow new users to sign up» ausschalten. In der Buchhaltung darf jedes
+   angemeldete Konto alles sehen, und mit dem Shop wird die Adresse der Datenbank öffentlich. Erst danach Schritt 5.
 1. **SQL Editor**: Inhalt von `shop.sql` einfügen und auf Run klicken.
 2. **Authentication > Users > Add user**: Laura mit E-Mail und einem Startpasswort anlegen, «Auto Confirm User» an.
    Hat sie dort schon ein Konto, entfällt dieser Schritt.
