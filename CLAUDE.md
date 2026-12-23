@@ -8,6 +8,18 @@
 - Immer schnell eine visuelle Vorschau bereitstellen (Artifact-Tool).
 - **Diese Datei aktuell halten**, wenn sich Entscheidungen ändern.
 
+## Aktueller Stand des Designs (16.12.2026)
+
+- Der ursprüngliche Logo-Export bleibt als Favicon erhalten. Im Kopfbereich stehen der Aquarell-Buhu, der Slogan und der animierte Buhu neben zwei Cookies am Caféfenster (`assets/window.webp`). Die Cookie-Fotos selbst sind nicht im Projekt. Die Schriften Fraunces, DM Sans und Caveat liegen mit ihren Lizenzen in `assets/fonts/`.
+- Beim Scrollen öffnen sich die Schiebetüren aus `assets/entrance.webp`. In `startEntrance()` bewegen sich Boden, Wände und Decke des Raums aus `assets/interior.webp` perspektivisch mit. Der Tresen zeigt bereits dieselbe SVG-Szene wie im interaktiven Café. Bei reduzierter Bewegung geht es direkt zum Café.
+- Buhu ist eine kleine, rund gezeichnete Biene mit einem weissen Gespensterkostüm und einer Kochmütze (`assets/buhu-baker.webp`). Die Streifen und die durchscheinenden Flügel bleiben sichtbar. Flügel und Schwingbesen bewegen sich separat.
+- Hinter der Tür liegt das interaktive SVG-Café mit Buhu, Regal, Vitrine und Tüte. Die fünf Sorten und weitere Aquarelle sind als 3×3-Raster in `assets/menu.webp` angeordnet. Das Café ist ein Aquarell (`assets/cafe.webp`). Die anklickbaren Etiketten und Cookies liegen als SVG darüber. Die Positionen in `shelfLabels` und `VITRINE_POS` beziehen sich auf die Zeichenfläche 1200 × 660. `assets/cafe-details.webp` enthält die Tüte, die Kaffeemaschine, den Weihnachtsbaum und die Geschenkbox. In der vergrösserten Ansicht auf dem Handy kann man wischen oder über die Knöpfe unter dem Bild zum jeweiligen Bereich springen.
+- Sortiment und Über mich öffnen sich über die Navigation. Im Sortiment zeigt ein Klick auf eine Sorte die Zutaten, Allergene und Varianten.
+- Ab 1024 px stehen das interaktive Café und die fünf Bestellschritte nebeneinander. Auf kleineren Bildschirmen steht das Café über den Schritten. Die Zusammenfassung folgt darunter. Die Tasche im Header zeigt die Stückzahl der bestellten Cookies und Kaffees an.
+- Bei einer Sonderbestellung bleibt Schritt 2 bis zur Mengenwahl offen. Die Verpackung lässt sich auch über die Zusammenfassung ändern. Für eine weitere Tüte beginnt die Auswahl wieder bei Schritt 1.
+- Beide Mail-Links übernehmen die Bemerkung direkt beim Tippen. `dateKey()` hält den Kalendertag lokal, damit er beim Umrechnen auf UTC nicht verrutscht.
+- Die Fröge lassen sich einzeln aufklappen. Der Admin-Zugang ist im Footer. Die früheren Angaben zu Abständen, Reihenfolge und Gestaltung weiter unten dokumentieren die Vorgeschichte.
+
 ## Was das Projekt ist
 Website für das Cookie-Business "BuhuBakery" (Schweiz). Konzept laut Skizze des Users
 (`docs/idee-skizze.pdf`): **Die Website ist ein illustriertes Café.**
