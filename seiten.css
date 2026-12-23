@@ -21,9 +21,6 @@ nav a { padding-block: 0.6rem; color: var(--ink); text-decoration: none; }
 nav a:hover, nav a[aria-current] { color: var(--accent); }
 nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; }
 main { padding-block: clamp(2rem, 5vw, 4rem) 4.5rem; }
-.kopf { display: grid; gap: 2rem; align-items: center; }
-.kopf img { width: 100%; height: auto; }
-@media (min-width: 52rem) { .kopf { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 .lead { font-size: 1.15rem; color: var(--ink-soft); }
 .btn { display: inline-block; margin-top: 0.6rem; padding: 0.8rem 1.5rem; font-weight: 700; text-decoration: none; }
 .btn-primary { background: var(--honey); color: var(--ink); }

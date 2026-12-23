@@ -273,7 +273,7 @@ Reihenfolge: Header → Hero (mit 3 Fakten + 2 CTAs) → Bald-neu-Band → **Sor
   Das Café selber bleibt Züridütsch.
 - Zusatzseiten: `cookies-bestellen/` und `dessert-zuerich/`, Gestaltung in `seiten.css`.
   **Preise, Rabatte, Sorten und Allergene stehen dort nochmals als Text** – bei Änderungen in
-  `COOKIES`, `COOKIE_SIZES`, `SIZES`, `SONDER` oder `PACKAGING` dort und im JSON-LD im `<head>` nachziehen.
+  `COOKIES`, `COOKIE_SIZES`, `SIZES` oder bei der Verpackung dort und im JSON-LD im `<head>` nachziehen.
 - Neue Seite → auch in `sitemap.xml` eintragen. Teilen-Bild: `assets/teilen.jpg`.
 - Keine Strasse in den strukturierten Daten (Adresse ist bewusst nicht öffentlich), keine erfundenen Bewertungen.
 
