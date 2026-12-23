@@ -16,7 +16,10 @@
 - **Die Tüte füllt sich sichtbar** (`renderTray`): ein Kreis pro Platz, antippen nimmt den Cookie wieder raus. Das ersetzt das anklickbare Café.
 - **Keine generierten Laden- oder Café-Bilder** (Marc, 23.12.2026: «remove the ai generated bakery image»). Café-Bild, Ladenbild und die Saison-Deko samt Feiertags-Auswahl im Admin sind weg. Nicht wieder einbauen. Geblieben sind Buhu, die fünf Cookies und die Verpackungen.
 - **Verpackung kostet extra** (Marc, 23.12.2026): Papiertüte inbegriffen, «Schöni Verpackig» 0.50 / ab 10 Cookies 1.00 / ab 30 Cookies 2.50, Geschenkbox 2.50. Gilt pro Bestellung (`PACKAGING`, `state.pack`), Auswahl im letzten Schritt.
-- **Bestellen in 4 Schritten:** 0 Tüte (Grösse + Anzahl, vorgewählt Mocke und 4) → 1 Sorte → 2 Abhole (+ Kaffee) → 3 Schicke. Die Schrittnamen oben sind anklickbar. Kommt ein Schritt dazu oder weg: `STEPS`, `missing`, `data-step`, und `updateBuhu` nachziehen.
+- **Bestellen beginnt bei den grossen Cookies** (Marc, 23.12.2026: «we skip the big 4 cookies»). «Jetzt bstelle» führt zu den Plakaten (`#sortiment`), dort wählt man die Sorten mit −/+. Unten zeigt eine Zeile (`.bag-bar`), wie voll die Tüte ist. Die Tüte wächst selber mit (4 → 6 → 12, `autoSize`, `fitSize`). Eine zweite Sortenliste gibt es nicht mehr.
+- **Danach 3 Schritte:** 0 Tüte (Grösse, Anzahl, Soft Melt) → 1 Abhole (+ Kaffee) → 2 Schicke. Die Schrittnamen oben sind anklickbar. Kommt ein Schritt dazu oder weg: `STEPS`, `missing`, `data-step`, `render` und `updateBuhu` nachziehen.
+- **Jeder Sprung zur Tüte landet auf dem Titel** «Bau dir dini Cookie-Tüte» (`#cafe`), nie darunter (Marc, 23.12.2026).
+- **Zwei Sprachen** (Marc, 23.12.2026): Umschalter CH / EN ganz oben rechts, Züridütsch ist Standard, die Wahl bleibt gespeichert. **Jeder neue Text braucht beide Sprachen:** im HTML mit `data-en` (Bilder `data-en-alt`, Beschriftungen `data-en-label`), im Skript mit `t("Züridütsch", "English")`. Auch die Bestell-Mail wechselt die Sprache. Admin und die zwei Google-Seiten bleiben, wie sie sind.
 - Sorten, Ablauf, Über mich und Fröge stehen offen auf der Seite. «Bald neu» steht bei den Sorten.
 - `seiten.css` hat denselben Stil. Farben und Schrift immer an beiden Orten ändern.
 
