@@ -1,0 +1,48 @@
+/* Gestaltung für d'Zuesatz-Siite (cookies-bestellen, dessert-zuerich).
+   Farbe gliich wie i de index.html. */
+:root {
+  --ground: #F7F1E5; --raised: #FFFCF5; --ink: #2E2015; --ink-soft: #6B5A42;
+  --accent: #8F5606; --line: #E4D8C2; --on-accent: #FFFCF5;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-body: "Avenir Next", "Segoe UI", Seravek, Ubuntu, Cantarell, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #201911; --raised: #2A2218; --ink: #F3EAD8; --ink-soft: #C0B096;
+    --accent: #F5A11C; --line: #443929; --on-accent: #201911;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 1.0625rem/1.6 var(--font-body); }
+.wrap { max-width: 62rem; margin: 0 auto; padding-inline: 1.2rem; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5.5vw, 3.1rem); margin: 0 0 1rem; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); margin: 3rem 0 0.8rem; }
+h3 { font-size: 1.12rem; margin: 0 0 0.3rem; }
+p { max-width: 42rem; margin: 0 0 1rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 0.3rem; }
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1.4rem; padding-block: 0.6rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; font: 700 1.2rem var(--font-display); color: var(--ink); text-decoration: none; }
+.brand img { border-radius: 50%; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.2rem; font-size: 0.95rem; }
+nav a { padding-block: 0.6rem; }
+nav a[aria-current] { color: var(--ink); font-weight: 700; text-decoration: none; }
+main { padding-block: 2.6rem 3.5rem; }
+.lead { font-size: 1.18rem; color: var(--ink-soft); }
+.btn { display: inline-block; margin: 0.6rem 0.6rem 0 0; padding: 0.8rem 1.4rem; border-radius: 2rem; border: 2px solid var(--accent); font-weight: 700; text-decoration: none; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.karten { list-style: none; margin: 1.4rem 0; padding: 0; display: grid; gap: 1.8rem 1.4rem; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); }
+.karten img { display: block; width: 9rem; height: 9rem; margin: 0 0 0.6rem -0.5rem; }
+.karten p { font-size: 0.97rem; margin: 0 0 0.3rem; }
+.klein { color: var(--ink-soft); font-size: 0.92rem !important; }
+.tabelle { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; max-width: 42rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.65rem 0.8rem 0.65rem 0; border-bottom: 1px solid var(--line); }
+td:not(:first-child), th:not(:first-child) { text-align: right; padding-right: 0; padding-left: 0.8rem; }
+ol, .liste { max-width: 42rem; padding-left: 1.3rem; }
+li { margin-bottom: 0.4rem; }
+.karten li { margin: 0; }
+footer { border-top: 1px solid var(--line); padding-block: 1.8rem; color: var(--ink-soft); font-size: 0.92rem; }
+footer p { margin: 0 0 0.4rem; }

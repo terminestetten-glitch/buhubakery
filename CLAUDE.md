@@ -236,6 +236,16 @@ Reihenfolge: Header → Hero (mit 3 Fakten + 2 CTAs) → Bald-neu-Band → **Sor
   und werden bei Bedarf pro Datum im Admin-Panel gesetzt.
 - **Offen**: an welchen Tagen kann man *ohne* Kaffee abholen?
 
+## Google / SEO (Marc, 23.12.2026)
+- Ziel: bei Google möglichst weit oben, wenn jemand den Namen, «Cookies» oder «Dessert» in Zürich sucht.
+- **Titel, Beschreibung und die zwei Zusatzseiten sind bewusst Hochdeutsch**, weil so gesucht wird.
+  Das Café selber bleibt Züridütsch.
+- Zusatzseiten: `cookies-bestellen/` und `dessert-zuerich/`, Gestaltung in `seiten.css`.
+  **Preise, Rabatte, Sorten und Allergene stehen dort nochmals als Text** – bei Änderungen in
+  `COOKIES`, `COOKIE_SIZES`, `SIZES`, `SONDER` oder `PACKAGING` dort und im JSON-LD im `<head>` nachziehen.
+- Neue Seite → auch in `sitemap.xml` eintragen. Teilen-Bild: `assets/teilen.jpg`.
+- Keine Strasse in den strukturierten Daten (Adresse ist bewusst nicht öffentlich), keine erfundenen Bewertungen.
+
 ## Offene Punkte (beim User nachfragen, wenn passend)
 1. Mood-Zuordnung der Sorten bestätigen (in `COOKIES` von Claude geraten).
 2. Kontakt: Bestell-Mail ist bestellung@buhubakery.ch – **Postfach existiert** (vom User bestätigt).
