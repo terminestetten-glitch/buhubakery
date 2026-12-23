@@ -292,3 +292,9 @@ Reihenfolge: Header → Hero (mit 3 Fakten + 2 CTAs) → Bald-neu-Band → **Sor
    Repo ist öffentlich, Pages-Source = "GitHub Actions", Custom Domain gesetzt,
    **Enforce HTTPS aktiv** (`https_enforced: true`, http → https 301). DNS bei GoDaddy zeigt korrekt.
    Deploy passiert automatisch bei jedem Push auf `main` – nichts mehr manuell nötig.
+
+## Admin für Laura (23.12.2026, noch nicht live)
+- `/admin/` (und `/login/`, leitet weiter) ist eine eigene Seite: Bestellungen, Kalender, Einstellungen. Anmeldung mit Passkey über Supabase.
+- `admin/daten.js` spricht mit der Datenbank, `admin/admin.js` zeichnet die Seite. `shop-daten.js` enthält Adresse und öffentlichen Schlüssel. Einrichtung und Rechte: `datenbank/README.md`, `datenbank/shop.sql`.
+- Texte aus Bestellungen immer als reinen Text einsetzen (`el()`), nie mit `innerHTML`.
+- Offen: Shop (`index.html`) anschliessen, danach das alte Admin-Fenster samt Passwort-Hash dort entfernen.
