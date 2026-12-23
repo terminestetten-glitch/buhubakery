@@ -254,9 +254,6 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 .faq-item[open] summary::after { content: "−"; }
 .faq-item div { max-width: 40rem; padding-bottom: 1.5rem; }
 
-/* --- S’Café als Bild, über di ganz Breiti ------------------------------------- */
-#scene { display: block; width: 100%; height: min(55vw, 52rem); }
-
 /* --- De Schluss: de letscht Cookie --------------------------------------------- */
 .last { background: var(--ink); color: #fff; overflow: hidden; }
 .last .wrap { display: grid; align-items: center; gap: 2rem; padding-block: clamp(3rem, 7vw, 6rem); }
@@ -267,18 +264,6 @@ button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
 .last img { display: block; width: min(100%, 25rem); height: auto; }
 @media (min-width: 52rem) { .last .wrap { grid-template-columns: 7fr 4fr; } }
 @media (max-width: 51.99rem) { .last img { width: 58vw; order: -1; margin-left: -4vw; } }
-
-.mood-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0; }
-.mood-chip {
-  border: 1.5px solid var(--line);
-  background: var(--raised);
-  color: var(--ink);
-  border-radius: 2rem;
-  padding: 0.45rem 1rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-.mood-chip[aria-pressed="true"] { background: var(--wash); border-color: var(--accent); }
 
 /* --- Bstelle: ei Frag aufs Mal ---------------------------------------------- */
 .builder { display: grid; align-items: start; }
@@ -460,6 +445,7 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
 .admin-modal.open { display: flex; }
 .admin-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; border-bottom: 1px solid var(--line); background: var(--raised); }
 .admin-modal-close { border: none; background: transparent; font-size: 1.5rem; cursor: pointer; }
+.admin-modal-header h2 { font-size: 1.6rem; }
 .admin-modal-content { flex: 1; padding: 2rem; }
 .admin-login-wrap { display: flex; justify-content: center; padding-top: 2rem; }
 .admin-login {
@@ -525,9 +511,6 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
       <image href="assets/menu.webp" width="1254" height="1254"/>
     </pattern>
     <pattern id="gift" width="1" height="1" viewBox="627 725 624 430">
-      <image href="assets/cafe-details.webp" width="1254" height="1254"/>
-    </pattern>
-    <pattern id="fir" width="1" height="1" viewBox="64 631 490 620">
       <image href="assets/cafe-details.webp" width="1254" height="1254"/>
     </pattern>
   </defs>
@@ -627,22 +610,7 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
     </div>
   </section>
 
-  <!-- S’Café mit de Saison-Deko us em Admin-Panel. Nur es Bild. -->
-  <svg id="scene" viewBox="0 0 1200 660" preserveAspectRatio="xMidYMid slice" role="img" aria-label="S’Café vo de Buhu Bakery: de Buhu hinder de Theke mit de Cookies">
-    <image href="assets/cafe.webp" width="1200" height="660" preserveAspectRatio="none"/>
-    <g id="g-garland"></g>
-    <g id="g-garland2"></g>
-    <g id="g-holiday-decor"></g>
-    <g transform="translate(88 399)">
-      <rect width="260" height="51" rx="6" fill="#30344b" stroke="#ae6d34" stroke-width="3"/>
-      <text x="130" y="35" font-size="27" font-weight="700" text-anchor="middle" fill="#fff2d7">Buhu Bakery</text>
-    </g>
-    <g id="vitrine-cookies"></g>
-    <ellipse cx="706" cy="385" rx="59" ry="6" fill="#2E2015" opacity=".2"/>
-    <image href="assets/buhu-baker.webp" x="603.5" y="197.5" width="193" height="193"/>
-  </svg>
-
-  <section class="section" id="bestellen">
+  <section class="section tint" id="bestellen">
     <div class="wrap">
       <h2>So gaht’s</h2>
       <ol class="flow">
@@ -654,7 +622,7 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
     </div>
   </section>
 
-  <section class="section tint" id="ueber-mich">
+  <section class="section" id="ueber-mich">
     <div class="wrap about">
       <img src="assets/laura.jpg" alt="Laura vo de BuhuBakery" loading="lazy" width="900" height="1200">
       <div>
@@ -746,7 +714,7 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
           <span class="admin-login-lock">🔒</span>
         </div>
         <h3>Bakery-Verwaltig</h3>
-        <p class="admin-login-sub">Da chasch d'Kafi-Täg, d'Deko und «Bald neu» iistelle.</p>
+        <p class="admin-login-sub">Da chasch d'Kafi-Täg und «Bald neu» iistelle.</p>
         <label class="admin-field">
           <span>Benutzername</span>
           <input type="text" id="admin-user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
@@ -767,12 +735,8 @@ button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44%
       <p style="color:var(--ink-soft);font-size:0.9rem;">Klick uf en Tag zum Kafi iiträge oder usenäh. D'Änderig speicheret automatisch.</p>
       <div class="admin-calendar" id="admin-calendar"></div>
 
-      <h3 style="margin-top:2.5rem;">Feiertag</h3>
-      <p style="color:var(--ink-soft);font-size:0.9rem;">Zuesätzlichi Deko für spezielli Anläss.</p>
-      <div class="mood-row" id="admin-holiday-chips" role="group" aria-label="Feiertag wähle"></div>
-
       <h3 style="margin-top:1.8rem;">Bald neu 🔜</h3>
-      <p style="color:var(--ink-soft);font-size:0.9rem;">Ein Cookie pro Zile. Erschiint als Band zobercht uf de Startsite. Läär lah = kei Band.</p>
+      <p style="color:var(--ink-soft);font-size:0.9rem;">Ein Cookie pro Zile. Erschiint under de Cookies. Läär lah = nüt aazeige.</p>
       <textarea id="admin-comingsoon" rows="4" placeholder="z.B. Cinnamon Cookie Dreams&#10;Toblerone Brownie" style="width:100%;max-width:26rem;padding:0.7rem;border:1.5px solid var(--line);background:var(--ground);color:var(--ink);font:inherit;resize:vertical;"></textarea>
       <div><button id="admin-comingsoon-save" style="margin-top:0.6rem;background:var(--accent);color:var(--raised);padding:0.55rem 1.1rem;border:none;font-weight:700;cursor:pointer;">Speichere</button> <span id="admin-comingsoon-msg" style="color:var(--ink-soft);font-size:0.85rem;"></span></div>
 
@@ -808,13 +772,11 @@ function applyRemoteData(d) {
   if (!d) return;
   if (d.coffeeDays !== undefined) localStorage.setItem("buhu_coffeeDays", JSON.stringify(d.coffeeDays));
   if (d.comingSoon !== undefined) localStorage.setItem("buhu_comingSoon", JSON.stringify(d.comingSoon));
-  if (d.holiday !== undefined) localStorage.setItem("buhu_holiday", d.holiday);
 }
 function collectAdminState() {
   return {
     coffeeDays: JSON.parse(localStorage.getItem("buhu_coffeeDays") || "{}"),
     comingSoon: getComingSoon(),
-    holiday: localStorage.getItem("buhu_holiday") || "keine",
   };
 }
 async function loadRemoteState() {
@@ -916,17 +878,6 @@ const COFFEES = [
   { id: "creme",      name: "Kaffee Crème", price: 4.00 },
 ];
 
-const HOLIDAYS = [
-  { id: "keine",         label: "Kei Feiertag" },
-  { id: "ostern",        label: "Ostere 🐣" },
-  { id: "halloween",     label: "Halloween 🎃" },
-  { id: "bundesfeier",   label: "1. Auguscht 🇨🇭" },
-  { id: "weihnachten",   label: "Weihnachte 🎄" },
-];
-
-/* --- Automatischi Deko nach Datum ------------------------------------------
-   "auto" isch de Standard: d'Saison und de Feiertag wähled sich sälber nach em
-   Zürcher Datum. Im Admin-Panel cha me das jederziit vo Hand überschriibe. */
 function zurichToday() {
   // Datum i de Zitzone Europe/Zurich, unabhängig vo de Ziitzone vom Bsuecher
   const f = new Intl.DateTimeFormat("en-CA", {
@@ -935,29 +886,6 @@ function zurichToday() {
   const [y, m, d] = f.split("-").map(Number);
   return { y, m, d, doy: Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) };
 }
-/* Oschtersunntig nach em gregorianische Computus (anonymi Gauss-Formle) */
-function easterDate(year) {
-  const a = year % 19, b = Math.floor(year / 100), c = year % 100;
-  const dd = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - dd - g + 15) % 30;
-  const i = Math.floor(c / 4), k = c % 4;
-  const l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
-  const day = ((h + l - 7 * m + 114) % 31) + 1;
-  return { month, day, doy: Math.round((Date.UTC(year, month - 1, day) - Date.UTC(year, 0, 1)) / 86400000) };
-}
-function autoHoliday(t = zurichToday()) {
-  if (t.m === 12 && t.d >= 1 && t.d <= 26) return "weihnachten";
-  if (t.m === 10 && t.d >= 24) return "halloween";
-  if (t.m === 8 && t.d === 1) return "bundesfeier";   // nur de 1. Auguscht sälber
-  const e = easterDate(t.y);            // Ostere: e Wuche vorher bis e Wuche nachher
-  if (Math.abs(t.doy - e.doy) <= 7) return "ostern";
-  return "keine";
-}
-/* Was würklech zeichnet wird: "auto" löst sich uf, alles andere gilt wie gwählt. */
-const effectiveHoliday = (v) => (v === "auto" || v === null ? autoHoliday() : v);
-
 /* --- Zustand --------------------------------------------------------------- */
 const state = {
   step: 0,             // 0 Tüte · 1 Sorte · 2 Abhole · 3 Aaluege und schicke
@@ -1013,179 +941,6 @@ function art(id) {
   return `<span class="art ${id}" aria-hidden="true"></span>`;
 }
 
-// Usschnitt vom gliiche Aquarell wie im Sortiment, au i de Vitrine und i de Tüte.
-const cookieCenters = { oreo:[215,215], lotus:[624,215], ovoclassic:[1032,215], ovonoir:[215,615], cinnamon:[624,615] };
-// E Muster pro Sorte. D’Klickflächi blibt so uf de Cookie begrenzt.
-const defs = document.querySelector('body > svg defs');
-for (const [id, [x, y]] of Object.entries(cookieCenters)) {
-  defs.insertAdjacentHTML("beforeend", `<pattern id="paint-${id}" width="1" height="1" viewBox="${x-195} ${y-195} 390 390">
-    <image href="assets/menu.webp" width="1254" height="1254"/>
-  </pattern>`);
-}
-function cookieSVG(c, r) {
-  return `<circle r="${r*1.13}" fill="url(#paint-${c.id})"/>`;
-}
-/* --- Saison- & Feiertags-Deko ----------------------------------------------- */
-/* Obercharte vo de Shoji-Fänschter – drufabe leit sich de Wienachtsschnee. */
-const WINDOW_TOPS = [{x0: 324, x1: 450}, {x0: 669, x1: 803}];
-
-/* Girlande: Kurve über em linke Drittel (x 40→560), leicht duruehänged */
-const GRL = { x0: 40, y0: 10, xc: 300, yc: 40, x1: 560, y1: 12, N: 10 };
-/* Zwöiti Schnuer: vo de Kafi-Charte bis i d'rächt Egge, dass es obe nöd läär wirkt */
-const GRL2 = { x0: 596, y0: 12, xc: 900, yc: 40, x1: 1196, y1: 8, N: 9 };
-let GRL_CUR = GRL;
-function grlPt(t) {
-  const G = GRL_CUR, u = 1 - t;
-  return [u * u * G.x0 + 2 * u * t * G.xc + t * t * G.x1,
-          u * u * G.y0 + 2 * u * t * G.yc + t * t * G.y1];
-}
-const grlString = (col = "#8A7B63") => `<path d="M${GRL_CUR.x0} ${GRL_CUR.y0} Q${GRL_CUR.xc} ${GRL_CUR.yc} ${GRL_CUR.x1} ${GRL_CUR.y1}" stroke="${col}" stroke-width="2.5" fill="none"/>`;
-function grlEach(fn, n = GRL_CUR.N) {
-  let out = "";
-  for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; const [x, y] = grlPt(t); out += fn(x, y, i); }
-  return out;
-}
-/* Wiederverwendbari Icons */
-
-/* --- Girlande je nach Saison/Feiertag (ersetzt d'Standard-Girlande) --------- */
-function garlandSVG(holiday) {
-  if (holiday === "weihnachten") {
-    // Tanne-Girlande mit Lichter & Chugle
-    const swag = grlEach((x, y, i) => {
-      const bulb = ["#F5A11C", "#B0524A", "#FBF3E4", "#6B8F7B"][i % 4];
-      return `<circle cx="${x.toFixed(1)}" cy="${(y + 9).toFixed(1)}" r="4.5" fill="${bulb}" stroke="#2E2015" stroke-width="0.7"/>` +
-        `<circle cx="${(x - 1.4).toFixed(1)}" cy="${(y + 7.5).toFixed(1)}" r="1.4" fill="#fff" opacity="0.7"/>`;
-    }, 12);
-    const sprigs = grlEach((x, y) =>
-      `<path d="M${x} ${y} l-8 6 M${x} ${y} l8 6 M${x} ${y} l0 9" stroke="#4A6B58" stroke-width="2.4" stroke-linecap="round"/>`, 16);
-    return grlString("#4A6B58") + sprigs + swag;
-  }
-  if (holiday === "bundesfeier") {
-    // Schwiizer Fähnli hänged a de Schnur
-    return grlString() + grlEach((x, y) =>
-      `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-11" y="1" width="22" height="22" rx="2.5" fill="#D8232A" stroke="#2E2015" stroke-width="1.2"/>` +
-      `<rect x="-3" y="6" width="6" height="12" fill="#FBF3E4"/><rect x="-8" y="9" width="16" height="6" fill="#FBF3E4"/>` +
-      `<circle cx="0" cy="0" r="1.8" fill="#8A7B63"/></g>`, 11);
-  }
-  if (holiday === "halloween") {
-    // Chürbis & Fledermüs a de Girlande
-    return grlString("#2E2015") + grlEach((x, y, i) => {
-      if (i % 2 === 0) {
-        return `<g transform="translate(${x.toFixed(1)} ${(y + 11).toFixed(1)})"><ellipse rx="9" ry="7.5" fill="#F26522" stroke="#2E2015" stroke-width="1.3"/>` +
-          `<rect x="-1.5" y="-11" width="3" height="5" fill="#5C7F6B"/>` +
-          `<path d="M-4 -1 L-1.5 1.5 L-4 4 Z M4 -1 L1.5 1.5 L4 4 Z M-3 5 L3 5 L1.5 7 L-1.5 7 Z" fill="#2E2015"/></g>`;
-      }
-      return `<path d="M0 0 C-9 -7 -16 -3 -14 4 C-9 0 -5 2 0 6 C5 2 9 0 14 4 C16 -3 9 -7 0 0 Z" fill="#2E2015" transform="translate(${x.toFixed(1)} ${(y + 9).toFixed(1)})"/>`;
-    }, 11);
-  }
-  if (holiday === "ostern") {
-    // Bunti Oschter-Eier hänged a de Schnur
-    const cols = ["#F5A11C", "#F9C7D9", "#FBF3E4", "#8FBF9F", "#C77E10"];
-    return grlString() + grlEach((x, y, i) =>
-      `<g transform="translate(${x.toFixed(1)} ${(y + 13).toFixed(1)})"><ellipse rx="8" ry="11" fill="${cols[i % cols.length]}" stroke="#2E2015" stroke-width="1.2"/>` +
-      `<path d="M-6 -2 Q0 -6 6 -2 M-6 3 Q0 7 6 3" stroke="#2E2015" stroke-width="1" fill="none" opacity="0.5"/></g>`, 11);
-  }
-  // Ohni Feiertag: chlini Papierlaterne a de Schnuer – passt zum Kissaten
-  const cols = ["#F6D9A0", "#F2C7CE", "#EFE6D2", "#E8B98A"];
-  return grlString("#6B573D") + grlEach((x, y, i) => {
-    const col = cols[i % cols.length], rx = 9, ry = 11;
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">` +
-      `<line x1="0" y1="0" x2="0" y2="6" stroke="#6B573D" stroke-width="1.4"/>` +
-      `<rect x="-5" y="5" width="10" height="3" rx="1.2" fill="#4A3320"/>` +
-      `<ellipse cy="${8 + ry}" rx="${rx}" ry="${ry}" fill="${col}" stroke="#A8763E" stroke-width="1.3"/>` +
-      `<g stroke="#C79A62" stroke-width="0.8" opacity="0.8">` +
-      `<path d="M${-rx + 1} ${8 + ry - 4}h${2 * rx - 2}M${-rx} ${8 + ry}h${2 * rx}M${-rx + 1} ${8 + ry + 4}h${2 * rx - 2}"/></g>` +
-      `<ellipse cx="-3" cy="${8 + ry - 3}" rx="2.4" ry="3.6" fill="#FFF6DF" opacity="0.55"/>` +
-      `<rect x="-4" y="${8 + 2 * ry - 1}" width="8" height="3" rx="1.2" fill="#4A3320"/></g>`;
-  }, 9);
-}
-
-function holidayDecorSVG(holiday) {
-  if (holiday === "ostern") {
-    // Oschter-Chorb uf de Theke rächts
-    const eggsInBasket = [[-14, -24, "#F5A11C"], [0, -28, "#F9C7D9"], [14, -24, "#8FBF9F"], [-4, -22, "#FBF3E4"]]
-      .map(([x, y, c]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="10.5" fill="${c}" stroke="#2E2015" stroke-width="1.3"/>` +
-        `<path d="M${x - 6} ${y - 1} q6 -4 12 0" stroke="#2E2015" stroke-width="0.9" fill="none" opacity="0.5"/>`).join("");
-    const basket = `<g transform="translate(1148 606)">` +
-      `<path d="M-30 -14 L30 -14 L24 18 L-24 18 Z" fill="#B5772E" stroke="#2E2015" stroke-width="1.6"/>` +
-      `<path d="M-28 -6 L28 -6 M-26 2 L26 2 M-25 10 L25 10 M-15 -14 L-13 18 M0 -14 L0 18 M15 -14 L13 18" stroke="#8A4F1D" stroke-width="1" opacity="0.5" fill="none"/>` +
-      eggsInBasket +
-      `<rect x="-33" y="-18" width="66" height="8" rx="3" fill="#8A5A2B" stroke="#2E2015" stroke-width="1.3"/>` +
-      `<path d="M-24 -16 Q0 -56 24 -16" stroke="#8A5A2B" stroke-width="5" fill="none"/>` +
-      `<path d="M-24 -16 Q0 -56 24 -16" stroke="#2E2015" stroke-width="1" fill="none" opacity="0.35"/></g>`;
-    // Hase uf de Ablagi
-    const bunny = `<g transform="translate(795 397)">` +
-      `<ellipse cx="-11" cy="-2" rx="8" ry="4.5" fill="#FBF3E4" stroke="#2E2015" stroke-width="1.2"/>` +
-      `<ellipse cx="11" cy="-2" rx="8" ry="4.5" fill="#FBF3E4" stroke="#2E2015" stroke-width="1.2"/>` +
-      `<ellipse cx="0" cy="-22" rx="16" ry="20" fill="#FBF3E4" stroke="#2E2015" stroke-width="1.5"/>` +
-      `<ellipse cx="0" cy="-18" rx="8" ry="12" fill="#fff" opacity="0.45"/>` +
-      `<ellipse cx="-14" cy="-20" rx="4" ry="9" fill="#FBF3E4" stroke="#2E2015" stroke-width="1.1" transform="rotate(14 -14 -20)"/>` +
-      `<ellipse cx="14" cy="-20" rx="4" ry="9" fill="#FBF3E4" stroke="#2E2015" stroke-width="1.1" transform="rotate(-14 14 -20)"/>` +
-      `<circle cx="0" cy="-46" r="13" fill="#FBF3E4" stroke="#2E2015" stroke-width="1.5"/>` +
-      `<ellipse cx="-6" cy="-64" rx="4.5" ry="14" fill="#FBF3E4" stroke="#2E2015" stroke-width="1.3" transform="rotate(-12 -6 -64)"/>` +
-      `<ellipse cx="6" cy="-64" rx="4.5" ry="14" fill="#FBF3E4" stroke="#2E2015" stroke-width="1.3" transform="rotate(12 6 -64)"/>` +
-      `<ellipse cx="-6" cy="-64" rx="2" ry="9" fill="#F9C7D9" transform="rotate(-12 -6 -64)"/>` +
-      `<ellipse cx="6" cy="-64" rx="2" ry="9" fill="#F9C7D9" transform="rotate(12 6 -64)"/>` +
-      `<circle cx="-4.5" cy="-48" r="1.8" fill="#2E2015"/><circle cx="4.5" cy="-48" r="1.8" fill="#2E2015"/>` +
-      `<ellipse cx="0" cy="-43" rx="2.2" ry="1.5" fill="#F9C7D9"/>` +
-      `<path d="M0 -41.5 l0 2.5 M0 -39 q-3 2 -5 0 M0 -39 q3 2 5 0" stroke="#2E2015" stroke-width="1" fill="none" stroke-linecap="round"/>` +
-      `<circle cx="-8" cy="-43" r="2.5" fill="#F9C7D9" opacity="0.6"/><circle cx="8" cy="-43" r="2.5" fill="#F9C7D9" opacity="0.6"/></g>`;
-    return basket + bunny;
-  }
-  if (holiday === "halloween") {
-    // Chürbis-Chürbstli (Grüsel-Gsicht)
-    const pumpkin = (x, y, s, col = "#F26522") => `<g transform="translate(${x} ${y})">` +
-      `<ellipse rx="${s}" ry="${s * 0.8}" fill="${col}" stroke="#2E2015" stroke-width="2"/>` +
-      `<path d="M${-s * 0.6} 0 Q0 ${-s * 0.12} ${s * 0.6} 0 M${-s * 0.32} ${-s * 0.5} Q0 ${-s * 0.38} ${s * 0.32} ${-s * 0.5} M${-s * 0.32} ${s * 0.5} Q0 ${s * 0.38} ${s * 0.32} ${s * 0.5}" stroke="#C7541A" stroke-width="1.3" fill="none" opacity="0.6"/>` +
-      `<rect x="${-s * 0.13}" y="${-s * 0.9}" width="${s * 0.26}" height="9" fill="#5C7F6B"/>` +
-      `<path d="M${-s * 0.42} ${-s * 0.18} L${-s * 0.12} ${s * 0.08} L${-s * 0.42} ${s * 0.32} Z M${s * 0.42} ${-s * 0.18} L${s * 0.12} ${s * 0.08} L${s * 0.42} ${s * 0.32} Z M${-s * 0.34} ${s * 0.48} L${-s * 0.14} ${s * 0.44} L${-s * 0.06} ${s * 0.62} L${s * 0.06} ${s * 0.44} L${s * 0.16} ${s * 0.62} L${s * 0.34} ${s * 0.5} L${s * 0.18} ${s * 0.72} L${-s * 0.18} ${s * 0.72} Z" fill="#2E2015"/></g>`;
-    // Grossi Chürbis uf em Bode rächts (ersetzt d'Pflanze)
-    const floorPumpkins = pumpkin(1140, 606, 30) + pumpkin(1184, 620, 20, "#D9741F") + pumpkin(1104, 622, 16, "#E8641C");
-    // Chli Chürbis uf de Kasse
-    // Uf de Bode vor de Theke – uf de Ablagi wär si d'Sprächblase vom Buhu verdeckt
-    const deskPumpkins = pumpkin(120, 612, 20) + pumpkin(162, 624, 13, "#D9741F");
-    const web = `<g transform="translate(742 118)" stroke="#EFE6D2" stroke-width="1" fill="none" opacity="0.85">` +
-      `<path d="M0 0 L40 0 M0 0 L28 28 M0 0 L0 40 M0 0 L-28 28"/>` +
-      `<path d="M9 3 Q20 9 36 6 M6 9 Q14 21 24 32 M3 9 Q9 20 6 36"/></g>`;
-    // Hängendi Spinne obe rächts (dört wo früener d'Herzli gsi sind)
-    const spider = `<g transform="translate(1158 0)"><line x1="0" y1="0" x2="0" y2="86" stroke="#5A4832" stroke-width="1"/>` +
-      `<g transform="translate(0 98)"><path d="M-8 -3 q-11 -4 -15 5 M-8 2 q-12 1 -15 10 M8 -3 q11 -4 15 5 M8 2 q12 1 15 10" stroke="#2E2015" stroke-width="1.6" fill="none"/>` +
-      `<ellipse rx="9" ry="11" fill="#2E2015"/><circle cy="-10" r="5.5" fill="#2E2015"/>` +
-      `<circle cx="-2" cy="-11" r="1.5" fill="#F5A11C"/><circle cx="2" cy="-11" r="1.5" fill="#F5A11C"/></g></g>`;
-    const ghost = `<g transform="translate(888 95)"><path d="M0 -20 C13 -20 15 -8 15 4 L15 20 L10 15 L5 21 L0 15 L-5 21 L-10 15 L-15 20 L-15 4 C-15 -8 -13 -20 0 -20 Z" fill="#FBF3E4" stroke="#2E2015" stroke-width="1.4" opacity="0.95"/>` +
-      `<circle cx="-5" cy="-3" r="2" fill="#2E2015"/><circle cx="5" cy="-3" r="2" fill="#2E2015"/><ellipse cx="0" cy="4" rx="2.4" ry="3" fill="#2E2015"/></g>`;
-    return floorPumpkins + deskPumpkins + web + spider + ghost;
-  }
-  if (holiday === "bundesfeier") {
-    // Schwiizer Flagge im Fänschter (wie usserhalb, dur d'Schiibe gseh) – obe, nöd vor de Box
-    const flagInWindow = (cx, cy) => {
-      const fw = 96, fh = 96, x = cx - fw / 2, y = cy - fh / 2;
-      return `<g opacity="0.96"><rect x="${x}" y="${y}" width="${fw}" height="${fh}" rx="4" fill="#D8232A" stroke="#2E2015" stroke-width="2"/>` +
-        `<rect x="${x + fw * 0.16}" y="${y + fh * 0.42}" width="${fw * 0.68}" height="${fh * 0.16}" fill="#FBF3E4"/>` +
-        `<rect x="${x + fw * 0.42}" y="${y + fh * 0.16}" width="${fw * 0.16}" height="${fh * 0.68}" fill="#FBF3E4"/>` +
-        `<path d="M${x + 4} ${y + 6} q${fw * 0.2} ${fh * 0.14} ${fw * 0.42} 0" stroke="#fff" stroke-width="2" fill="none" opacity="0.18"/></g>`;
-    };
-    return flagInWindow(355, 186) + flagInWindow(818, 186);
-  }
-  if (holiday === "weihnachten") {
-    const snow = WINDOW_TOPS.map(({x0, x1}) =>
-      `<path d="M${x0} 279 Q${(x0+x1)/2} 266 ${x1} 279 Z" fill="#fff6e8"/>`).join("");
-    return snow + `<rect x="1063" y="454" width="136" height="172" fill="url(#fir)"/>`;
-  }
-  return "";
-}
-function renderThemeDecor() {
-  const holiday = effectiveHoliday(localStorage.getItem("buhu_holiday") ?? "auto");
-  GRL_CUR = GRL;
-  document.getElementById("g-garland").innerHTML = garlandSVG(holiday);
-  GRL_CUR = GRL2;
-  document.getElementById("g-garland2").innerHTML = garlandSVG(holiday);
-  GRL_CUR = GRL;
-  document.getElementById("g-holiday-decor").innerHTML = holidayDecorSVG(holiday);
-  const plant = document.getElementById("deco-plant");
-  if (plant) plant.classList.toggle("hidden", ["weihnachten", "halloween", "ostern"].includes(holiday));
-}
-
 /* --- Bald-neu-Band --------------------------------------------------------- */
 
 function getComingSoon() {
@@ -1199,10 +954,6 @@ function renderComingSoon() {
   el.hidden = !items.length;
   el.innerHTML = `<strong>Bald neu:</strong> ${items.map((t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;")).join(", ")}`;
 }
-
-/* --- S’Café-Bild: Cookies i de Vitrine --------------------------------------- */
-document.getElementById("vitrine-cookies").innerHTML = COOKIES.map((c, i) =>
-  `<g transform="translate(${134 + i * 140} 513)">${cookieSVG(c, 50)}</g>`).join("");
 
 const $ = (id) => document.getElementById(id);
 const STEPS = [["Tüte", "Weli Tüte?"], ["Sorte", "Weli Cookies?"], ["Abhole", "Wänn chunsch verbii?"], ["Schicke", "Stimmt alles?"]];
@@ -1624,7 +1375,6 @@ const adminPanel = {
   loginForm: document.getElementById("admin-login-form"),
   logoutBtn: document.getElementById("admin-logout-btn"),
   calendarDiv: document.getElementById("admin-calendar"),
-  holidayChipsDiv: document.getElementById("admin-holiday-chips"),
   csTextarea: document.getElementById("admin-comingsoon"),
   csSaveBtn: document.getElementById("admin-comingsoon-save"),
   csMsg: document.getElementById("admin-comingsoon-msg"),
@@ -1703,7 +1453,6 @@ const adminPanel = {
     this.loginDiv.style.display = "none";
     this.contentDiv.style.display = "block";
     this.renderCalendar();
-    this.renderHolidayChips();
     this.csTextarea.value = getComingSoon().join("\n");
   },
 
@@ -1738,36 +1487,16 @@ const adminPanel = {
     this.renderCalendar();
     render(); // Aktualisiere auch die Hauptseite
   },
-
-  renderHolidayChips() {
-    const current = localStorage.getItem("buhu_holiday") ?? "auto";
-    const auto = autoHoliday();
-    const chips = [{ id: "auto", label: "Automatisch 🗓️" }, ...HOLIDAYS];
-    this.holidayChipsDiv.innerHTML = chips.map((h) =>
-      `<button type="button" class="mood-chip" data-holiday="${h.id}" aria-pressed="${current === h.id}">${h.label}` +
-      (h.id === "auto" ? ` <small style="opacity:0.7">(${(HOLIDAYS.find((x) => x.id === auto) || {}).label || ""})</small>` : "") +
-      `</button>`
-    ).join("");
-    this.holidayChipsDiv.querySelectorAll("[data-holiday]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        localStorage.setItem("buhu_holiday", btn.dataset.holiday);
-        saveRemoteState();
-        this.renderHolidayChips();
-        renderThemeDecor();
-      });
-    });
-  },
 };
 
 adminPanel.init();
 
 render();
-renderThemeDecor();
 renderComingSoon();
 
 // Globale Daten vom Server hole (falls Supabase iigrichtet) und Site aktualisiere
 loadRemoteState().then((ok) => {
-  if (ok) { render(); renderThemeDecor(); renderComingSoon(); }
+  if (ok) { render(); renderComingSoon(); }
 });
 </script>
 
