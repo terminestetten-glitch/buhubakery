@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Admin – BuhuBakery</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main id="login" hidden>
+  <div class="login-box">
+    <img src="../assets/buhu-baker.webp" alt="" width="1254" height="1254">
+    <h1>Hoi Laura</h1>
+    <button type="button" class="btn" id="passkey-login">Mit Passkey aamälde</button>
+    <p class="hint">Face ID, Fingerabdruck oder de Code vo dim Grät.</p>
+    <p class="msg" id="login-msg" role="alert"></p>
+    <details id="pw-box">
+      <summary>S’erscht Mal da oder neus Grät?</summary>
+      <form id="pw-form">
+        <label>E-Mail<input type="email" id="email" autocomplete="username webauthn" required></label>
+        <label>Passwort<input type="password" id="password" autocomplete="current-password" required></label>
+        <button class="btn line">Mit Passwort aamälde</button>
+      </form>
+    </details>
+    <a class="quiet" href="../">Zum Shop</a>
+  </div>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <a class="brand" href="../"><img src="../assets/buhu-baker.webp" alt="" width="1254" height="1254">Buhu Admin</a>
+    <nav aria-label="Admin">
+      <button type="button" data-tab="orders">Bstellige <span id="new-count"></span></button>
+      <button type="button" data-tab="calendar">Kaländer</button>
+      <button type="button" data-tab="settings">Iistellige</button>
+    </nav>
+  </header>
+  <main>
+    <div id="passkey-tip" class="tip" hidden>
+      <p><strong>Richt jetzt din Passkey ii.</strong> Denn bruuchsch s’Passwort nüm.</p>
+      <button type="button" class="btn" data-add-passkey>Passkey iirichte</button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+
+    <section data-panel="orders">
+      <div class="head"><h1>Bstellige</h1>
+        <div class="seg" role="group" aria-label="Aasicht">
+          <button type="button" data-view="open">Offe</button><button type="button" data-view="past">Erledigt</button>
+        </div>
+      </div>
+      <div id="orders"></div>
+    </section>
+
+    <section data-panel="calendar" hidden>
+      <h1>Kaländer</h1>
+      <p class="lead">Tipp en Tag aa und säg, was gilt. D’Chunde gsehnd’s sofort.</p>
+      <div class="cal-grid">
+        <div>
+          <div class="month"><button type="button" id="month-back" aria-label="Monet zrugg">←</button><h2 id="month-title"></h2><button type="button" id="month-next" aria-label="Nächschte Monet">→</button></div>
+          <div id="month"></div>
+          <p class="legend"><span><i></i>Abhole</span><span><i class="coffee"></i>Abhole und Kafi</span><span><i class="closed"></i>Zue</span><span><b>2</b>Bstellige</span></p>
+        </div>
+        <div id="day" class="card" aria-live="polite"></div>
+      </div>
+      <h2>Normali Wuche</h2>
+      <p class="lead">Das gilt, wenn für en Tag nüt anders iigstellt isch.</p>
+      <div id="week"></div>
+    </section>
+
+    <section data-panel="settings" hidden>
+      <h1>Iistellige</h1>
+      <div id="settings"></div>
+    </section>
+  </main>
+</div>
+
+<noscript>Für de Admin bruuchts JavaScript.</noscript>
+<script src="../assets/vendor/supabase-2.121.0.js"></script>
+<script src="../shop-daten.js"></script>
+<script src="daten.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
