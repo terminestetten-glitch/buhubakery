@@ -90,10 +90,10 @@ function card(o) {
   const it = o.items, isOpen = o.status === "new" || o.status === "confirmed";
   const lines = [];
   list(it.bags).forEach((b) => {
-    lines.push(el("li", { className: "row" }, el("strong", {}, `Tüte mit ${count(b)} Cookies, ${b.size}`), chf(b.price || 0)));
+    lines.push(el("li", { className: "row" }, el("strong", {}, `Tüte mit ${count(b)} Cookies, ${b.size}`), el("span", {}, chf(b.price || 0))));
     list(b.lines).forEach((l) => lines.push(el("li", { className: "sub" }, `${l.n}× ${l.name}${l.melt ? ", Soft Melt" : ""}`)));
   });
-  list(it.extras).forEach((x) => lines.push(el("li", { className: "row" }, el("span", {}, String(x.text)), x.price ? chf(x.price) : "")));
+  list(it.extras).forEach((x) => lines.push(el("li", { className: "row" }, el("span", {}, String(x.text)), x.price ? el("span", {}, chf(x.price)) : null)));
   const main = o.status === "new" ? el("button", { type: "button", className: "btn", onclick: () => change(o, { status: "confirmed" }, "Bstätigt") }, "Bstätige")
     : o.status === "confirmed" ? el("button", { type: "button", className: "btn line", onclick: () => change(o, { status: "done" }, "Abgholt") }, "Isch abgholt") : null;
   return el("article", { className: "card " + o.status },
