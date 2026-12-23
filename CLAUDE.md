@@ -11,26 +11,26 @@
 ## Schweizer Stil (Marc, 23.12.2026) – gilt vor allem, was weiter unten steht
 
 - **Swiss Style:** weiss, schwarz, ein Rot (`--accent` #d5121e). Eine Schrift (Inter, lokal). Linksbündig, festes Raster, schwarze Linien, eckige Kanten. Keine Verläufe, Schatten, Pillen, Kursivschrift oder schräge Bilder. Die Wärme kommt nur aus den Aquarellen. Kein Dunkelmodus mehr.
+- **Keine Animationen** (Marc, 23.12.2026: «massiv overkill», «remove the crazy animation»). Der Gang durch die Tür ist weg, auch Buhu steht still. **Nicht wieder einbauen.**
+- **Ganze Seite neu gestaltet** (Marc, 23.12.2026: «10/10 page designed by a professional web agency»). Aufbau: rotes Feld + Ladenbild (`.poster`) → Sorten gross → Bestellen → «So gaht’s» 1–4 → Laura → Fröge → rotes Feld mit der zweiten Hälfte des Slogans → Footer. Abwechselnd weisser und heller Hintergrund (`.section.tint`). «Jetzt bstelle» und der Knopf oben führen direkt zum Bestellen.
+- **Verpackung kostet extra** (Marc, 23.12.2026): Papiertüte inbegriffen, «Schöni Verpackig» 0.50 / ab 10 Cookies 1.00 / ab 30 Cookies 2.50, Geschenkbox 2.50. Gilt pro Bestellung (`PACKAGING`, `state.pack`), Auswahl im letzten Schritt.
 - **Bestellen in 4 Schritten:** 0 Tüte (Grösse + Anzahl, vorgewählt Mocke und 4) → 1 Sorte → 2 Abhole (+ Kaffee) → 3 Schicke. Die Schrittnamen oben sind anklickbar. Kommt ein Schritt dazu oder weg: `STEPS`, `missing`, `data-step`, `updateBuhu` und die `onScene`-Klicks nachziehen.
-- **Übliche Seite:** Sorte, Abhole, Über mich und Fröge stehen offen untereinander, nichts klappt mehr auf. «Bald neu» steht bei den Sorten.
+- Sorten, Ablauf, Über mich und Fröge stehen offen auf der Seite. «Bald neu» steht bei den Sorten.
 - Buhu spricht nur noch in `.guide`, nicht mehr doppelt in der Szene.
 - `seiten.css` hat denselben Stil. Farben und Schrift immer an beiden Orten ändern.
 
 ## Vereinfachung (Marc, 23.12.2026) – gilt weiterhin, ausser die Schrittzahl oben
 
-- **Die Seite öffnet vor dem Laden.** `.approach` ist der erste Bildschirm (Titel + «Chumm ine»). Scrollen führt durch die Tür ins Café. «Chumm ine» läuft in 2.6 s hinein (`walkIn`), alle anderen Links springen direkt.
 - **Bestellen: eine Frage aufs Mal**, 5 Schritte (`state.step`, `goStep`, `missing`): Grösse → Anzahl → Sorten → Abholtag (+ Kaffee an Kaffee-Tagen) → Kontrolle. «Wiiter» geht erst, wenn der Schritt fertig ist; sonst sagt Buhu, was fehlt. Kein Akkordeon, keine fixe Leiste, kein Zoom mehr.
 - **Buhu bleibt an der Seite** (`.guide`) und hilft in jedem Schritt; auf dem Handy klebt er unter der Kopfzeile. Er fliegt nicht mehr herum. «Buhu, misch du!» füllt die Tüte auf.
-- **Weniger Auswahl:** Tüten mit 4, 6 oder 12 Cookies (Ein Biss: je einer mehr). Weg sind XXS, XS, L und Sonderbestellung 13–30. Papiertüte oder Geschenkbox; «Schöni Verpackig» ist weg. Soft Melt gilt für die ganze Tüte. Kaffee: Cappuccino, Espresso, Kaffee Crème. Einwegbecher ist Standard, eigener Becher ist ein Schalter. Kalender: 3 Wochen, darüber hinaus «Es spöters Datum».
+- **Weniger Auswahl:** Tüten mit 4, 6 oder 12 Cookies (Ein Biss: je einer mehr). Weg sind XXS, XS, L und Sonderbestellung 13–30. Soft Melt gilt für die ganze Tüte. Kaffee: Cappuccino, Espresso, Kaffee Crème. Einwegbecher ist Standard, eigener Becher ist ein Schalter. Kalender: 3 Wochen, darüber hinaus «Es spöters Datum».
 - **Preise und Rabatte sind unverändert.** Eine Tüte muss voll sein.
 - Kaffee gibt es nur mit gewähltem Kaffee-Tag. Der Knopf «Kafi-Tag simuliere» ist weg, weil Kundinnen damit an falschen Tagen bestellen konnten.
-- **Bewegung:** Licht am aktuellen Ort atmet dreimal und bleibt dann ruhig. Beim Schrittwechsel bewegt sich die Seite nur, wenn die Frage sonst nicht ganz sichtbar wäre. «Bewegige aahalte» im Footer (WCAG 2.2.2).
 
 ## Aktueller Stand des Designs (16.12.2026)
 
 - Der ursprüngliche Logo-Export bleibt als Favicon erhalten. Im Kopfbereich stehen der Aquarell-Buhu, der Slogan und der animierte Buhu neben zwei Cookies am Caféfenster (`assets/window.webp`). Die Cookie-Fotos selbst sind nicht im Projekt. Die Schriften Fraunces, DM Sans und Caveat liegen mit ihren Lizenzen in `assets/fonts/`.
-- Beim Scrollen öffnen sich die Schiebetüren aus `assets/entrance.webp`. In `startEntrance()` bewegen sich Boden, Wände und Decke des Raums aus `assets/interior.webp` perspektivisch mit. Der Tresen zeigt bereits dieselbe SVG-Szene wie im interaktiven Café. Bei reduzierter Bewegung geht es direkt zum Café.
-- Buhu ist eine kleine, rund gezeichnete Biene mit einem weissen Gespensterkostüm und einer Kochmütze (`assets/buhu-baker.webp`). Die Streifen und die durchscheinenden Flügel bleiben sichtbar. Flügel und Schwingbesen bewegen sich separat.
+- Buhu ist eine kleine, rund gezeichnete Biene mit einem weissen Gespensterkostüm und einer Kochmütze (`assets/buhu-baker.webp`). Die Streifen und die durchscheinenden Flügel bleiben sichtbar.
 - Hinter der Tür liegt das interaktive SVG-Café mit Buhu, Regal, Vitrine und Tüte. Die fünf Sorten und weitere Aquarelle sind als 3×3-Raster in `assets/menu.webp` angeordnet. Das Café ist ein Aquarell (`assets/cafe.webp`). Die anklickbaren Etiketten und Cookies liegen als SVG darüber. Die Positionen in `shelfLabels` und `VITRINE_POS` beziehen sich auf die Zeichenfläche 1200 × 660. `assets/cafe-details.webp` enthält die Tüte, die Kaffeemaschine, den Weihnachtsbaum und die Geschenkbox. In der vergrösserten Ansicht auf dem Handy kann man wischen oder über die Knöpfe unter dem Bild zum jeweiligen Bereich springen.
 - Sortiment und Über mich öffnen sich über die Navigation. Im Sortiment zeigt ein Klick auf eine Sorte die Zutaten, Allergene und Varianten.
 - Ab 1024 px stehen das interaktive Café und die fünf Bestellschritte nebeneinander. Auf kleineren Bildschirmen steht das Café über den Schritten. Die Zusammenfassung folgt darunter. Die Tasche im Header zeigt die Stückzahl der bestellten Cookies und Kaffees an.
