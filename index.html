@@ -10,8 +10,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#fbf7ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#211b18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BuhuBakery">
 <meta property="og:locale" content="de_CH">
@@ -106,157 +105,55 @@
 </script>
 <link rel="preload" as="image" href="assets/entrance.webp" fetchpriority="high">
 <style>
-/* Lokal mitgliefereti Schrifte – Lizenzdateie i assets/fonts */
-@font-face { font-family: Fraunces; src: url("assets/fonts/fraunces.woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: Fraunces; src: url("assets/fonts/fraunces-italic.woff2"); font-style: italic; font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "DM Sans"; src: url("assets/fonts/dm-sans.woff2"); font-weight: 100 1000; font-display: swap; }
-@font-face { font-family: Caveat; src: url("assets/fonts/caveat.woff2"); font-weight: 400 700; font-display: swap; }
+/* Schrift lokal mitgliefered – Lizenz i assets/fonts */
+@font-face { font-family: Inter; src: url("assets/fonts/inter.woff2"); font-weight: 100 900; font-display: swap; }
 
+/* Schwiizer Stil: eis Raschter, ei Schrift, linksbündig, Wiiss + Schwarz + ei Rot. */
 :root {
-  --ground: #fbf7ee;
-  --raised: #fffcf6;
-  --ink: #372719;
-  --ink-soft: #645547;
-  --accent: #a44b21;
-  --accent-bright: #ffca65;
-  --line: #e6d8c4;
-  --wash: #f5ecdb;
-  --shadow: 0 2px 3px #56240b08, 0 8px 25px #582b0d07;
-  --font-display: Fraunces, Georgia, serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
-  --pen: Caveat, cursive;
-  --gutter: clamp(1.15rem, 6.8vw, 7rem);
-  --header: 5.4rem;
+  color-scheme: light;
+  --ground: #fff; --raised: #fff; --wash: #f2f2f0;
+  --ink: #111; --ink-soft: #565656; --line: #d4d4d0; --accent: #d5121e; --accent-bright: #d5121e;
+  --font: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --gutter: clamp(1.15rem, 4vw, 4rem);
+  --header: 4.5rem;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --ground: #211b18;
-    --raised: #302620;
-    --ink: #fcf2e3;
-    --ink-soft: #d9d6d2;
-    --accent: #ffab83;
-    --line: #534438;
-    --wash: #3c3027;
-    --shadow: 0 3px 16px #150d084d;
-  }
-}
-
 * { box-sizing: border-box; }
-html { scroll-padding-bottom: 5rem; scroll-behavior: smooth; scroll-padding-top: var(--header); }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
 }
-body {
-  margin: 0;
-  background: var(--ground);
-  color: var(--ink);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
-  font-size: 1rem;
-  line-height: 1.6;
-}
-h1, h2, h3 {
-  font-family: var(--font-display);
-  line-height: 1.15;
-  font-weight: 590;
-  letter-spacing: -.04em;
-  text-wrap: balance;
-  margin: 0 0 0.5em;
-}
-h2 { font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.07; }
-h3 { font-size: 1.2rem; letter-spacing: -.025em; }
-em { color: var(--accent); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-weight: 700; line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+h3 { font-size: 1.15rem; letter-spacing: -.015em; line-height: 1.25; }
 p { margin: 0 0 1em; }
-a { color: var(--accent); }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--accent); }
 svg { max-width: 100%; }
-button { font: inherit; cursor: pointer; }
-a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.wrap { width: min(78rem, 100% - var(--gutter) * 2); margin-inline: auto; }
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  text-transform: uppercase;
-  letter-spacing: .17em;
-  font-size: .74rem;
-  line-height: 1.3;
-  font-weight: 750;
-  color: var(--accent);
-  margin-bottom: .85rem;
-}
-.section .eyebrow::before { content: ""; width: 2.2rem; height: 1.5px; background: currentColor; }
-body::after {
-  content: ""; position: fixed; inset: 0; pointer-events: none;
-  opacity: .035; z-index: 60;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
-}
-.hint {
-  border-left: 3px solid var(--accent-bright);
-  padding: 0.2rem 0 0.2rem 1rem;
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-}
+button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
+:is(a, button, input, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(80rem, 100% - var(--gutter) * 2); margin-inline: auto; }
+.hidden { display: none !important; }
 
 /* --- Kopfzeile ----------------------------------------------------------- */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--ground);
-  border-bottom: 1px solid var(--line);
-}
-.site-header .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: var(--header);
-  gap: 1rem;
-}
-.brand, .site-nav, .bag-link {
-  display: flex; align-items: center; color: inherit; text-decoration: none;
-}
-.brand { gap: .65rem; font: 660 1.75rem/1 var(--font-display); letter-spacing: -.065em; }
-.brand span span { color: var(--accent); font-style: italic; }
-.brand .chef { width: 3.15rem; }
-.site-nav { gap: clamp(1.25rem, 2.75vw, 2.8rem); }
-.site-nav a {
-  color: inherit;
-  text-decoration: none;
-  white-space: nowrap;
-  font-size: .96rem;
-  font-weight: 550;
-  padding-block: .65rem;
-}
-.site-nav a:hover, .site-nav a[aria-expanded="true"] { color: var(--accent); }
-.bag-link {
-  gap: .6rem; padding: .75rem 1.25rem; border-radius: 999px;
-  font-size: .93rem; font-weight: 660; background: var(--accent); color: var(--raised);
-  transition: transform .2s;
-}
-.bag-link:hover { transform: translateY(-2px); }
-@media (max-width: 64rem) {
-  :root { --gutter: 4vw; --header: 4.7rem; }
-  .brand { font-size: 1.5rem; }
-  .brand .chef { width: 2.65rem; }
-  .site-nav { gap: 1rem; }
-  .site-nav a { font-size: .88rem; }
-}
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--ground); }
+.site-header .wrap { display: flex; align-items: center; gap: 1rem 2.2rem; height: var(--header); }
+.brand { display: flex; align-items: center; gap: .55rem; margin-right: auto; font-size: 1.35rem; font-weight: 750; letter-spacing: -.04em; text-decoration: none; }
+.brand:hover { color: inherit; }
+.brand .chef { width: 2.6rem; }
+.site-nav { display: flex; gap: 2rem; }
+.site-nav a { text-decoration: none; font-weight: 500; white-space: nowrap; padding-block: .65rem; }
+.bag-link { background: var(--accent); color: #fff; font-weight: 650; text-decoration: none; padding: .65rem 1.2rem; white-space: nowrap; }
+.bag-link:hover { background: var(--ink); color: #fff; }
 @media (max-width: 52rem) {
-  :root { --header: 6.7rem; --gutter: 5vw; }
-  .site-header .wrap { flex-wrap: wrap; gap: .15rem; padding-top: .7rem; }
-  .site-nav { width: 100%; order: 1; justify-content: space-between; gap: .7rem; overflow-x: auto; scrollbar-width: none; }
-  .site-nav a { font-size: clamp(.77rem, 3.3vw, .9rem); }
-  .bag-link { padding: .58rem .9rem; font-size: .85rem; gap: .4rem; }
-}
-@media (max-width: 23rem) {
-  .brand { font-size: 1.25rem; gap: .35rem; }
-  .brand .chef { width: 2.1rem; }
-  .bag-link { padding-inline: .6rem; }
+  :root { --header: 6.2rem; }
+  .site-header .wrap { flex-wrap: wrap; align-content: center; gap: 0 1rem; }
+  .site-nav { width: 100%; order: 1; justify-content: space-between; gap: .7rem; }
+  .site-nav a { font-size: .92rem; }
+  .bag-link { padding: .45rem .9rem; font-size: .92rem; }
+  .brand { font-size: 1.25rem; }
+  .brand .chef { width: 2.3rem; }
 }
 
 /* S’Aquarell het 3 × 3 Motive, mit eme chline Rand pro Motiv. */
@@ -264,192 +161,76 @@ body::after {
   display: block; aspect-ratio: 1; width: 100%; flex: none;
   background: url("assets/menu.webp") var(--x, 2%) var(--y, 2%) / 316.67% no-repeat;
 }
-.lotus, .cinnamon, .bloom { --x: 49.5%; }
-.ovoclassic, .cup { --x: 97%; }
-.ovonoir, .cinnamon, .cup { --y: 48.5%; }
-.bag, .bloom { --y: 95.5%; }
+.lotus, .cinnamon { --x: 49.5%; }
+.ovoclassic { --x: 97%; }
+.ovonoir, .cinnamon { --y: 48.5%; }
 .art.chef { background: url("assets/buhu-baker.webp") center / contain no-repeat; }
-/* --- Uszogeni Sektione (Sortiment / Über mich) ----------------------------- */
-.section[hidden] { display: none; }
-.foldable .wrap { position: relative; }
-.fold-close {
-  position: absolute;
-  top: -.6rem;
-  right: 0; z-index: 1;
-  border: 1px solid var(--line);
-  background: var(--raised);
-  color: var(--ink-soft);
-  border-radius: 999px;
-  padding: 0.3rem 0.8rem;
-  font: inherit;
-  font-size: 0.82rem;
-  cursor: pointer;
-}
-.fold-close:hover { color: var(--accent); border-color: var(--accent); }
 
 /* --- Buhu: bliibt a sim Platz näbe em Regal und hilft bim Uswähle ----------- */
 #buhu-figure { pointer-events: none; }
-#buhu-scene-bubble { opacity: var(--greeting, 1); }
 #g-counter > g:first-child, #g-shelf, #scene-box, #g-menu-board { opacity: var(--lettering, 1); }
-#buhu-body { filter: drop-shadow(1px 6px 5px #54250650); animation: buhuFloat 3.6s ease-in-out infinite var(--play, running); }
+#buhu-body { animation: buhuFloat 3.6s ease-in-out infinite var(--play, running); }
 .buhu-wing { transform-origin: 772px 559px; animation: buhuFlapR .24s ease-in-out infinite alternate var(--play, running); }
-#buhu-dipper.stirring { clip-path: url(#chef-stir); }
-/* Rüehre: de Drähpunkt isch bi de Pfote, drum bliibt d'Hand ruhig. */
-#buhu-whisk { transform-box: fill-box; transform-origin: 11% 10%; animation: buhuStir 0.9s ease-in-out infinite var(--play, running); }
-/* Es warms Liecht am Ort, wo grad dra isch. Es atmet drümal und bliibt denn ruhig. */
-#step-glow { opacity: .55; mix-blend-mode: soft-light; }
-#step-glow.on { animation: glow 1.9s ease-in-out 3; }
-@keyframes glow { 50% { opacity: 1; } }
-@keyframes buhuStir { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
 @keyframes buhuFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @keyframes buhuFlapR { from { transform: rotate(-11deg); } to { transform: rotate(9deg); } }
 html.still { --play: paused; }
 html.still *, html.still *::before, html.still *::after { animation-play-state: paused !important; }
 
-/* --- Chnöpf --------------------------------------------------------------- */
 .btn {
-  display: inline-block;
-  padding: 0.75rem 1.4rem;
-  border-radius: 2rem;
-  font-weight: 700;
-  text-decoration: none;
-  border: 2px solid var(--accent);
-  background: transparent;
-  color: var(--accent);
+  display: inline-block; padding: .8rem 1.5rem; font-weight: 650; text-decoration: none; text-align: center;
+  background: var(--accent); color: #fff; border: 0; transition: background-color .2s;
 }
-.btn-primary { background: var(--accent); color: var(--ground); }
-.btn:hover { filter: brightness(1.07); }
-.btn[disabled] { opacity: 0.45; cursor: not-allowed; filter: none; }
+.btn:hover { background: var(--ink); color: #fff; }
+.btn[aria-disabled="true"], .btn[aria-disabled="true"]:hover { background: var(--wash); color: var(--ink-soft); }
 
-/* Sortiment */
-.menu-title { text-align: center; }
-.menu-title .eyebrow { justify-content: center; }
-@media(max-width: 46rem) { .menu-title { padding-top: 2.2rem; } }
-.menu-title .eyebrow::after { content: ""; width: 2.2rem; height: 1.5px; background: currentColor; }
-.sorten-grid {
-  list-style: none; padding: 0; margin: 2.2rem 0 1.7rem;
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;
-}
-.sorte-card button { background: none; border: 0; padding: .25rem; color: var(--ink); width: 100%; }
-.sorte-card .art { width: min(96%, 11.5rem); margin: 0 auto 1rem; filter: drop-shadow(0 8px 6px #512e1526); transition: transform .5s cubic-bezier(.2,.7,.3,1); }
-.sorte-card button:is(:hover,[aria-expanded=true]) .art { transform: translateY(-6px) rotate(-6deg) scale(1.05); }
-.sorte-card button > span:last-child { font: 550 clamp(1rem,1.38vw,1.25rem)/1.2 var(--font-display); letter-spacing: -.03em; }
-.sorte-card i { display: inline-block; font: 500 1.15rem/1 var(--font-body); color: var(--accent); margin-left: .45rem; transition: rotate .25s; }
-.sorte-card [aria-expanded=true] i { rotate: 45deg; }
-#flavour-detail:not([hidden]) {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-  margin: 0 auto 1.5rem; max-width: 54rem; padding: 1.5rem; border-radius: 1rem;
-  background: var(--wash); animation: arrive .3s both;
-}
-#flavour-detail small { display: block; color: var(--ink-soft); margin-top: .4rem; }
-#flavour-detail a { font-weight: 700; text-underline-offset: .3em; }
-#sortiment-allergy { color: var(--ink-soft); font-size: .85rem; margin: 0; text-align: center; text-wrap: balance; }
-@media(max-width: 48rem) {
-  .sorten-grid { grid-template-columns: repeat(6, 1fr); gap: 1.2rem .3rem; margin-block: 1.45rem; }
-  .sorte-card { grid-column: span 2; }
-  .sorte-card:nth-child(4) { grid-column: 2/span 2; }
-  .sorte-card .art { margin-bottom: .4rem; }
-  .sorte-card button > span:last-child { font-size: .95rem; }
-  .sorte-card i { margin-left: .2rem; font-size: .95rem; }
-}
-@media(max-width: 34rem) {
-  .sorten-grid { grid-template-columns: 1fr; gap: 0; }
-  .sorte-card, .sorte-card:nth-child(4) { grid-column: 1; border-bottom: 1px solid var(--line); }
-  .sorte-card button { display: flex; align-items: center; gap: 1rem; padding-block: .75rem; text-align: left; }
-  .sorte-card .art { width: 4.4rem; margin: 0; }
-  .sorte-card button > span:last-child { flex: 1; font-size: 1.12rem; }
-  #flavour-detail:not([hidden]) { padding: 1.2rem; margin-bottom: 1rem; }
-  .sorte-card i { float: right; font-size: 1.3rem; }
-}
-.about .wrap { align-items: center; color: var(--ink-soft); }
-.about h2 { color: var(--ink); }
-.about-photo { position: relative; margin: 0 auto; width: min(90%, 22rem); transform: rotate(-3deg); }
-.about-photo img { width: 100%; height: auto; display: block; border: .7rem solid var(--raised); border-bottom-width: 2rem; box-shadow: 0 8px 28px #4b2b1825; }
-.about-photo .art { position: absolute; bottom: -8%; right: -13%; width: 45%; }
-.pull-quote { color: var(--accent); font: 570 clamp(1.6rem,2.6vw,2.1rem)/1.18 var(--pen); margin: 1.3rem 0; }
-#bestellen, #cafe { background: color-mix(in srgb,var(--wash) 63%,var(--ground)); }
-#bestellen .wrap { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 6%; }
-.pickup-title .bag { width: 6rem; margin: 0 0 1rem; transform: rotate(-7deg); }
-.info-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-.info-cards li { display: flex; flex-direction: column; align-items: start; gap: .4rem; }
-.info-cards li > strong { font: 550 1.32rem var(--font-display); letter-spacing: -.03em; }
-.info-cards li > span:last-child { font-size: .94rem; color: var(--ink-soft); }
-.ico svg { width: 1.55rem; height: 1.55rem; color: var(--accent); }
-@media(max-width: 52rem) {
-  #bestellen .wrap { grid-template-columns: 1fr; gap: 2rem; }
-  .info-cards { gap: 1.6rem 1rem; }
-  .about-photo { margin-top: 2rem; width: min(75%, 17rem); margin-bottom: 1.25rem; }
-}
-@media(max-width: 32rem) {
-  .info-cards { grid-template-columns: 1fr; }
-  .info-cards li { display: grid; grid-template-columns: 2rem 1fr; }
-  .info-cards li span:last-child { grid-column: 2; }
-}
+/* --- Sektione: Titel links, Inhalt rächts, obe en schwarze Strich ----------- */
+.section { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.info { padding-block: 0 clamp(3rem, 6vw, 5.5rem); }
+.info .wrap { display: grid; gap: 1.6rem 2rem; border-top: 3px solid var(--ink); padding-top: 1.1rem; }
+@media (min-width: 60rem) { .info .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); } .info h2 { grid-column: 1/5; } .info h2 + * { grid-column: 5/-1; } }
 
-/* --- Hüfigi Fröge --------------------------------------------------------- */
-.faq-list { margin: 1.6rem 0 0; border-top: 1px solid var(--line); }
+.sorten-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 2.2rem 1.6rem; }
+.sorten-grid .art { width: 9rem; margin: 0 0 .7rem -.4rem; }
+.sorten-grid p { margin: .3rem 0; font-size: .95rem; }
+.sorten-grid small { color: var(--ink-soft); font-size: .85rem; display: block; }
+.sorten-grid .soon { align-self: end; }
+@media (max-width: 34rem) {
+  .sorten-grid { gap: 0; }
+  .sorten-grid li { display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+  .sorten-grid li:first-child { border: 0; }
+  .sorten-grid .art { width: 5rem; margin: 0; }
+  .sorten-grid .soon { grid-template-columns: 1fr; }
+}
+.facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1.6rem; }
+.facts p { margin: .3rem 0 0; font-size: .95rem; color: var(--ink-soft); }
+.about-text { display: grid; gap: 1.6rem 2rem; }
+.about-text img { width: 100%; max-width: 22rem; height: auto; display: block; }
+.about-text p { max-width: 38rem; }
+.pull-quote { margin: 1.4rem 0; font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -.03em; color: var(--accent); }
+@media (min-width: 46rem) { .about-text { grid-template-columns: 3fr 5fr; } }
+
 .faq-item { border-bottom: 1px solid var(--line); }
-.faq-item summary {
-  display: flex; justify-content: space-between; gap: 1rem;
-  list-style: none; cursor: pointer;
-  padding: 1.25rem 0; font: 540 1.25rem var(--font-display); letter-spacing: -.025em;
-}
+.faq-item:first-child summary { padding-top: 0; }
+.faq-item summary { display: flex; justify-content: space-between; gap: 1rem; list-style: none; cursor: pointer; padding: 1rem 0; font-weight: 650; font-size: 1.1rem; }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: "+"; color: var(--accent); font: 450 1.6rem/1 var(--font-body); }
+.faq-item summary::after { content: "+"; color: var(--accent); font-size: 1.5rem; line-height: 1; font-weight: 500; }
 .faq-item[open] summary::after { content: "−"; }
-.faq-item div { max-width: 42rem; padding-bottom: 1.3rem; color: var(--ink-soft); }
-@media (min-width: 54rem) {
-  #froege .wrap { display: grid; grid-template-columns: 2fr 3fr; align-content: start; }
-  #froege h2 { align-self: start; }
-  .faq-list { grid-column: 2; grid-row: 1/4; margin: 0; }
-  #froege .eyebrow { align-self: start; }
-  #froege .wrap { grid-template-rows: auto auto 1fr; }
-}
-
-/* --- Bald-neu-Band -------------------------------------------------------- */
-.coming-soon-band {
-  background: var(--wash); border-block: 1px solid var(--line);
-}
-.coming-soon-band .wrap, .cs-list, .cs-list li {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  gap: .3rem clamp(.9rem, 2vw, 1.9rem);
-}
-.coming-soon-band .wrap { padding-block: .9rem; }
-.cs-badge { font: 660 1.6rem/1.2 var(--pen); transform: rotate(-4deg); color: var(--accent); }
-.cs-list { list-style: none; margin: 0; padding: 0; }
-.cs-list li { font: 525 1.05rem var(--font-display); letter-spacing: -.02em; }
-.cs-list li::before, .cs-list::after { content: "✦"; color: var(--accent); font-size: .95rem; }
-@media (max-width: 37rem) {
-  .coming-soon-band .wrap { padding-block: .65rem; }
-  .cs-badge { width: 100%; text-align: center; font-size: 1.35rem; }
-  .cs-list { gap: .35rem .6rem; }
-  .cs-list li { font-size: .87rem; gap: .6rem; }
-  .cs-list li:first-child::before, .cs-list::after { display: none; }
-}
+.faq-item div { max-width: 40rem; padding-bottom: 1.2rem; color: var(--ink-soft); }
 
 /* Vom Trottoir dur d’Schiebetüre. Ohni Bewegig oder JS gaht’s direkt is Café. */
 .approach { position: relative; z-index: 5; }
 .entry-stage {
   height: calc(100svh - var(--header)); min-height: 26rem; position: relative; overflow: hidden;
-  background: url("assets/entrance.webp") 50% 50% / cover;
+  background: url("assets/entrance.webp") 50% 40% / cover;
 }
 .entry-stage > :not(.front-copy) { display: none; }
-.front-copy {
-  position: absolute; inset: auto 0 0; display: grid; justify-items: center; text-align: center;
-  padding: clamp(4rem, 11svh, 6rem) var(--gutter) clamp(1.4rem, 4.5svh, 3rem); color: #fff6e4;
-  background: linear-gradient(transparent, #2a1408b8 42%, #241106e6);
-}
-.front-copy p { margin: 0 0 .5rem; font-weight: 600; font-size: .98rem; }
-.front-copy h1 { font-size: clamp(2rem, 4.6vw, 3.9rem); line-height: 1.05; font-weight: 560; margin: 0 0 1.4rem; }
-.front-copy h1 { visibility: visible; }
-.front-copy em { color: #ffcf7d; display: inline-block; }
-@media (max-width: 43rem) { .front-copy em { display: block; } }
-.enter-link {
-  display: flex; align-items: center; gap: .65rem; padding: .85rem 1.7rem; border-radius: 999px;
-  background: #fff5e1; color: #4c301f; font: 650 1.1rem var(--font-body); text-decoration: none; pointer-events: auto;
-}
-.enter-link:hover { background: #fff; }
-.approach .enter-link:focus-visible { outline-color: #fff; }
+.front-copy { position: absolute; inset: auto 0 0; background: #fff; }
+.front-copy .wrap { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: .3rem 2rem; padding-block: 1.5rem 1.7rem; }
+.front-copy p { grid-column: 1/-1; margin: 0; font-weight: 500; }
+.front-copy h1 { font-size: clamp(2.1rem, 5vw, 4.3rem); line-height: .98; letter-spacing: -.045em; visibility: visible; }
+.front-copy h1 span { display: block; color: var(--accent); }
+.enter-link { pointer-events: auto; display: flex; justify-content: center; align-items: center; gap: .7rem; padding: 1rem 1.8rem; font-size: 1.1rem; }
+@media (max-width: 43rem) { .front-copy .wrap { grid-template-columns: 1fr; padding-block: 1.1rem 1.2rem; } .enter-link { margin-top: .9rem; } }
 @property --arrival-shift {
   syntax: "<length>";
   inherits: false;
@@ -466,14 +247,15 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
   .order-nav { transition: opacity .3s; }
   .approach.entering + #cafe .order-nav { position: relative; opacity: 0; transition: none; }
   .approach.entering + #cafe { transform: translateY(var(--arrival-shift, 0)); }
+  .approach.entering + #cafe :is(.guide, .order) { opacity: var(--arrival-text, 1); }
   .live .entry-stage {
     position: sticky; top: var(--header); height: var(--stage); min-height: 0; background: none;
     isolation: isolate; contain: paint;
   }
   .live .entry-stage > :not(.front-copy) { position: absolute; display: block; }
   /* De Hindergrund vom Café gaht obe wiiter, susch blitzt churz en helle Streife uf. */
-  .approach.entering + #cafe { box-shadow: 0 -9rem 0 color-mix(in srgb,var(--wash) 63%,var(--ground)); }
-  .entry-paper { inset: 0; background: color-mix(in srgb,var(--wash) 63%,var(--ground)); }
+  .approach.entering + #cafe { box-shadow: 0 -9rem 0 #fff; }
+  .entry-paper { inset: 0; background: #fff; }
   .shop-front, .inside-view, .tea-room {
     top: 0; left: 0; max-width: none; transform-origin: 0 0;
   }
@@ -521,17 +303,9 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 }
 
 /* --- Café-Szene ----------------------------------------------------------- */
-.section { padding-block: clamp(2.5rem, 4.2vw, 4rem); }
-#cafe { padding-top: clamp(1.8rem, 3vw, 3rem); }
-.section + .section { border-top: 1px solid var(--line); }
-.section-intro { max-width: 42rem; color: var(--ink-soft); }
-.cafe-head { margin-bottom: 1.4rem; }
-.cafe-head h2 { margin: 0; }
-@media (max-width: 52rem) {
-  .cafe-head { margin-bottom: .8rem; }
-  .cafe-head .eyebrow { display: none; }
-  #cafe { padding-top: 1rem; }
-}
+#cafe { padding-top: 1.5rem; }
+.cafe-head { margin-bottom: 1.2rem; }
+@media (max-width: 52rem) { #cafe { padding-top: .9rem; } .cafe-head { margin-bottom: .7rem; } }
 
 .mood-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0; }
 .mood-chip {
@@ -546,16 +320,12 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 .mood-chip[aria-pressed="true"] { background: var(--wash); border-color: var(--accent); }
 
 /* S’Café mit de originale Buhu-Animatione */
-.shop {
-  border: 1px solid var(--line); border-radius: 1.2rem; overflow: hidden;
-  background: var(--raised); box-shadow: var(--shadow);
-}
 .scene-card { background: #aa936f; }
 #scene { width: 100%; display: block; height: auto; }
-.scene-hot, .buhu-choice { cursor: pointer; user-select: none; }
-#scene :is(.scene-hot,.buhu-choice):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-#scene :is(.scene-hot,.buhu-choice):focus:not(:focus-visible) { outline: none; }
-#g-counter > g:first-child, #g-menu-board, #scene-box, #buhu-scene-bubble {
+.scene-hot { cursor: pointer; user-select: none; }
+#scene .scene-hot:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#scene .scene-hot:focus:not(:focus-visible) { outline: none; }
+#g-counter > g:first-child, #g-menu-board, #scene-box {
   filter: drop-shadow(1px 4px 4px #3f1b1340);
 }
 #g-shelf .is-selected text { fill: #fffaf0; }
@@ -565,70 +335,60 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 #scene-box [data-openbox] { transform-box: fill-box; transform-origin: 50% 100%; }
 #scene-box [data-openbox]:hover, .scene-hot:is(:hover,:focus-visible) .c-body { transform: translateY(-6px) scale(1.06); }
 .c-body { filter: drop-shadow(0 5px 3px #63361650); }
-#buhu-scene-bubble text, #scene-box text { font-family: var(--font-body); }
-#buhu-scene-bubble { text-anchor: middle; }
-#buhu-scene-bubble .speech-title { font: 700 46px var(--pen); fill: #9c401c; }
+
+
+
 .hot-halo { opacity: 0; transition: opacity .2s; }
 .scene-hot:is(:hover,:focus-visible,.is-selected) .hot-halo { opacity: 1; }
 .hidden { display: none !important; }
 
 /* --- Bstelle: ei Frag aufs Mal ---------------------------------------------- */
-.builder { display: grid; gap: clamp(.8rem, 2.1vw, 2rem); align-items: start; }
+.builder { display: grid; gap: 1rem 2rem; align-items: start; }
 .builder > * { min-width: 0; }
 @media (min-width: 60rem) {
-  .builder { grid-template-columns: 1.5fr minmax(24rem, 1fr); }
+  .builder { grid-template-columns: 7fr 5fr; }
   .shop { position: sticky; top: calc(var(--header) + 1rem); }
 }
 /* Fixi Mindeschthöchi: so gumpet bim Schrittwächsel nüt drunder. */
-.order {
-  display: flex; flex-direction: column; min-height: 33.5rem;
-  background: var(--raised); border: 1px solid var(--line); border-radius: 1.2rem; box-shadow: var(--shadow);
-  padding: 1.1rem clamp(.9rem, 1.6vw, 1.5rem) 0;
-  scroll-margin-top: .75rem;
-}
-.guide { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: 1.1rem; min-height: 9rem; padding: .7rem 1.4rem .7rem 1rem; }
+.order { display: flex; flex-direction: column; min-height: 34rem; }
+.guide { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 1.2rem; min-height: 8.5rem; background: #fff; }
 .guide svg { width: 100%; overflow: visible; }
-.says { position: relative; background: var(--wash); border-radius: 1.1rem; padding: .75rem 1rem; }
-.says::before { content: ""; position: absolute; left: -.55rem; top: calc(50% - .5rem); border: .5rem solid transparent; border-right-color: var(--wash); border-left: 0; }
-.says p { margin: 0; font-size: 1.08rem; line-height: 1.4; text-wrap: pretty; }
-.says .quiet { display: block; min-height: 2.75rem; padding: 0; }
+.says { border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1.1rem; }
+.says p { margin: 0; font-size: 1.2rem; font-weight: 500; line-height: 1.35; letter-spacing: -.015em; text-wrap: pretty; max-width: 32rem; }
+.says .quiet { display: block; min-height: 2.75rem; padding: 0; font-size: 1rem; }
 /* Ufem Handy bliibt de Buhu under de Chopfzile chläbe, so isch er i jedem Schritt debii. */
 @media (max-width: 59.99rem) {
   .shop { display: contents; }
-  .scene-card { border-radius: 1.2rem; overflow: hidden; }
-  .guide { position: sticky; top: var(--header); z-index: 3; background: var(--raised); border: 1px solid var(--line); border-radius: 0 0 1.2rem 1.2rem; box-shadow: var(--shadow); }
+  .guide { position: sticky; top: var(--header); z-index: 3; }
 }
 @media (max-width: 40rem) {
-  .guide { grid-template-columns: 4.6rem 1fr; gap: .9rem; height: 5.9rem; min-height: 0; padding: .3rem .7rem; }
-  .says { padding: .45rem .8rem; }
-  .says p { font-size: .9rem; line-height: 1.3; }
-  .says .quiet { min-height: 0; padding: .25rem 0; }
+  .guide { grid-template-columns: 4.4rem 1fr; gap: .9rem; height: 5.4rem; min-height: 0; }
+  .says { padding-left: .8rem; }
+  .says p { font-size: .97rem; line-height: 1.3; }
+  .says .quiet { min-height: 0; padding: .25rem 0; font-size: .97rem; }
 }
-.order-top { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .55rem 1rem; margin: 0 0 1rem; }
-.order-top h3 { margin: 0; font-size: 1.5rem; }
-.order-top h3:focus { outline: none; }
-#step-count { font-size: .88rem; color: var(--ink-soft); }
-.progress { grid-column: 1/-1; display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; }
-.progress i { height: .3rem; border-radius: 1rem; background: var(--line); transition: background .3s; }
-.progress i.done { background: var(--accent); }
+.progress { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.progress button { width: 100%; min-height: 44px; padding: .45rem 0 0; background: none; border: 0; border-top: 3px solid var(--line); text-align: left; font-size: .92rem; font-weight: 500; color: var(--ink-soft); }
+.progress button.done { border-color: var(--ink); color: var(--ink); }
+.progress button[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.progress button:disabled { cursor: default; }
+#step-title { font-size: 1.7rem; letter-spacing: -.03em; margin-bottom: 1rem; }
+#step-title:focus { outline: none; }
 .step[hidden] { display: none; }
 .step { display: grid; gap: .7rem; align-content: start; padding-bottom: 1rem; }
 .small { font-size: .82rem; line-height: 1.45; color: var(--ink-soft); margin: 0; }
 
-.choices { display: grid; gap: .6rem; }
-.choice {
-  display: grid; grid-template-columns: 4rem 1fr auto; align-items: center; gap: .9rem; width: 100%; min-height: 5.2rem;
-  padding: .55rem 1.1rem .55rem .7rem; text-align: left; color: var(--ink);
-  background: var(--ground); border: 2px solid var(--line); border-radius: 1rem;
-}
-.choice .pic { display: grid; place-items: center; height: 4rem; }
-.choice .art { width: calc(4rem * var(--size, 1)); }
-.choice .num { font: 600 2.2rem/1 var(--font-display); color: var(--accent); letter-spacing: -.04em; }
-.choice strong { display: block; font: 600 1.15rem/1.25 var(--font-display); letter-spacing: -.02em; }
+.choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.step h4 { margin: .4rem 0 0; font-size: 1rem; font-weight: 650; }
+.choice { display: grid; justify-items: start; align-content: end; gap: .1rem; padding: .7rem .8rem; text-align: left; background: #fff; border: 0; box-shadow: inset 0 0 0 1px var(--line); }
+.choice .pic { height: 4.2rem; display: grid; align-items: center; }
+.choice .art { width: calc(4.2rem * var(--size, 1)); }
+.choice .num { font-size: 3rem; font-weight: 700; letter-spacing: -.06em; line-height: 1; height: auto; padding-bottom: .3rem; }
+.choice strong { font-weight: 650; }
 .choice small { color: var(--ink-soft); font-size: .88rem; }
-.choice .price { font-weight: 700; font-variant-numeric: tabular-nums; }
-.choice:hover { border-color: var(--accent); }
-.choice[aria-pressed="true"] { border-color: var(--accent); background: var(--wash); }
+.choice .price { font-variant-numeric: tabular-nums; font-size: .95rem; }
+.choice:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.choice[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--accent); }
 
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-row { display: flex; align-items: center; gap: .75rem; padding: .3rem 0; border-bottom: 1px solid var(--line); }
@@ -640,7 +400,7 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 .qty button {
   display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--accent); font-size: 1.25rem; padding: 0;
 }
-.qty button::before { content: attr(data-op); display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1.5px solid; border-radius: 50%; line-height: 1; }
+.qty button::before { content: attr(data-op); display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1.5px solid; line-height: 1; }
 .qty button[data-op="+"]:not(:disabled)::before { background: var(--accent); color: var(--raised); border-color: var(--accent); }
 .qty button:disabled { opacity: .35; cursor: default; }
 .qty output { min-width: 1.4rem; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
@@ -661,7 +421,7 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 .pickup-calendar-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
 .pickup-dow { text-align: center; font-size: .8rem; color: var(--ink-soft); }
 .pickup-day {
-  border: 2px solid var(--line); background: var(--ground); color: var(--ink); border-radius: .7rem;
+  border: 1px solid var(--line); background: var(--ground); color: var(--ink);
   height: 3.3rem; padding: 0; line-height: 1.15; font-weight: 650; font-size: .92rem;
 }
 .pickup-day .cup { display: block; font-size: .78rem; }
@@ -670,11 +430,11 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 .pickup-day[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--raised); }
 
 .quiet { background: none; border: 0; color: var(--accent); font-weight: 650; min-height: 44px; padding: 0 .3rem; text-decoration: underline; text-underline-offset: .25em; justify-self: start; }
-.quiet[aria-pressed="true"] { background: var(--wash); border-radius: .7rem; padding: 0 .9rem; text-decoration: none; }
+.quiet[aria-pressed="true"] { background: var(--wash); padding: 0 .9rem; text-decoration: none; }
 .coffee { border-top: 1px solid var(--line); padding-top: .7rem; }
-.coffee h4 { margin: 0 0 .2rem; font: 600 1.1rem var(--font-display); }
+.coffee h4 { margin: 0 0 .2rem; font-size: 1.1rem; font-weight: 650; }
 .note { display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; }
-.note textarea { font: 400 1rem/1.4 var(--font-body); width: 100%; padding: .6rem .7rem; border: 1.5px solid var(--line); border-radius: .7rem; background: var(--ground); color: var(--ink); resize: vertical; }
+.note textarea { font: 400 1rem/1.4 var(--font); width: 100%; padding: .6rem .7rem; border: 1px solid var(--ink-soft); border-radius: 0; background: var(--ground); color: var(--ink); resize: vertical; }
 
 #summary-list { list-style: none; margin: 0; padding: 0; font-size: .95rem; font-variant-numeric: tabular-nums; }
 #summary-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .3rem 0 .1rem; }
@@ -684,22 +444,23 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 #summary-list .quiet { font-size: .86rem; }
 
 .order-nav {
-  position: sticky; bottom: 0; z-index: 2; margin: auto calc(-1 * clamp(.9rem, 1.6vw, 1.5rem)) 0; border-radius: 0 0 1.2rem 1.2rem;
-  display: flex; align-items: center; gap: .8rem; background: var(--raised); border-top: 1px solid var(--line);
-  padding: .7rem clamp(.9rem, 1.6vw, 1.5rem) calc(.7rem + env(safe-area-inset-bottom));
+  position: sticky; bottom: 0; z-index: 2; margin-top: auto; display: flex; align-items: center; gap: .9rem;
+  background: #fff; border-top: 1px solid var(--ink); padding: .8rem 0 calc(.8rem + env(safe-area-inset-bottom));
 }
-#order-total { white-space: nowrap; margin-left: auto; font-weight: 750; font-variant-numeric: tabular-nums; }
-.order-nav .btn { min-width: 8rem; text-align: center; transition: background-color .2s, color .2s, border-color .2s; }
+#order-total { white-space: nowrap; margin-left: auto; font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.order-nav .btn { min-width: 9rem; }
 .order-nav [hidden] { display: none; }
-.btn[aria-disabled="true"], .btn[aria-disabled="true"]:hover { filter: none; transform: none; background: var(--wash); border-color: var(--line); color: var(--ink-soft); }
 @media (max-width: 30rem) {
-  .order-top h3 { font-size: 1.35rem; }
+  .order-nav .btn { min-width: 7rem; padding-inline: 1.1rem; }
+  .progress { margin-bottom: 1rem; }
+  #step-title { font-size: 1.4rem; margin-bottom: .7rem; }
+  .choice { padding: .6rem; }
+  .choice .pic:not(.num) { height: 3.3rem; }
+  .choice .art { width: calc(3.3rem * var(--size, 1)); }
+  .choice .num { font-size: 2.4rem; }
   .pickup-calendar, .pickup-calendar-week { gap: .22rem; }
-  .pickup-day { font-size: .8rem; height: 3rem; }
-  .choice { min-height: 4.7rem; }
-  .order-nav .btn { min-width: 6.6rem; padding-inline: 1.1rem; }
+  .pickup-day { font-size: .8rem; height: 2.9rem; }
 }
-
 @media (max-width: 22.5rem) {
   .item-row { gap: .45rem; }
   .item-icon { width: 2.1rem; }
@@ -708,29 +469,14 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
   .order-nav .btn { min-width: 0; padding-inline: 1rem; }
 }
 
-/* --- Über mich / Footer ---------------------------------------------------- */
-.about .wrap { display: grid; gap: 1.5rem; }
-@media (min-width: 44rem) { .about .wrap { grid-template-columns: 2fr 3fr; gap: 8%; } }
-.site-footer {
-  --ink: #fff2dd; --ink-soft: #e0cbb9; --accent: #ffcf9d; --line: #675345;
-  background: #33261e;
-  border-top: 1px solid var(--line);
-  padding-bottom: 2rem;
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-}
-.site-footer .footer-cols {
-  display: grid; gap: 1.4rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-}
-.site-footer .footer-cols > div { display: flex; flex-direction: column; gap: 0.25rem; }
-.site-footer strong { color: var(--ink); font-size: 0.92rem; margin-bottom: 0.2rem; }
-.site-footer .footer-brand { font: 600 1.5rem var(--font-display); letter-spacing: -.05em; }
-.site-footer a { color: var(--accent); }
-.site-footer .footer-copy {
-  margin-top: 1.6rem; padding-top: 1.1rem;
-  border-top: 1px solid var(--line); font-size: 0.82rem;
-}
+/* --- Fuessziile ------------------------------------------------------------- */
+.site-footer { background: var(--ink); color: #fff; font-size: .95rem; padding-block: 2.2rem 1.4rem; }
+.site-footer a:hover, .site-footer button:hover { color: #fff; }
+.site-footer :focus-visible { outline-color: #fff; }
+.footer-cols { display: grid; gap: 1.6rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.footer-cols > div { display: flex; flex-direction: column; gap: .25rem; align-items: start; }
+.footer-cols a { padding-block: .1rem; }
+.footer-copy { margin-top: 1.8rem; }
 
 /* --- Admin-Panel ---------------------------------------------------------- */
 .footer-copy { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -751,8 +497,8 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 .admin-login-wrap { display: flex; justify-content: center; padding-top: 2rem; }
 .admin-login {
   display: grid; gap: 1rem; width: 100%; max-width: 22rem;
-  background: var(--raised); border: 1px solid var(--line); border-radius: 1rem;
-  box-shadow: var(--shadow); padding: 2rem 1.75rem;
+  background: var(--raised); border: 1px solid var(--line);
+  padding: 2rem 1.75rem;
 }
 .admin-login h3 { text-align: center; margin: 0; font-size: 1.3rem; }
 .admin-login-sub {
@@ -780,38 +526,23 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 .admin-field { display: grid; gap: 0.4rem; }
 .admin-field span { font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
 .admin-login input {
-  padding: 0.7rem 0.85rem; border: 1.5px solid var(--line); border-radius: 0.6rem;
+  padding: 0.7rem 0.85rem; border: 1.5px solid var(--line);
   font: inherit; background: var(--ground); color: var(--ink);
 }
 .admin-login input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .admin-login button {
   padding: 0.8rem; margin-top: 0.3rem; background: var(--accent); color: var(--raised);
-  border: none; border-radius: 0.6rem; font-weight: 700; cursor: pointer; font-size: 1rem;
+  border: none; font-weight: 700; cursor: pointer; font-size: 1rem;
 }
 .admin-login button:hover { filter: brightness(1.07); }
 .admin-calendar { display: grid; gap: 1rem; }
 .admin-calendar-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; }
-.admin-calendar-day { padding: 1rem; border: 1px solid var(--line); border-radius: 0.5rem; text-align: center; background: var(--raised); cursor: pointer; }
+.admin-calendar-day { padding: 1rem; border: 1px solid var(--line); text-align: center; background: var(--raised); cursor: pointer; }
 .admin-calendar-day.has-coffee { background: var(--accent-bright); color: #2E2015; border-color: var(--accent); }
 .admin-calendar-day.disabled { opacity: 0.5; cursor: not-allowed; }
 
-.site-footer .back-top { border: 1px solid var(--line); display: grid; place-items: center; width: 3rem; height: 3rem; position: relative; margin: -1.5rem auto 1.7rem; background: #fff9ed; color: #302620; border-radius: 50%; text-decoration: none; font-size: 1.4rem; }
-.footer-brand { display: flex; gap: .6rem; align-items: center; }
-.footer-brand .chef { width: 2.5rem; }
-@keyframes float { 50% { transform: translateY(-4px) rotate(4deg); } }
-@keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@media(prefers-reduced-motion: no-preference) {
-  .sorte-card.present, .about-photo.present .art, .pickup-title.present .art {
-    animation: arrive .55s ease-out backwards; animation-delay: var(--delay, 0s);
-  }
-  .faq-item[open] div { animation: arrive .26s both; }
-  a, button { transition: color .22s, background-color .22s, border-color .22s, transform .25s, opacity .25s; }
-  .btn[aria-disabled=false]:hover, .back-top:hover { transform: translateY(-2px); }
-  button:active { transform: scale(.98); }
-  @supports (interpolate-size: allow-keywords) {
-    .faq-item::details-content { interpolate-size: allow-keywords; height: 0; overflow: clip; transition: height .35s, content-visibility .35s allow-discrete; }
-    .faq-item[open]::details-content { height: auto; }
-  }
+@media (prefers-reduced-motion: no-preference) {
+  a, button { transition: color .2s, background-color .2s, box-shadow .2s; }
 }
 </style>
 </head>
@@ -819,7 +550,6 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <radialGradient id="warm"><stop stop-color="#ffe9a6" stop-opacity=".95"/><stop offset=".55" stop-color="#ffd36e" stop-opacity=".5"/><stop offset="1" stop-color="#ffc24a" stop-opacity="0"/></radialGradient>
     <!-- Usschnitte für d'bewegliche Sache uf de Theke. -->
     <pattern id="kraft" width="1" height="1" viewBox="20 12 575 571" preserveAspectRatio="none">
       <image href="assets/cafe-details.webp" width="1254" height="1254"/>
@@ -840,16 +570,15 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
   <div class="wrap">
     <a class="brand" href="#top" aria-label="BuhuBakery – zum Seitenanfang">
       <span class="art chef" aria-hidden="true"></span>
-      <span>Buhu<span>Bakery</span></span>
+      <span>Buhu Bakery</span>
     </a>
     <nav class="site-nav" aria-label="Hauptnavigation">
-      <a href="#cafe">S’Café</a>
-      <a href="#sortiment">Sortiment</a>
+      <a href="#sortiment">Sorte</a>
+      <a href="#bestellen">Abhole</a>
       <a href="#ueber-mich">Über mich</a>
-      <a href="#bestellen">Abholig</a>
       <a href="#froege">Fröge</a>
     </nav>
-    <a class="bag-link" href="#cafe"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l1.5 13a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1L5 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="bag-label">Tüte baue</span></a>
+    <a class="bag-link" href="#cafe"><span id="bag-label">Bstelle</span></a>
   </div>
 </header>
 
@@ -870,25 +599,18 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
         <div class="door-track"><i id="slide-left"></i><i id="slide-right"></i></div>
       </div>
       <div class="front-copy">
-        <p>Handgmachti Cookies us Dübendorf bi Züri</p>
-        <h1>De Schreck isch nur, <em>wenn’s kei meh het.</em></h1>
-        <a class="enter-link" href="#cafe">Chumm ine
-          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 2v15m-6-6 6 6 6-6"/>
-          </svg>
-        </a>
+        <div class="wrap">
+          <p>Handgmachti Cookies us Dübendorf bi Züri</p>
+          <h1>De Schreck isch nur, <span>wenn’s kei meh het.</span></h1>
+          <a class="btn enter-link" href="#cafe">Chumm ine <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section" id="cafe">
     <div class="wrap">
-      <div class="cafe-head">
-        <div>
-          <span class="eyebrow">S'Café</span>
-          <h2>Bau dir dini <em>Cookie-Tüte</em></h2>
-        </div>
-      </div>
+      <h2 class="cafe-head">Bau dir dini Cookie-Tüte</h2>
       <div class="builder">
         <div class="shop">
       <div class="scene-card">
@@ -902,19 +624,18 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
           <g id="g-menu-board" class="hidden" transform="translate(48 82)">
             <rect width="238" height="190" rx="9" fill="#704022" stroke="#422c1d" stroke-width="3"/>
             <rect x="7" y="7" width="224" height="176" rx="5" fill="#293d38" stroke="#ecbf80" stroke-width="2"/>
-            <text x="119" y="47" text-anchor="middle" font-family="Caveat" font-size="39" fill="#ffebc5">Kafi-Charte</text>
+            <text x="119" y="45" text-anchor="middle" font-weight="700" font-size="28" fill="#ffebc5">Kafi-Charte</text>
             <path d="M23 61H215" stroke="#e7c894" stroke-dasharray="3 4"/>
           </g>
           <g id="g-coffee-machine" class="hidden">
             <rect x="291" y="228" width="145" height="159" fill="url(#espresso-machine)"/>
           </g>
-          <ellipse id="step-glow" rx="1" ry="1" fill="url(#warm)" pointer-events="none"/>
           <g id="g-shelf" text-anchor="middle" fill="#48291d" font-weight="700"></g>
           <g id="g-counter">
             <g transform="translate(88 399)" text-anchor="middle" aria-hidden="true">
               <rect width="260" height="51" rx="6" fill="#30344b" stroke="#ae6d34" stroke-width="3"/>
               <rect x="5" y="5" width="250" height="41" rx="4" fill="none" stroke="#f3dcb5"/>
-              <text x="130" y="35" font-size="32" font-family="Caveat" font-weight="700" fill="#fff2d7">Buhu Bakery</text>
+              <text x="130" y="35" font-size="27" font-weight="700" fill="#fff2d7">Buhu Bakery</text>
               <g fill="#f3dcb5"><circle cx="21" cy="25" r="3"/><circle cx="239" cy="25" r="3"/></g>
             </g>
             <g id="g-vitrine"><g id="vitrine-cookies"></g></g>
@@ -923,7 +644,6 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 
           <!-- Buhu, de Café-Mitarbeiter: füehrt Schritt für Schritt dur d'Bstellig -->
           <g id="buhu-figure">
-            <g id="buhu-scene-bubble"></g>
             <!-- Schatte uf de Ablagi -->
             <ellipse cx="6" cy="91" rx="59" ry="6" fill="#2E2015" opacity="0.2"/>
             <g id="buhu-tilt">
@@ -946,34 +666,6 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
                 <g class="buhu-wing"><use href="#buhu-paint" clip-path="url(#chef-wings)"/></g>
                 <g id="buhu-dipper"><use href="#buhu-paint" clip-path="url(#chef-front)"/></g>
               </g>
-              <g id="buhu-mixing" class="hidden" transform="translate(-14 17) scale(1.2)">
-                <ellipse cx="0" cy="52" rx="44" ry="10" fill="#2E2015" opacity="0.22"/>
-                <!-- Schüssle -->
-                <path d="M-42 26 C-40 46 -24 54 0 54 C24 54 40 46 42 26 Z" fill="#EDE3CE" stroke="#3B2C1E" stroke-width="2.6"/>
-                <path d="M-40.5 33 C-38 49 -22 52 0 52 C22 52 38 49 40.5 33 C26 39 -26 39 -40.5 33 Z" fill="#7E97A6" stroke="none"/>
-                <ellipse cx="0" cy="26" rx="42" ry="10" fill="#3B2C1E"/>
-                <ellipse cx="0" cy="26" rx="39" ry="8" fill="#C9A97A"/>
-                <!-- Teig -->
-                <ellipse cx="0" cy="27" rx="35" ry="7" fill="#D9BC8B"/>
-                <path d="M-24 26 q9 -5 17 0 q8 5 17 0" fill="none" stroke="#C4A472" stroke-width="2.2" stroke-linecap="round"/>
-                <g fill="#8A5A2B" opacity="0.7">
-                  <circle cx="-14" cy="26" r="2.4"/><circle cx="8" cy="29" r="2.2"/><circle cx="22" cy="25" r="2"/>
-                </g>
-                <!-- Schneebäse: Stiil vo de linke Pfote abe i d'Schüssle, Chopf im Teig -->
-                <g id="buhu-whisk">
-                  <line x1="-42" y1="-6" x2="-16" y2="20" stroke="#8A9BA0" stroke-width="4" stroke-linecap="round"/>
-                  <circle cx="-43" cy="-7" r="4.5" fill="#7A8B90" stroke="#3B4A50" stroke-width="1.4"/>
-                  <path d="M-16 20 C-24 26 -26 32 -23 37 M-16 20 C-20 28 -19 34 -15 38 M-16 20 C-13 28 -10 33 -6 36 M-16 20 C-10 25 -5 28 0 30"
-                        fill="none" stroke="#B7C7CE" stroke-width="2.2" stroke-linecap="round"/>
-                  <path d="M-24 33 q9 8 20 2" fill="none" stroke="#B7C7CE" stroke-width="1.8"/>
-                </g>
-                <!-- Teig wo am Bäse chläbt -->
-                <path d="M-19 30 q5 4 11 2" fill="none" stroke="#D9BC8B" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
-                <!-- Vorderi Schüsslewand deckt de Bäse unde ab -->
-                <path d="M-39 32 C-36 48 -22 52 0 52 C22 52 36 48 39 32 C26 40 -26 40 -39 32 Z" fill="#EDE3CE" stroke="#3B2C1E" stroke-width="2.4"/>
-                <path d="M-37.5 36 C-35 48 -21 51 0 51 C21 51 35 48 37.5 36 C25 42 -25 42 -37.5 36 Z" fill="#7E97A6" stroke="none"/>
-                <g fill="#5A4632" opacity="0.3"><circle cx="-24" cy="44" r="1.2"/><circle cx="14" cy="46" r="1"/></g>
-              </g>
             </g>
             </g>
           </g>
@@ -988,29 +680,26 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 
         <!-- Ei Frag aufs Mal. De Buhu näbedra (.guide) hilft i jedem Schritt. -->
         <div class="order" id="bstellig">
-          <div class="order-top">
-            <h3 id="step-title" tabindex="-1"></h3>
-            <span id="step-count"></span>
-            <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
+          <ol class="progress" aria-label="Schritt"></ol>
+          <h3 id="step-title" tabindex="-1"></h3>
 
           <div class="step" data-step="0">
-            <div class="choices" role="group" aria-labelledby="step-title" id="cookie-size-chips"></div>
+            <h4 id="h-size">Grössi</h4>
+            <div class="choices" role="group" aria-labelledby="h-size" id="cookie-size-chips"></div>
+            <h4 id="h-count">Aazahl Cookies</h4>
+            <div class="choices" role="group" aria-labelledby="h-count" id="size-buttons"></div>
           </div>
           <div class="step" data-step="1" hidden>
-            <div class="choices" role="group" aria-labelledby="step-title" id="size-buttons"></div>
-          </div>
-          <div class="step" data-step="2" hidden>
             <ul class="item-list" id="cookie-list"></ul>
             <label class="switch"><input type="checkbox" role="switch" id="melt"><span><strong>Mit Soft Melt Chärn</strong><small>flüssig i de Mitti, + CHF 0.50 pro Cookie</small></span></label>
             <p class="small" id="allergy-note"></p>
           </div>
-          <div class="step" data-step="3" hidden>
+          <div class="step" data-step="2" hidden>
             <div class="pickup-calendar" id="pickup-calendar"></div>
             <button type="button" class="quiet" id="other-day" aria-pressed="false">Es spöters Datum</button>
             <div id="coffee-content"></div>
           </div>
-          <div class="step" data-step="4" hidden>
+          <div class="step" data-step="3" hidden>
             <ul id="summary-list"></ul>
             <label class="switch"><input type="checkbox" role="switch" id="gift-box"><span><strong>Als Gschänk iipacke</strong><small>Gschänk-Box statt Papiertüte, + CHF 2.50</small></span></label>
             <label class="note"><span id="note-label"></span><textarea id="order-note" rows="2"></textarea></label>
@@ -1032,82 +721,47 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
     </div>
   </section>
 
-  <section class="coming-soon-band hidden" id="coming-soon">
+  <section class="info" id="sortiment">
     <div class="wrap">
-      <span class="cs-badge">Bald neu</span>
-      <ul class="cs-list" id="coming-soon-list"></ul>
-    </div>
-  </section>
-
-  <section class="section foldable" id="sortiment" hidden>
-    <div class="wrap">
-      <div class="menu-title">
-        <span class="eyebrow">S’Sortiment</span>
-        <h2>Mini <em>Cookies</em></h2>
-      </div>
-      <ul class="sorten-grid" id="sorten-grid"></ul>
-      <div id="flavour-detail" hidden></div>
-      <p id="sortiment-allergy"></p>
-    </div>
-  </section>
-
-  <section class="section about foldable" id="ueber-mich" hidden>
-    <div class="wrap">
-      <figure class="about-photo">
-        <img src="assets/laura.jpg" alt="Laura vo de BuhuBakery" fetchpriority="low" width="900" height="1200">
-        <span class="art bloom" aria-hidden="true"></span>
-      </figure>
+      <h2>Sorte</h2>
       <div>
-        <span class="eyebrow">Über mich</span>
-        <h2>Hoi, ich bi <em>d’Laura.</em></h2>
+        <ul class="sorten-grid" id="sorten-grid"></ul>
+        <p class="small" id="sortiment-allergy" style="margin-top:1.6rem"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="bestellen">
+    <div class="wrap">
+      <h2>Abhole</h2>
+      <ul class="facts">
+        <li><h3>Wo</h3><p>Bi mir z’Dübendorf. Di genau Adress chunt mit de Bstätigung.</p></li>
+        <li><h3>Wänn</h3><p>Jede Tag. Bstell mindeschtens 2 Täg im Vorus, so isch alles frisch bache.</p></li>
+        <li><h3>Kafi</h3><p>Am Sunntig gits Kafi zum Mitnäh. D’Kafi-Täg händ im Kalender es ☕.</p></li>
+        <li><h3>Zahle</h3><p>Per TWINT vor de Abholig. D’Nummere chunt mit de Bstätigung.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="info" id="ueber-mich">
+    <div class="wrap">
+      <h2>Hoi, ich bi d’Laura.</h2>
+      <div class="about-text">
+        <img src="assets/laura.jpg" alt="Laura vo de BuhuBakery" loading="lazy" width="900" height="1200">
+        <div>
         <p>Mini Liebi fürs Backe het scho ganz früeh agfange – nämlich i de Chuchi vo minere Oma. Was damals mit zäme Teig rüehre, probiere und natürlich nasche agfange het, isch bis hüt e grossi Leidäschaft vo mir bliebe.</p>
         <p>Hüt wird i minere eigene Chuchi experimentiert, kreiert und vor allem ganz viel bache. Ich lieb's, neui Rezept uszprobiere und us eifache Zutate öppis z'mache, wo Mensche zum Strahle bringt. Denn genau das isch für mich s'Schönste am Backe: De Moment, wenn öpper de erscht Biss nimmt und mer sofort gseht – das schmeckt. 🍪</p>
         <blockquote class="pull-quote">«Mängisch bruchts eifach öppis richtig Feins.»</blockquote>
         <p>Buhu Bakery isch kei grossi Backstube und kei Fabrik. Es isch mini chlini Bakery vo dihei. Jede Kreation entstaht i minere Chuchi, mit viel Herzbluet, Liebi zum Detail und em Wunsch, dir en chline Glücksmoment mitzgeh.</p>
         <p>Denn mängisch bruchts gar nöd viel zum glücklich sii. 🐝🤎</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="bestellen">
+  <section class="info" id="froege">
     <div class="wrap">
-      <div class="pickup-title">
-        <span class="art bag" aria-hidden="true"></span>
-        <span class="eyebrow">Abholig</span>
-        <h2>Abhole &amp; <em>gnüsse</em></h2>
-        <p class="section-intro">Du schicksch mer dini Aafrag per E-Mail. Ich bstätige der de Priis und de Abholtermin.</p>
-        <a href="mailto:bestellung@buhubakery.ch">bestellung@buhubakery.ch</a>
-      </div>
-      <ul class="info-cards">
-        <li>
-          <span class="ico"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg></span>
-          <strong>Wo abhole</strong>
-          <span>Bi mir z'Dübendorf. Di genau Adress chunt mit de Bstätigung.</span>
-        </li>
-        <li>
-          <span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18m-13 5h2"/></svg></span>
-          <strong>Wänn abhole</strong>
-          <span>Grundsätzlich <strong>jede Tag</strong> – wähl im Café eifach dis Wunschdatum.
-            Bstell aber mindeschtens <strong>2 Täg im Vorus</strong>, so isch alles frisch bache.</span>
-        </li>
-        <li>
-          <span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h14v5a7 7 0 0 1-14 0ZM17 10h2a3 3 0 1 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></svg></span>
-          <strong>Kafi-Täg</strong>
-          <span>Am Sunntig chasch en Kafi zum Mitnäh bstelle. D’Kafi-Täg händ im Kalender es ☕.</span>
-        </li>
-        <li>
-          <span class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h3"/></svg></span>
-          <strong>Zahle</strong>
-          <span>Per TWINT vor de Abholig. D'Nummere chunt mit de Bstätigung.</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="froege">
-    <div class="wrap">
-      <span class="eyebrow">Guet zum wüsse</span>
-      <h2>Hüfigi <em>Fröge</em></h2>
+      <h2>Hüfigi Fröge</h2>
       <div class="faq-list">
         <details class="faq-item">
           <summary>Wie lang halted d'Cookies?</summary>
@@ -1134,15 +788,10 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 </main>
 
 <footer class="site-footer">
-  <a class="back-top" href="#top" aria-label="Zrugg nach obe">↑</a>
   <div class="wrap footer-cols">
     <div>
-      <strong class="footer-brand"><span class="art chef" aria-hidden="true"></span>BuhuBakery</strong>
+      <strong>Buhu Bakery</strong>
       <span>«De Schreck isch nur wenns kei meh het, drum bstell en jetzt bevor de Kolleg de letscht wett»</span>
-    </div>
-    <div>
-      <strong>Kontakt</strong>
-      <a href="mailto:bestellung@buhubakery.ch">bestellung@buhubakery.ch</a>
     </div>
     <div>
       <strong>Abholig</strong>
@@ -1205,10 +854,10 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
 
       <h3 style="margin-top:1.8rem;">Bald neu 🔜</h3>
       <p style="color:var(--ink-soft);font-size:0.9rem;">Ein Cookie pro Zile. Erschiint als Band zobercht uf de Startsite. Läär lah = kei Band.</p>
-      <textarea id="admin-comingsoon" rows="4" placeholder="z.B. Cinnamon Cookie Dreams&#10;Toblerone Brownie" style="width:100%;max-width:26rem;padding:0.7rem;border:1.5px solid var(--line);border-radius:0.6rem;background:var(--ground);color:var(--ink);font:inherit;resize:vertical;"></textarea>
-      <div><button id="admin-comingsoon-save" style="margin-top:0.6rem;background:var(--accent);color:var(--raised);padding:0.55rem 1.1rem;border:none;border-radius:0.5rem;font-weight:700;cursor:pointer;">Speichere</button> <span id="admin-comingsoon-msg" style="color:var(--ink-soft);font-size:0.85rem;"></span></div>
+      <textarea id="admin-comingsoon" rows="4" placeholder="z.B. Cinnamon Cookie Dreams&#10;Toblerone Brownie" style="width:100%;max-width:26rem;padding:0.7rem;border:1.5px solid var(--line);background:var(--ground);color:var(--ink);font:inherit;resize:vertical;"></textarea>
+      <div><button id="admin-comingsoon-save" style="margin-top:0.6rem;background:var(--accent);color:var(--raised);padding:0.55rem 1.1rem;border:none;font-weight:700;cursor:pointer;">Speichere</button> <span id="admin-comingsoon-msg" style="color:var(--ink-soft);font-size:0.85rem;"></span></div>
 
-      <button id="admin-logout-btn" style="margin-top:2rem;background:var(--line);color:var(--ink);padding:0.6rem 1.2rem;border:none;border-radius:0.5rem;cursor:pointer;">Abmälde</button>
+      <button id="admin-logout-btn" style="margin-top:2rem;background:var(--line);color:var(--ink);padding:0.6rem 1.2rem;border:none;cursor:pointer;">Abmälde</button>
     </div>
   </div>
 </div>
@@ -1387,8 +1036,8 @@ const effectiveHoliday = (v) => (v === "auto" || v === null ? autoHoliday() : v)
 
 /* --- Zustand --------------------------------------------------------------- */
 const state = {
-  step: 0,             // 0 Grössi · 1 Aazahl · 2 Sorte · 3 Abholtag · 4 Aaluege
-  size: null,          // Aazahl i de aktuelle Tüte: Schlüssel vo SIZES
+  step: 0,             // 0 Tüte · 1 Sorte · 2 Abhole · 3 Aaluege und schicke
+  size: "S",           // Aazahl i de aktuelle Tüte: Schlüssel vo SIZES
   items: {},           // "cookieId:variant" -> Aazahl (aktuelli Tüte)
   cookieSize: "buhu",  // Grössi vo de einzelne Cookies (64g / 25g / 15g)
   melt: false,         // Soft Melt gilt für d'ganzi Tüte
@@ -1624,10 +1273,9 @@ function getComingSoon() {
 }
 function renderComingSoon() {
   const items = getComingSoon().map((s) => String(s).trim()).filter(Boolean);
-  const band = document.getElementById("coming-soon");
-  const list = document.getElementById("coming-soon-list");
-  list.innerHTML = items.map((t) => `<li>${t.replace(/</g, "&lt;")}</li>`).join("");
-  band.classList.toggle("hidden", items.length === 0);
+  const el = document.getElementById("coming-soon");
+  el.hidden = !items.length;
+  el.innerHTML = `<div><h3>Bald neu</h3><p>${items.map((t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;")).join("<br>")}</p></div>`;
 }
 
 /* --- Szene: Cookies in der Vitrine ---------------------------------------- */
@@ -1694,7 +1342,7 @@ function renderSceneBox() {
     boxG.innerHTML = inner + `<g pointer-events="none">
       <ellipse cx="${center}" cy="595" rx="84" ry="11" fill="#7b3a16" opacity=".25"/>
       <rect x="${center-74}" y="453" width="148" height="146" fill="url(#kraft)"/>
-      <text x="${center}" y="557" text-anchor="middle" style="font:700 29px Caveat" fill="#573117">Dini Tüte</text>
+      <text x="${center}" y="557" text-anchor="middle" style="font:700 23px Inter" fill="#573117">Dini Tüte</text>
       <path d="M${center+70} 485q54 -21 46 -53m-11 14 11 -14 14 10" fill="none" stroke="#632f18" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="6 6"/>
     </g>`;
     return;
@@ -1760,9 +1408,9 @@ function renderSceneBox() {
 const sceneBoxG = document.getElementById("scene-box");
 function sceneBoxActivate(target) {
   const open = target.closest("[data-openbox]");
-  if (open) { boxPeek = true; goStep(2); return true; }
+  if (open) { boxPeek = true; goStep(1); return true; }
   const g = target.closest("[data-remove]");
-  if (g) { goStep(2); removeCookie(g.dataset.remove); return true; }
+  if (g) { goStep(1); removeCookie(g.dataset.remove); return true; }
   return false;
 }
 sceneBoxG.addEventListener("click", (e) => { sceneBoxActivate(e.target); });
@@ -1775,7 +1423,7 @@ sceneBoxG.addEventListener("keydown", (e) => {
 /* --- Bstelle: ei Frag aufs Mal ---------------------------------------------- */
 const $ = (id) => document.getElementById(id);
 const calm = () => document.documentElement.classList.contains("still") || matchMedia("(prefers-reduced-motion: reduce)").matches;
-const STEPS = ["Wie gross?", "Wie vill Cookies?", "Weli Sorte?", "Wänn abhole?", "Stimmt alles?"];
+const STEPS = [["Tüte", "Weli Tüte?"], ["Sorte", "Weli Cookies?"], ["Abhole", "Wänn chunsch verbii?"], ["Schicke", "Stimmt alles?"]];
 const variantOf = (c) => (state.melt && !c.plainOnly ? "melt" : "plain");
 const isFull = () => Boolean(state.size) && totalCookies() >= capacity();
 let sizePicked = false;   // für de Kommentar vom Buhu
@@ -1785,16 +1433,14 @@ let sent = false;
 
 /* Was fählt no? Läär = Schritt isch fertig. */
 function missing(step) {
-  if (step === 1 && !state.size) return "Säg mer zerscht, wie vill Cookies du wettsch.";
-  if (step === 2 && !isFull()) {
+  if (step === 1 && !isFull()) {
     const left = capacity() - totalCookies();
     return left === 1 ? "Es hät no Platz für ein Cookie. Welle söll’s sii?" : `Es hät no Platz für ${left} Cookies. Söll ich mische?`;
   }
-  if (step === 3 && !state.pickupDate && !state.otherDay) return "Wähl zerscht en Tag im Kalender.";
+  if (step === 2 && !state.pickupDate && !state.otherDay) return "Wähl zerscht en Tag im Kalender.";
   return "";
 }
 function goStep(step) {
-  if (step > 1 && !state.size) step = 1;
   if (step === state.step) { render(); return; }
   const forward = step > state.step;
   state.step = step;
@@ -1808,6 +1454,12 @@ function goStep(step) {
   const from = wide ? $("bstellig").getBoundingClientRect().top - 12 : document.querySelector(".scene-card").getBoundingClientRect().bottom + 4;
   if (from < header - 2 || $("bstellig").getBoundingClientRect().top + 420 > innerHeight) scrollBy({ top: from - header, behavior: calm() || from < header ? "instant" : "smooth" });
 }
+STEPS.forEach(([name], i) => {
+  const li = document.createElement("li");
+  li.innerHTML = `<button type="button">${name}</button>`;
+  li.firstChild.addEventListener("click", () => goStep(i));
+  document.querySelector(".progress").appendChild(li);
+});
 $("step-back").addEventListener("click", () => goStep(state.step - 1));
 $("step-next").addEventListener("click", () => {
   nudge = missing(state.step);
@@ -1819,14 +1471,14 @@ COOKIE_SIZES.forEach((g) => {
   const b = document.createElement("button");
   b.type = "button"; b.className = "choice"; b.dataset.cookieSize = g.id;
   b.innerHTML = `<span class="pic" style="--size:${0.4 + 0.6 * Math.sqrt(g.gram / COOKIE_SIZES[0].gram)}">${art("lotus")}</span>
-    <span><strong>${g.name}</strong><small>${g.gram} g</small></span><span class="price">${chf(g.price)}</span>`;
+    <strong>${g.name}</strong><small>${g.gram} g</small><span class="price">${chf(g.price)}</span>`;
   b.addEventListener("click", () => { state.cookieSize = g.id; sizePicked = true; trimOverflow(); render(); });
   $("cookie-size-chips").appendChild(b);
 });
 Object.keys(SIZES).forEach((key) => {
   const b = document.createElement("button");
   b.type = "button"; b.className = "choice"; b.dataset.count = key;
-  b.innerHTML = `<span class="pic num"></span><span><strong>Cookies</strong><small></small></span><span class="price"></span>`;
+  b.innerHTML = `<span class="pic num"></span><span class="price"></span><small></small>`;
   b.addEventListener("click", () => selectSize(key));
   $("size-buttons").appendChild(b);
 });
@@ -1875,37 +1527,10 @@ $("sortiment-allergy").textContent = ALLERGY_FULL;
 $("faq-allergy").textContent =
   ALLERGY_FULL + " Was suscht no drin isch, staht bi jedere Sorte – das chunt vo de zuegchaufte Guetzli und de Schoggi.";
 
-/* Sortiment: Sorte atippe für Beschriibig, Variante und Allergene. */
-const sortenGrid = document.getElementById("sorten-grid");
-const detail = document.getElementById("flavour-detail");
-const smallMenu = matchMedia("(max-width: 34rem)");
-function placeDetail() {
-  const selected = sortenGrid.querySelector('[aria-expanded="true"]');
-  if (smallMenu.matches && selected) selected.parentElement.appendChild(detail);
-  else sortenGrid.after(detail);
-}
-smallMenu.addEventListener("change", placeDetail);
-COOKIES.forEach(c => {
-  const item = document.createElement("li");
-  item.className = "sorte-card";
-  item.innerHTML = `<button aria-expanded="false" aria-controls="flavour-detail">${art(c.id)}
-    <span>${c.name}<i aria-hidden="true">+</i></span></button>`;
-  const button = item.querySelector("button");
-  button.addEventListener("click", () => {
-    const expand = button.getAttribute("aria-expanded") !== "true";
-    sortenGrid.querySelectorAll("button").forEach(b => b.setAttribute("aria-expanded", String(expand && button === b)));
-    detail.hidden = !expand;
-    if (!expand) return;
-    detail.innerHTML = `<div><h3>${c.name}</h3>${c.note}
-      ${c.plainOnly ? "" : "Au mit Soft Melt Chärn (+ CHF 0.50)."}
-      <small>Au drin: ${c.allergens.join(", ")}${c.allergenFrom ? " – " + c.allergenFrom : ""}. ${c.mayContain ? "Cha " + c.mayContain + " enthalte." : ""}</small>
-      </div><a href="#cafe">Zum Café →</a>`;
-    placeDetail();
-    detail.scrollIntoView({block: "nearest"});
-  });
-  sortenGrid.appendChild(item);
-});
-
+/* Sorte: alles sichtbar, nüt zum Ufchlappe */
+$("sorten-grid").innerHTML = COOKIES.map((c) => `<li>${art(c.id)}<div><h3>${c.name}</h3><p>${c.note}</p>
+  <small>Mit ${c.allergens.join(", ")}${c.allergenFrom ? " " + c.allergenFrom : ""}.${c.mayContain ? ` Cha ${c.mayContain} enthalte.` : ""}</small></div></li>`).join("") +
+  `<li class="soon" id="coming-soon"></li>`;
 
 /* Schritt 4: drü Wuche ab Mäntig, z'früehi Täg sind gsperrt */
 const LEAD_DAYS = 2;   // mindeschtens so vill Täg im Vorus bstelle
@@ -1997,19 +1622,19 @@ function removeCookie(k) {
 function storeBag() {
   if (!state.size || !totalCookies()) return;
   state.savedBoxes.push({ size: state.size, items: { ...state.items }, price: boxPrice(), cookieSize: state.cookieSize, melt: state.melt });
-  state.size = null; state.items = {}; boxPeek = false; lastCookie = null;
+  state.size = "S"; state.items = {}; boxPeek = false; lastCookie = null;
 }
 function editSavedBox(i) {
   const [b] = state.savedBoxes.splice(i, 1);
   storeBag();   // die aktuell Tüte nöd verlüüre
   Object.assign(state, { size: b.size, items: { ...b.items }, cookieSize: b.cookieSize, melt: b.melt });
-  goStep(2);
+  goStep(1);
 }
 $("add-box-btn").addEventListener("click", () => { storeBag(); goStep(0); });
 $("summary-list").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.edit === "now") goStep(2);
+  if (b.dataset.edit === "now") goStep(1);
   else if (b.dataset.edit) editSavedBox(Number(b.dataset.edit));
   else { state.savedBoxes.splice(Number(b.dataset.drop), 1); render(); }
 });
@@ -2021,13 +1646,12 @@ function onScene(selector, action) {
     el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); action(el); } });
   });
 }
-onScene("#g-shelf .scene-hot", (el) => { selectSize(el.dataset.size); goStep(1); });
+onScene("#g-shelf .scene-hot", (el) => { selectSize(el.dataset.size); goStep(0); });
 onScene("#vitrine-cookies .scene-hot", (el) => {
-  if (!state.size) { goStep(1); nudge = missing(1); render(); return; }
-  goStep(2);
+  goStep(1);
   addCookie(el.dataset.cookie);
 });
-onScene("#g-menu-board .scene-hot", (el) => { goStep(3); changeCoffee(el.dataset.coffee, 1); });
+onScene("#g-menu-board .scene-hot", (el) => { goStep(2); changeCoffee(el.dataset.coffee, 1); });
 
 /* --- Mail ------------------------------------------------------------------- */
 let orderBody = "";
@@ -2062,9 +1686,12 @@ function render() {
     (state.gift && allBags.length ? GIFT_PRICE : 0);
 
   document.querySelectorAll(".step").forEach((el) => { el.hidden = Number(el.dataset.step) !== state.step; });
-  $("step-title").textContent = STEPS[state.step];
-  $("step-count").textContent = `Schritt ${state.step + 1} vo ${STEPS.length}`;
-  document.querySelectorAll(".progress i").forEach((el, i) => el.classList.toggle("done", i <= state.step));
+  $("step-title").textContent = STEPS[state.step][1];
+  document.querySelectorAll(".progress button").forEach((b, i) => {
+    b.classList.toggle("done", i < state.step);
+    if (i === state.step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    b.disabled = i > state.step && STEPS.slice(0, i).some((_, k) => missing(k));
+  });
 
   document.querySelectorAll("[data-cookie-size]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cookieSize === state.cookieSize)));
   document.querySelectorAll("[data-count]").forEach((b) => {
@@ -2110,12 +1737,12 @@ function render() {
   $("sent-help").hidden = !sent;
   $("order-total").textContent = total ? chf(total) : "";
   $("step-back").hidden = state.step === 0;
-  $("step-next").hidden = state.step === 4;
-  $("order-btn").hidden = state.step !== 4;
+  $("step-next").hidden = state.step === 3;
+  $("order-btn").hidden = state.step !== 3;
   $("step-next").setAttribute("aria-disabled", String(Boolean(missing(state.step))));
 
   const count = allBags.reduce((n, b) => n + totalCookies(b.items), 0) + totalCoffees();
-  $("bag-label").textContent = count ? `Dini Tüte (${count})` : "Tüte baue";
+  $("bag-label").textContent = count ? `Dini Tüte (${count})` : "Bstelle";
   document.querySelector(".bag-link").hash = count ? "bstellig" : "cafe";
 
   orderBody = "Hoi BuhuBakery!\n\nIch hätt gärn:\n" + allBags.map((b, i) => {
@@ -2148,67 +1775,34 @@ function renderSummary(bags, coffees) {
 }
 
 /* --- Buhu: bliibt a de Siite und hilft bim Uswähle ------------------------- */
-const BUHU = { x: 700, y: 294, bubble: 540 };
+const BUHU = { x: 700, y: 294 };
 $("buhu-figure").setAttribute("transform", `translate(${BUHU.x} ${BUHU.y})`);
-// Wo s'Liecht häre zeigt: [x, y, Breiti, Höchi] im 1200 × 660-Bild
-const GLOW = [null, [1041, 262, 190, 95], [414, 515, 440, 100], null, [964, 535, 160, 130]];
-let shownTitle = "";
 function updateBuhu() {
   const left = capacity() - totalCookies(), g = cookieSizeOf(state.cookieSize);
-  let title, tip, mix = false;
+  let tip, mix = false;
   if (state.step === 0) {
-    title = state.savedBoxes.length ? "No e Tüte!" : "Hoi, schön bisch da!";
-    tip = sizePicked ? `${g.name}: ${g.note}` : "Ich bi de Buhu und hilf der bim Uswähle. Wie gross sölled dini Cookies sii?";
+    tip = sizePicked ? `${g.name}: ${g.note}` : state.savedBoxes.length ? "No e Tüte, sehr gern!" : "Hoi, ich bi de Buhu. Wie gross und wie vill dörfed’s sii?";
   } else if (state.step === 1) {
-    title = "Wie vill dörfed’s sii?";
-    tip = state.size ? `${capOf(state.size)} Cookies, gueti Wahl! Tipp uf «Wiiter», denn fülled mer d’Tüte.` : "Je meh Cookies i de Tüte, deschto günstiger wird jede einzelni.";
-  } else if (state.step === 2) {
-    title = left === 0 ? "D’Tüte isch voll!" : totalCookies() ? (left === 1 ? "No ein Cookie!" : `No ${left} Cookies!`) : "Was dörf’s sii?";
     const c = COOKIES.find((x) => x.id === lastCookie);
-    tip = left === 0 ? "Mmh, das gseht guet us! Jetzt no de Abholtag." : c ? c.tip : "Tipp uf dini Lieblingssorte. Weisch nöd weli?";
+    tip = left === 0 ? "D’Tüte isch voll. Mmh, das gseht guet us!" : c ? `${c.tip} No ${left}!` : `Wähl ${left} Cookies. Weisch nöd weli?`;
     mix = left > 0;
-  } else if (state.step === 3) {
-    title = "Wänn chunsch verbii?";
+  } else if (state.step === 2) {
     tip = state.otherDay ? "Kei Problem. Schriib mer s’Datum im nächschte Schritt."
-      : !state.pickupDate ? "Zwei Täg bruch ich zum Bache. A de Täg mit ☕ gits au Kafi zum Mitnäh."
-      : isCoffeeDay() ? `${formatPickupDate(state.pickupDate)}, da gits au Kafi! Wettsch eine?` : `${formatPickupDate(state.pickupDate)} isch notiert.`;
+      : !state.pickupDate ? "Zwei Täg bruch ich zum Bache. Bi ☕ gits au Kafi."
+      : isCoffeeDay() ? `${formatPickupDate(state.pickupDate)}: da gits au Kafi. Wettsch eine?` : `${formatPickupDate(state.pickupDate)} isch notiert.`;
   } else {
-    title = sent ? "Merci vielmal!" : "Alles parat!";
-    tip = sent ? "Schick d’Mail no ab, denn mäld ich mi mit de Bstätigung." : "Lueg nomal drüber und schick mer d’Aafrag per Mail. Zahlt wird erscht nach de Bstätigung.";
+    tip = sent ? "Merci! Schick d’Mail no ab, denn mäld ich mi." : "Alles parat! Zahle tuesch erscht nach de Bstätigung.";
   }
   if (nudge) tip = nudge;
   const hint = $("buhu-hint");
-  if (hint.dataset.tip !== tip + mix) {
-    hint.dataset.tip = tip + mix;
-    hint.textContent = tip;
-    if (mix) {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "quiet"; b.textContent = "Buhu, misch du!";
-      b.addEventListener("click", buhuMix);
-      hint.appendChild(b);
-    }
-  }
-  if (title !== shownTitle) {
-    shownTitle = title;
-    const bubble = $("buhu-scene-bubble"), w = Math.max(230, title.length * 19 + 50);
-    bubble.setAttribute("transform", `translate(${BUHU.bubble - BUHU.x} -196)`);
-    bubble.innerHTML = `<rect x="${-w / 2}" width="${w}" height="74" rx="26" fill="#fff8e9"/>
-      <path d="M74 71 q9 15 39 21 q-7 -8 -9 -21" fill="#fff8e9"/><text y="51" class="speech-title">${title}</text>`;
-    if (!calm()) bubble.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
-  }
-  $("buhu-mixing").classList.toggle("hidden", state.step !== 4);
-  $("buhu-dipper").classList.toggle("stirring", state.step === 4);
-
-  const glow = $("step-glow"), spot = GLOW[state.step], where = String(spot);
-  if (glow.dataset.where !== where) {
-    glow.dataset.where = where;
-    glow.classList.remove("on");
-    glow.style.display = spot ? "" : "none";
-    if (spot) {
-      ["cx", "cy", "rx", "ry"].forEach((a, i) => glow.setAttribute(a, spot[i]));
-      glow.getBoundingClientRect();
-      glow.classList.add("on");
-    }
+  if (hint.dataset.tip === tip + mix) return;
+  hint.dataset.tip = tip + mix;
+  hint.textContent = tip;
+  if (mix) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "quiet"; b.textContent = "Buhu, misch du!";
+    b.addEventListener("click", buhuMix);
+    hint.appendChild(b);
   }
 }
 
@@ -2375,52 +1969,6 @@ const adminPanel = {
 
 adminPanel.init();
 
-/* --- Sortiment und Über mich: erscht uf Chlick us de Navigation ------------
-   Si stönd standardmässig zue, dass me sofort bim Café isch. De Link obe
-   macht si uf, de Chnopf rächts obe wieder zue. */
-const FOLDABLE = ["sortiment", "ueber-mich"];
-function openFold(id, scroll = true) {
-  const sec = document.getElementById(id);
-  if (!sec) return;
-  sec.hidden = false;
-  document.querySelector(`.site-nav a[href="#${id}"]`).setAttribute("aria-expanded", "true");
-  if (scroll) requestAnimationFrame(() => sec.scrollIntoView({ behavior: "instant", block: "start" }));
-}
-function closeFold(id) {
-  const sec = document.getElementById(id);
-  if (!sec) return;
-  sec.hidden = true;
-  document.querySelector(`.site-nav a[href="#${id}"]`).setAttribute("aria-expanded", "false");
-  document.getElementById("cafe").scrollIntoView({ behavior: "instant", block: "start" });
-}
-FOLDABLE.forEach((id) => {
-  const sec = document.getElementById(id);
-  if (!sec) return;
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "fold-close";
-  btn.textContent = "Zuemache ✕";
-  btn.addEventListener("click", () => closeFold(id));
-  sec.querySelector(".wrap").appendChild(btn);
-  const link = document.querySelector(`.site-nav a[href="#${id}"]`);
-  link.setAttribute("aria-expanded", "false");
-  link.setAttribute("aria-controls", id);
-  document.querySelectorAll(`a[href="#${id}"]`).forEach((a) =>
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      // Nomal drufklickt wenn's scho offe isch heisst: wieder zue
-      if (!sec.hidden && Math.abs(sec.getBoundingClientRect().top - document.querySelector(".site-header").offsetHeight) < 24) { closeFold(id); return; }
-      openFold(id);
-    }));
-});
-// Wär mit eme Link direkt uf d'Sektion chunt, söll si natürli offe sii
-function revealHash() {
-  const id = location.hash.slice(1);
-  if (FOLDABLE.includes(id)) openFold(id);
-}
-window.addEventListener("hashchange", revealHash);
-revealHash();
-
 render();
 renderThemeDecor();
 renderComingSoon();
@@ -2532,9 +2080,9 @@ function startEntrance() {
     room.style.transform = `translate3d(${sx - 349*rx}px,${sy - 257*ry}px,0) scale(${rx},${ry})`;
     if (p > .66) cafe.style.setProperty("--arrival-shift", -offset + "px");
     else cafe.style.removeProperty("--arrival-shift");
+    // Text chunnt erscht, wenn de Tresen a sim Platz isch. Sosch lit er drüber.
+    cafe.style.setProperty("--arrival-text", ease(p,.87,.95));
     scene.style.transform = `translate3d(${sx}px,${sy}px,0) scale(${sw/1200},${sh/660})`;
-    scene.style.borderRadius = `${19*settle*1200/sw}px ${19*settle*1200/sw}px 0 0`;
-    scene.style.setProperty("--greeting", ease(p, .53, .66));
     scene.style.setProperty("--lettering", portrait ? ease(p,.84,.95) : ease(p,.58,.72));
     paper.style.opacity = 1 - ease(p, .72, .88);
     copy.style.opacity = 1 - ease(p,.01,.13);
@@ -2637,17 +2185,6 @@ document.getElementById("motion-toggle").addEventListener("click", (e) => {
   e.currentTarget.setAttribute("aria-pressed", String(still));
   e.currentTarget.textContent = still ? "Bewegige wieder aa" : "Bewegige aahalte";
 });
-
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const appear = new IntersectionObserver(entries => {
-    entries.filter(entry => entry.isIntersecting).forEach(({target}, i) => {
-      target.style.setProperty("--delay", (i * 65) + "ms");
-      target.classList.add("present");
-      appear.unobserve(target);
-    });
-  });
-  document.querySelectorAll(".sorte-card, .about-photo, .pickup-title").forEach(el => appear.observe(el));
-}
 
 // Globale Daten vom Server hole (falls Supabase iigrichtet) und Site aktualisiere
 loadRemoteState().then((ok) => {

@@ -1,45 +1,31 @@
-/* Gestaltung für d'Zuesatz-Siite (cookies-bestellen, dessert-zuerich).
-   Farbe und Schrifte gliich wie i de index.html. */
-@font-face { font-family: Fraunces; src: url("assets/fonts/fraunces.woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: Fraunces; src: url("assets/fonts/fraunces-italic.woff2"); font-style: italic; font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "DM Sans"; src: url("assets/fonts/dm-sans.woff2"); font-weight: 100 1000; font-display: swap; }
-:root {
-  --ground: #fbf7ee; --raised: #fffcf6; --ink: #372719; --ink-soft: #645547;
-  --accent: #a44b21; --line: #e6d8c4;
-  --font-display: Fraunces, Georgia, serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --ground: #211b18; --raised: #302620; --ink: #fcf2e3; --ink-soft: #d9d6d2;
-    --accent: #ffab83; --line: #534438;
-  }
-}
+/* Gestaltung für d'Zuesatz-Siite (cookies-bestellen, dessert-zuerich). Gliich wie i de index.html. */
+@font-face { font-family: Inter; src: url("assets/fonts/inter.woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: light; --ground: #fff; --ink: #111; --ink-soft: #565656; --accent: #d5121e; --line: #d4d4d0; --font: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 1.03rem/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
-.wrap { max-width: 74rem; margin: 0 auto; padding-inline: clamp(1.15rem, 5vw, 4rem); }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 590; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
-h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); font-weight: 550; margin: 0 0 1.1rem; }
-h1 em, .brand em { color: var(--accent); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 1.03rem/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 88rem; margin: 0 auto; padding-inline: clamp(1.15rem, 4vw, 4rem); }
+h1, h2, h3 { font-family: var(--font); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); font-weight: 700; margin: 0 0 1.1rem; }
+em { font-style: normal; }
+h1 em { color: var(--accent); }
 h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 3.6rem 0 0.9rem; }
 h3 { font-size: 1.25rem; margin: 0 0 0.35rem; }
 p { max-width: 42rem; margin: 0 0 1rem; }
 a { color: var(--accent); }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 0.3rem; }
-header { border-bottom: 1px solid var(--line); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+header { border-bottom: 3px solid var(--ink); }
 header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-block: 0.9rem; }
-.brand { display: flex; align-items: center; gap: 0.65rem; font: 660 1.75rem/1 var(--font-display); letter-spacing: -.065em; color: var(--ink); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 0.65rem; font: 750 1.35rem/1 var(--font); letter-spacing: -.04em; color: var(--ink); text-decoration: none; }
 nav { display: flex; flex-wrap: wrap; gap: 0 1.6rem; font-weight: 500; }
 nav a { padding-block: 0.6rem; color: var(--ink); text-decoration: none; }
 nav a:hover, nav a[aria-current] { color: var(--accent); }
 nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; }
 main { padding-block: clamp(2rem, 5vw, 4rem) 4.5rem; }
 .kopf { display: grid; gap: 2rem; align-items: center; }
-.kopf img { width: 100%; height: auto; border-radius: 1.2rem; }
+.kopf img { width: 100%; height: auto; }
 @media (min-width: 52rem) { .kopf { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 .lead { font-size: 1.15rem; color: var(--ink-soft); }
-.btn { display: inline-block; margin-top: 0.6rem; padding: 0.8rem 1.5rem; border-radius: 2rem; font-weight: 700; text-decoration: none; }
+.btn { display: inline-block; margin-top: 0.6rem; padding: 0.8rem 1.5rem; font-weight: 700; text-decoration: none; }
 .btn-primary { background: var(--accent); color: var(--ground); }
 .karten { list-style: none; margin: 1.8rem 0; padding: 0; display: grid; gap: 2.4rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); }
 .karten li { margin: 0; }
@@ -52,7 +38,7 @@ th, td { text-align: left; padding: 0.7rem 0.8rem 0.7rem 0; border-bottom: 1px s
 td:not(:first-child), th:not(:first-child) { text-align: right; padding-right: 0; padding-left: 0.8rem; }
 ol { max-width: 42rem; padding-left: 1.3rem; }
 li { margin-bottom: 0.4rem; }
-footer { background: #33261e; color: #e0cbb9; padding-block: 2rem; font-size: 0.92rem; }
-footer a { color: #ffcf9d; }
-footer strong { color: #fff2dd; }
+footer { background: #111; color: #fff; padding-block: 2rem; font-size: 0.92rem; }
+footer a { color: #fff; }
+footer strong { color: #fff; }
 footer p { margin: 0 0 0.4rem; }

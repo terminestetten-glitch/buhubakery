@@ -8,7 +8,15 @@
 - Immer schnell eine visuelle Vorschau bereitstellen (Artifact-Tool).
 - **Diese Datei aktuell halten**, wenn sich Entscheidungen ändern.
 
-## Vereinfachung (Marc, 23.12.2026) – gilt vor allem, was weiter unten steht
+## Schweizer Stil (Marc, 23.12.2026) – gilt vor allem, was weiter unten steht
+
+- **Swiss Style:** weiss, schwarz, ein Rot (`--accent` #d5121e). Eine Schrift (Inter, lokal). Linksbündig, festes Raster, schwarze Linien, eckige Kanten. Keine Verläufe, Schatten, Pillen, Kursivschrift oder schräge Bilder. Die Wärme kommt nur aus den Aquarellen. Kein Dunkelmodus mehr.
+- **Bestellen in 4 Schritten:** 0 Tüte (Grösse + Anzahl, vorgewählt Mocke und 4) → 1 Sorte → 2 Abhole (+ Kaffee) → 3 Schicke. Die Schrittnamen oben sind anklickbar. Kommt ein Schritt dazu oder weg: `STEPS`, `missing`, `data-step`, `updateBuhu` und die `onScene`-Klicks nachziehen.
+- **Übliche Seite:** Sorte, Abhole, Über mich und Fröge stehen offen untereinander, nichts klappt mehr auf. «Bald neu» steht bei den Sorten.
+- Buhu spricht nur noch in `.guide`, nicht mehr doppelt in der Szene.
+- `seiten.css` hat denselben Stil. Farben und Schrift immer an beiden Orten ändern.
+
+## Vereinfachung (Marc, 23.12.2026) – gilt weiterhin, ausser die Schrittzahl oben
 
 - **Die Seite öffnet vor dem Laden.** `.approach` ist der erste Bildschirm (Titel + «Chumm ine»). Scrollen führt durch die Tür ins Café. «Chumm ine» läuft in 2.6 s hinein (`walkIn`), alle anderen Links springen direkt.
 - **Bestellen: eine Frage aufs Mal**, 5 Schritte (`state.step`, `goStep`, `missing`): Grösse → Anzahl → Sorten → Abholtag (+ Kaffee an Kaffee-Tagen) → Kontrolle. «Wiiter» geht erst, wenn der Schritt fertig ist; sonst sagt Buhu, was fehlt. Kein Akkordeon, keine fixe Leiste, kein Zoom mehr.
