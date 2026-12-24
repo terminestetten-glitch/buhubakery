@@ -21,3 +21,9 @@ Gewählt am 23.12.2026: dieselbe Datenbank wie die Buchhaltung (`buhubakery-admi
 6. Laura öffnet `buhubakery.ch/admin`, meldet sich einmal mit dem Passwort an und tippt auf «Passkey iirichte».
 
 Passkeys sind bei Supabase noch als experimentell markiert. Die Anmeldung mit Passwort bleibt darum als Ausweg.
+
+## Rezepte im Admin
+
+`rezepte.sql` legt die Tabelle `shop_recipes` an. Einmal nach `shop.sql` im SQL Editor ausführen.
+Nur wer in `shop_admins` steht, kann die Rezepte lesen oder ändern. Soll noch jemand hinein: Konto wie in
+Schritt 2 anlegen und wie in Schritt 3 freischalten. Diese Person sieht dann den ganzen Admin.

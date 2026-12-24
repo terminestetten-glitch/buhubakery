@@ -222,6 +222,165 @@ async function addPasskey() {
 }
 document.querySelector("[data-add-passkey]").addEventListener("click", addPasskey);
 
+/* --- Rezept --- */
+/* D'Rezept stönd nur i de Datebank, nie da im Code: s'Repo und d'Siite sind öffentlich. */
+const UNITS = ["g", "kg", "ml", "dl", "TL", "EL", "Stk", "Prise"];
+const UNIT_WORDS = { gramm: "g", gr: "g", kilo: "kg", milliliter: "ml", deziliter: "dl", kl: "TL", teelöffel: "TL", kaffeelöffel: "TL", esslöffel: "EL", stück: "Stk", stk: "Stk", prisen: "Prise", prise: "Prise", tl: "TL", el: "EL", g: "g", kg: "kg", ml: "ml", dl: "dl" };
+const PARTS = { "¼": 0.25, "⅓": 1 / 3, "½": 0.5, "⅔": 2 / 3, "¾": 0.75 };
+const NUM = "\\d[\\d.,'’]*(?:\\s*/\\s*\\d+|\\s+\\d+\\s*/\\s*\\d+)?\\s*[¼⅓½⅔¾]?|[¼⅓½⅔¾]";
+let recipes = null, recipe = null, wanted = null, wantedText = "";
+
+/* "250", "1'000", "1,5", "1/2", "1 1/2" oder "1½". Läär git null, Unläsbars git NaN. */
+function readNumber(text) {
+  let t = text.trim().replace(/['’]/g, "").replace(/,/g, "."), sum = 0;
+  if (!t) return null;
+  const part = t.slice(-1);
+  if (part in PARTS) { sum = PARTS[part]; t = t.slice(0, -1).trim(); if (!t) return sum; }
+  const m = t.match(/^(?:(\d+(?:\.\d+)?|\.\d+)|(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+))$/);
+  return m ? sum + (m[1] ? Number(m[1]) : Number(m[2] || 0) + Number(m[3]) / Number(m[4])) : NaN;
+}
+/* "250 g Mehl", "2 Eier" oder "Mehl 250 g" */
+function readLine(line) {
+  const text = line.replace(/^[\s•*–-]+/, "").trim();
+  const front = text.match(new RegExp(`^(${NUM})\\s*(.+)$`)), back = text.match(new RegExp(`^(.*?\\D)\\s*(${NUM})\\s*([a-zäöü]*)\\.?$`, "i"));
+  if (front && !/^[-–/.,\d]/.test(front[2])) {
+    const amount = readNumber(front[1]), [, word, rest] = front[2].match(/^([a-zäöü]+)\.?\s+(.+)$/i) || [];
+    const unit = word && UNIT_WORDS[word.toLowerCase()];
+    if (amount > 0) return unit ? { name: rest, amount, unit } : { name: front[2], amount, unit: "Stk" };
+  }
+  if (back && !/\d/.test(back[1]) && (back[3] ? UNIT_WORDS[back[3].toLowerCase()] : !/\s\S/.test(back[1].trim()))) {
+    const amount = readNumber(back[2]);
+    if (amount > 0) return { name: back[1].replace(/[\s:]+$/, ""), amount, unit: back[3] ? UNIT_WORDS[back[3].toLowerCase()] : "Stk" };
+  }
+  return { name: text, amount: null, unit: "g" };
+}
+const digits = (v, options) => v.toLocaleString("de-CH", options);
+/* Mängi so aazeige, wie mer si abwägt: Gramm ganz, Löffel und Eier als Bruch. */
+function niceAmount(v, unit) {
+  if (unit === "kg" && v < 1) return niceAmount(v * 1000, "g");
+  if (unit === "kg" || unit === "dl") return `${digits(v, { maximumFractionDigits: unit === "kg" ? 3 : 2 })} ${unit}`;
+  if (unit === "g" || unit === "ml") return `${digits(v, v < 1 ? { maximumSignificantDigits: 2 } : { maximumFractionDigits: v < 10 ? 1 : 0 })} ${unit}`;
+  if (v < 0.2) return `${digits(v, { maximumSignificantDigits: 1 })} ${unit}`;
+  const whole = Math.floor(v), [part, size] = [["", 0], ...Object.entries(PARTS), ["", 1]].reduce((a, b) => (Math.abs(b[1] - (v - whole)) < Math.abs(a[1] - (v - whole)) ? b : a));
+  const n = size === 1 ? whole + 1 : whole;
+  return `${Math.abs(n + (size === 1 ? 0 : size) - v) > 0.02 ? "ca. " : ""}${n || !part ? n : ""}${part} ${unit}`;
+}
+const plain = (v) => (v === null ? "" : Object.entries(PARTS).reduce((t, [sign, size]) => (Math.abs(v % 1 - size) < 0.001 ? `${Math.floor(v) || ""}${sign}` : t), String(Number(v.toFixed(3)))));
+
+async function loadRecipes() {
+  try { recipes = await daten.recipes(); } catch (e) { console.error(e); recipes = null; }
+  recipe = recipes?.[0] || null; wanted = null;
+  renderRecipes();
+}
+function renderRecipes() {
+  const box = $("recipes");
+  $("recipe-new").hidden = !recipes;
+  if (!recipes) {
+    box.replaceChildren(el("div", { className: "card empty" }, el("p", {}, "D’Rezept chönd grad nöd glade werde."), el("button", { type: "button", className: "link", onclick: loadRecipes }, "Nomal probiere")));
+    return;
+  }
+  if (!recipe) { box.replaceChildren(el("p", { className: "card empty" }, "No kei Rezept. Gib dis erschte ii, denn rächnet d’Siite d’Mängene für jedi Aazahl us.")); return; }
+  const r = recipe, amounts = [], quick = [1, 2, 3, 4].map((n) => el("button", { type: "button", onclick: () => set(r.makes * n) }, String(r.makes * n)));
+  const field = el("input", { className: "field", id: "wanted", type: "text", inputMode: "numeric", autocomplete: "off", maxLength: 4, oninput: () => { wantedText = field.value; show(); }, onfocus: () => field.select() });
+  const step = (by) => el("button", { type: "button", className: "round", "aria-label": by > 0 ? "Eine meh" : "Eine weniger", onclick: () => set(Math.min(9999, Math.max(1, (wanted || 0) + by))) }, icon(by > 0 ? "plus" : "minus", 20));
+  const set = (n) => { field.value = wantedText = String(n); show(); };
+  const show = () => {
+    wanted = /^\d+$/.test(wantedText.trim()) && Number(wantedText) > 0 ? Number(wantedText) : null;
+    if (wanted === null && wantedText.trim()) field.setAttribute("aria-invalid", "true"); else field.removeAttribute("aria-invalid");
+    quick.forEach((b, i) => b.setAttribute("aria-pressed", String(wanted === r.makes * (i + 1))));
+    amounts.forEach(([node, z]) => { node.textContent = z.amount === null ? "" : wanted ? niceAmount(z.amount * wanted / r.makes, z.unit) : "–"; });
+  };
+  const rows = list(r.ingredients).map((z) => { const node = el("b", { className: "tnum" }); amounts.push([node, z]); return el("li", {}, el("span", {}, z.name), node); });
+  box.replaceChildren(
+    recipes.length > 1 ? el("div", { className: "picks", role: "group", "aria-label": "Weles Rezept?" }, ...recipes.map((x) => el("button", { type: "button", className: "btn small-btn", "aria-pressed": String(x === r), onclick: () => { recipe = x; renderRecipes(); } }, x.name))) : "",
+    el("div", { className: "recipe" },
+      el("div", { className: "card" },
+        el("div", { className: "head" }, el("h2", { className: "t-2" }, r.name), el("button", { type: "button", className: "link", onclick: () => editRecipe(r) }, "Ändere")),
+        el("ul", { className: "amounts", "aria-live": "polite" }, ...rows)),
+      el("div", { className: "side" },
+        el("div", { className: "card" }, el("label", { className: "t-3", htmlFor: "wanted" }, "Wie vill Cookies?"),
+          el("div", { className: "count" }, step(-1), field, step(1)),
+          el("div", { className: "seg", role: "group", "aria-label": "Schnäll wähle" }, ...quick),
+          el("p", { className: "small" }, `S’Rezept isch für ${r.makes} Cookies iiträge.`)),
+        r.note ? el("div", { className: "card" }, el("h3", { className: "t-3" }, "Zuebereitig"), el("p", { className: "how" }, r.note)) : null)));
+  set(wanted || r.makes);
+}
+function editRecipe(r) {
+  const name = el("input", { className: "field", id: "r-name", maxLength: 80, autocomplete: "off", value: r?.name || "" });
+  const makes = el("input", { className: "field", id: "r-makes", type: "text", inputMode: "numeric", maxLength: 4, autocomplete: "off", value: r ? String(r.makes) : "" });
+  const note = el("textarea", { className: "field", id: "r-note", rows: 5, maxLength: 5000, value: r?.note || "" });
+  const rows = el("div", { className: "zuetate" }), msg = el("p", { className: "msg bad", role: "alert" });
+  const isEmpty = (row) => !row.name.value.trim() && !row.amount.value.trim();
+  let all = [];
+  const add = (z = { name: "", amount: null, unit: "g" }, before = null) => {
+    const row = { name: el("input", { className: "field", "aria-label": "Zuetat", placeholder: "Zuetat", maxLength: 120, autocomplete: "off", value: z.name }),
+      amount: el("input", { className: "field", "aria-label": "Mängi", placeholder: "Mängi", inputMode: "decimal", maxLength: 12, autocomplete: "off", value: plain(z.amount) }),
+      unit: el("select", { className: "field", "aria-label": "Eiheit" }, ...UNITS.map((u) => el("option", { value: u }, u))) };
+    row.unit.value = z.unit;
+    row.node = el("div", { className: "zuetat" }, row.name, row.amount, row.unit, el("button", { type: "button", className: "round plain", "aria-label": "Zuetat entferne", onclick: () => { all = all.filter((x) => x !== row); row.node.remove(); more(); } }, icon("x", 20)));
+    row.node.addEventListener("input", more);
+    row.name.addEventListener("paste", (e) => {
+      const lines = e.clipboardData.getData("text").split(/\r?\n/).filter((l) => l.trim());
+      if (lines.length < 2) return;
+      e.preventDefault();
+      lines.forEach((l) => add(readLine(l), row));
+      if (isEmpty(row)) { all = all.filter((x) => x !== row); row.node.remove(); }
+      more();
+    });
+    if (before) { all.splice(all.indexOf(before), 0, row); before.node.before(row.node); } else { all.push(row); rows.append(row.node); }
+  };
+  const more = () => { if (!all.length || !isEmpty(all[all.length - 1])) add(); };   // z'underscht isch immer e lääri Ziile
+  list(r?.ingredients).forEach((z) => add(z)); more();
+  const close = () => { $("recipe-new").hidden = false; renderRecipes(); window.scrollTo(0, 0); };
+  const submit = async (e) => {
+    e.preventDefault();
+    const used = all.filter((row) => !isEmpty(row)), bad = [], m = Number(makes.value.trim());
+    if (!name.value.trim()) bad.push(name);
+    if (!/^\d+$/.test(makes.value.trim()) || m < 1 || m > 1000) bad.push(makes);
+    const ingredients = used.map((row) => {
+      const z = { name: row.name.value.trim(), amount: readNumber(row.amount.value), unit: row.unit.value };
+      if (!z.name || (z.amount === null && /^\d/.test(z.name))) bad.push(z.name ? row.amount : row.name);   // "250 g Mehl" als Name würd nie umgrächnet
+      if (z.amount !== null && !(z.amount > 0 && Number.isFinite(z.amount))) bad.push(row.amount);
+      return z;
+    });
+    if (!used.length) bad.push(all[0].name);
+    form.querySelectorAll("[aria-invalid]").forEach((n) => n.removeAttribute("aria-invalid"));
+    bad.forEach((n) => n.setAttribute("aria-invalid", "true"));
+    msg.textContent = bad.length ? "Lueg d’rote Fälder nomal aa." : "";
+    if (bad.length) { bad[0].focus(); return; }
+    saveButton.disabled = true;
+    const ok = await run(async () => {
+      const saved = await daten.saveRecipe(r?.id, { name: name.value.trim(), makes: m, ingredients, note: note.value.trim() });
+      recipes = r ? recipes.map((x) => (x === r ? saved : x)) : [...recipes, saved];
+      recipe = saved; wanted = null;
+    }, "Gspeicheret");
+    saveButton.disabled = false;
+    if (ok) close();
+  };
+  const saveButton = el("button", { className: "btn main" }, "Spichere");
+  const form = el("form", { className: "card recipe-form", noValidate: true, onsubmit: submit },
+    el("h2", { className: "t-2" }, r ? "Rezept ändere" : "Neus Rezept"),
+    el("div", { className: "two" }, el("label", {}, el("b", {}, "Name"), name), el("label", {}, el("b", {}, "Für wie vill Cookies?"), makes)),
+    el("div", {}, el("b", {}, "Zuetate"), el("p", { className: "meta" }, "Du chasch au e ganzi Lischte is Fäld «Zuetat» iifüege, pro Ziile eini."), rows),
+    el("label", {}, el("b", {}, "Zuebereitig"), note), msg,
+    el("div", { className: "acts" }, el("button", { type: "button", className: "btn", onclick: close }, "Abbräche"), saveButton),
+    r ? sure("Rezept lösche", "Für immer lösche?", async () => {
+      if (await run(() => daten.deleteRecipe(r.id), "Glöscht")) { recipes = recipes.filter((x) => x !== r); recipe = recipes[0] || null; wanted = null; close(); }
+    }) : null);
+  form.addEventListener("input", (e) => { e.target.removeAttribute("aria-invalid"); msg.textContent = ""; });
+  form.addEventListener("keydown", (e) => {   // Enter springt is nächschte Fäld statt halbfertig z'spichere
+    if (e.key !== "Enter" || e.isComposing || !e.target.matches("input")) return;
+    e.preventDefault();
+    const fields = [...form.querySelectorAll(".field")];
+    fields[fields.indexOf(e.target) + 1]?.focus();
+  });
+  $("recipe-new").hidden = true;
+  $("recipes").replaceChildren(form);
+  window.scrollTo(0, 0);
+  if (!r) name.focus();
+}
+$("recipe-new").addEventListener("click", () => editRecipe(null));
+
 /* --- Rahme --- */
 function tab(name) {
   document.querySelectorAll("[data-tab]").forEach((b) => { if (b.dataset.tab === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
@@ -245,7 +404,7 @@ async function start() {
   month = toDate(today()); picked = today();
   $("login").hidden = true; $("app").hidden = false;
   tab("orders"); renderOrders(); renderCalendar(); renderSettings();
-  loadKeys();
+  loadKeys(); loadRecipes();
   // Neui Bstellige vo sälber hole. Nöd grad denn, wenn öppis aatippt isch.
   setInterval(async () => {
     if (document.hidden || $("orders").contains(document.activeElement)) return;

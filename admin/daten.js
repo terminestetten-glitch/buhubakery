@@ -28,5 +28,8 @@ const daten = (() => {
     deleteOrder: (id) => changed(db.from("shop_orders").delete().eq("id", id).select()),
     settings: async () => (await ok(db.from("shop_settings").select("data").eq("id", 1).single())).data,
     saveSettings: (data) => changed(db.from("shop_settings").update({ data, updated_at: new Date().toISOString() }).eq("id", 1).select()),
+    recipes: () => ok(db.from("shop_recipes").select("*").order("id")),
+    saveRecipe: (id, data) => changed(id ? db.from("shop_recipes").update({ ...data, updated_at: new Date().toISOString() }).eq("id", id).select() : db.from("shop_recipes").insert(data).select()),
+    deleteRecipe: (id) => changed(db.from("shop_recipes").delete().eq("id", id).select()),
   };
 })();

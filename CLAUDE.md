@@ -145,3 +145,8 @@ kein Schweizerdeutsch". Alles ist auf **Züridütsch** vereinheitlicht. Beim Sch
 - **Bestellung:** Name und Kontakt sind Pflicht. «Abschicke» speichert zuerst (`placeOrder`), dann öffnet sich die Mail. Die Mail bleibt, weil Laura sonst nichts von einer neuen Bestellung merkt, und als Ausweg, wenn die Datenbank nicht antwortet. Für Laura sind die Angaben immer auf Züridütsch.
 - Texte aus Bestellungen immer als reinen Text einsetzen (`el()`), nie mit `innerHTML`.
 - Die Einstellungen kann jeder lesen: keine Adresse und keine TWINT-Nummer hineinschreiben.
+
+## Rezeptrechner im Admin (Marc, 24.12.2026)
+- Bereich «Rezept» in `/admin/`: Rezepte mit Anzahl Cookies eintragen, danach rechnet die Seite die Mengen für jede Anzahl um.
+- **Kundinnen dürfen die Rezepte nie sehen.** Sie stehen nur in der Tabelle `shop_recipes` (`datenbank/rezepte.sql`), lesbar nur für `shop_admins`. **Nie ein echtes Rezept in den Code, in diese Datei oder in einen Pull Request schreiben:** Repo und Website sind öffentlich.
+- Gerundet wird nur bei der Anzeige: Gramm ganz (unter 10 g auf 0.1), Löffel und Stück als Bruch, mit «ca.», wenn es nicht genau aufgeht.
