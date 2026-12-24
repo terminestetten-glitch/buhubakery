@@ -1,42 +1,36 @@
-/* Gestaltung für d'Zuesatz-Siite (cookies-bestellen, dessert-zuerich). Gliich wie i de index.html. */
-@font-face { font-family: Inter; src: url("assets/fonts/inter.woff2"); font-weight: 100 900; font-display: swap; }
-:root { color-scheme: light; --ground: #fff; --ink: #111; --ink-soft: #565656; --accent: #111; --honey: #ffb71b; --line: #d4d4d0; --font: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 1.03rem/1.6 var(--font); -webkit-font-smoothing: antialiased; }
-.wrap { max-width: 88rem; margin: 0 auto; padding-inline: clamp(1.15rem, 4vw, 4rem); }
-h1, h2, h3 { font-family: var(--font); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
-h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); font-weight: 700; margin: 0 0 1.1rem; }
-em { font-style: normal; }
-h1 em { background: linear-gradient(transparent 62%, var(--honey) 62% 92%, transparent 92%); }
-h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 3.6rem 0 0.9rem; }
-h3 { font-size: 1.25rem; margin: 0 0 0.35rem; }
-p { max-width: 42rem; margin: 0 0 1rem; }
-a { color: var(--accent); }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-header { border-bottom: 3px solid var(--ink); }
-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-block: 0.9rem; }
-.brand { display: flex; align-items: center; gap: 0.65rem; font: 750 1.35rem/1 var(--font); letter-spacing: -.04em; color: var(--ink); text-decoration: none; }
-nav { display: flex; flex-wrap: wrap; gap: 0 1.6rem; font-weight: 500; }
-nav a { padding-block: 0.6rem; color: var(--ink); text-decoration: none; }
-nav a:hover, nav a[aria-current] { color: var(--accent); }
-nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; }
-main { padding-block: clamp(2rem, 5vw, 4rem) 4.5rem; }
-.lead { font-size: 1.15rem; color: var(--ink-soft); }
-.btn { display: inline-block; margin-top: 0.6rem; padding: 0.8rem 1.5rem; font-weight: 700; text-decoration: none; }
-.btn-primary { background: var(--honey); color: var(--ink); }
-.btn-primary:hover { background: var(--ink); color: #fff; }
-.karten { list-style: none; margin: 1.8rem 0; padding: 0; display: grid; gap: 2.4rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); }
-.karten li { margin: 0; }
-.karten img { display: block; width: 10.5rem; height: auto; margin: 0 0 0.9rem -0.4rem; }
-.karten p { margin: 0 0 0.35rem; }
-.klein { color: var(--ink-soft); font-size: 0.92rem; }
-.tabelle { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; max-width: 42rem; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 0.7rem 0.8rem 0.7rem 0; border-bottom: 1px solid var(--line); }
-td:not(:first-child), th:not(:first-child) { text-align: right; padding-right: 0; padding-left: 0.8rem; }
-ol { max-width: 42rem; padding-left: 1.3rem; }
-li { margin-bottom: 0.4rem; }
-footer { background: #111; color: #fff; padding-block: 2rem; font-size: 0.92rem; }
-footer a { color: #fff; }
-footer strong { color: #fff; }
-footer p { margin: 0 0 0.4rem; }
+/* Gestaltung für die Zusatzseiten (cookies-bestellen, dessert-zuerich). Farben, Schrift und Knöpfe stehen in design.css. */
+.nav .btn { margin-left: 4px; }
+.wrap { width: min(1200px, 100% - 64px); margin-inline: auto; }
+main { padding: 130px 0 72px; }
+main > p, main > ol { max-width: 42rem; }
+main > p { margin-top: 12px; }
+.tabelle + p { margin-top: 24px; }
+main > .btn { margin-top: 24px; }
+main h1 { max-width: 13em; }
+main h2 { margin-top: 64px; }
+main a:not(.btn), footer a { color: var(--link); font-weight: 700; }
+.karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 34px 26px; margin-top: 30px; }
+.karten img { width: 190px; height: auto; margin: 0 0 12px -8px; }
+.karten p { margin-top: 6px; }
+.tabelle { max-width: 42rem; margin-top: 18px; padding: 6px 20px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 13px 0 13px 14px; text-align: right; }
+:is(th, td):first-child { padding-left: 0; text-align: left; font-weight: 700; }
+tr + tr, tbody { border-top: 1px solid var(--line); }
+main > ol { margin-top: 14px; padding-left: 1.3em; list-style: decimal; }
+main > ol li { margin-bottom: 8px; padding-left: 4px; }
+main > ol li::marker { font-weight: 800; }
+footer { padding: 32px 0 40px; background: var(--honey); }
+footer a { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 40px); }
+  .nav { position: static; translate: none; flex-wrap: wrap; justify-content: space-between; margin: 10px auto 0; padding: 4px 8px 4px 12px; }
+  .nav nav { order: 3; width: 100%; justify-content: space-between; }
+  .nav nav a { padding: 0 8px; }
+  main { padding-top: 40px; }
+  main h2 { margin-top: 48px; font-size: 1.75rem; }
+  .karten { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .karten li { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 16px; align-content: center; }
+  .karten img { grid-row: 1 / 4; align-self: center; width: 128px; margin: 0 0 0 -8px; }
+}

@@ -1,7 +1,7 @@
 /* BuhuBakery Admin. Texte vo Chunde chömed immer als reine Text uf d'Siite (nie als HTML). */
 const $ = (id) => document.getElementById(id);
-const COOKIES = [["oreo", "Neo Cookies"], ["lotus", "Lotus (Biscoff)"], ["ovoclassic", "Ovomaltine Classic"], ["ovonoir", "Ovomaltine Noir"], ["cinnamon", "Cinnamon Dream"]];
-const DAYS = ["Sunntig", "Mäntig", "Ziischtig", "Mittwuch", "Dunnschtig", "Friitig", "Samschtig"];
+const COOKIES = [["oreo", "Neo Cookies", "neo-cookies"], ["lotus", "Lotus (Biscoff)", "lotus-biscoff-cookie"], ["ovoclassic", "Ovomaltine Classic", "ovomaltine-classic-cookie"], ["ovonoir", "Ovomaltine Noir", "ovomaltine-noir-cookie"], ["cinnamon", "Cinnamon Dream", "cinnamon-dream-cookie"]];
+const DAYS = ["Sunntig", "Mäntig", "Ziischtig", "Mittwuch", "Dunschtig", "Friitig", "Samschtig"];
 const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "Auguscht", "Septämber", "Oktober", "Novämber", "Dezämber"];
 const STATES = [["open", "Abhole"], ["coffee", "Mit Kafi"], ["closed", "Zue"]];
 const STATUS = { new: "Neu", confirmed: "Bstätigt", done: "Abgholt", cancelled: "Abgseit" };
@@ -19,6 +19,18 @@ function el(tag, props = {}, ...kids) {
   }
   n.append(...kids.filter((k) => k !== null && k !== undefined && k !== false));
   return n;
+}
+const ICONS = {
+  coffee: ["M10 2v2M14 2v2M6 2v2", "M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"],
+  x: ["M18 6 6 18M6 6l12 12"], plus: ["M5 12h14M12 5v14"], minus: ["M5 12h14"], alert: ["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 8v4M12 16h.01"],
+  mail: ["M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2", "m22 7-10 6L2 7"],
+  phone: ["M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2"],
+};
+function icon(name, size = 18) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  for (const [k, v] of Object.entries({ class: "i", width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": "true" })) svg.setAttribute(k, v);
+  for (const d of ICONS[name]) { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); svg.append(p); }
+  return svg;
 }
 const chf = (n) => "CHF\u00a0" + Number(n).toFixed(2);
 const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -53,6 +65,9 @@ function save(patch) {
 const seg = (label, options, value, pick) => el("div", { className: "seg", role: "group", "aria-label": label },
   ...options.map(([id, text]) => el("button", { type: "button", "aria-pressed": String(id === value), onclick: () => pick(id) }, text)));
 
+const toggle = (text, checked, set, pic) => el("label", { className: "tog" }, pic ? el("img", { src: `../assets/cookies/${pic}.webp`, alt: "", width: 396, height: 396 }) : null, el("b", { className: "grow" }, text),
+  el("input", { type: "checkbox", role: "switch", checked, onchange: (e) => set(e.target.checked) }), el("span", { className: "sw", "aria-hidden": "true" }));
+
 /* --- Bstellige --- */
 const count = (b) => list(b.lines).reduce((n, l) => n + (Number(l.n) || 0), 0);
 function bakeList(orders) {
@@ -65,10 +80,10 @@ function bakeList(orders) {
 }
 function contactLink(o) {
   const text = `Hoi ${o.name}, merci für dini Bstellig ${o.id} bi de BuhuBakery!`;
-  if (o.contact.includes("@")) return el("a", { className: "contact", href: `mailto:${encodeURIComponent(o.contact)}?subject=${encodeURIComponent(`Dini Bstellig ${o.id} – BuhuBakery`)}&body=${encodeURIComponent(text)}` }, o.contact);
+  if (o.contact.includes("@")) return el("a", { className: "link", href: `mailto:${encodeURIComponent(o.contact)}?subject=${encodeURIComponent(`Dini Bstellig ${o.id} – BuhuBakery`)}&body=${encodeURIComponent(text)}` }, icon("mail"), el("span", {}, o.contact));
   const digits = o.contact.replace(/[^\d+]/g, "");
-  if (digits.length < 9) return el("span", { className: "contact" }, o.contact);
-  return el("a", { className: "contact", href: "tel:" + digits }, o.contact);
+  if (digits.length < 9) return el("span", { className: "link" }, o.contact);
+  return el("a", { className: "link", href: "tel:" + digits }, icon("phone"), el("span", {}, o.contact));
 }
 async function change(o, patch, text) {
   if (!await run(() => daten.updateOrder(o.id, patch), text)) return;
@@ -81,34 +96,34 @@ async function change(o, patch, text) {
 /* Zweimal tippe statt es Fänschter: z'erscht fragt de Chnopf nah. */
 function sure(text, ask, job) {
   let armed = false;
-  return el("button", { type: "button", className: "quiet danger", onclick: (e) => {
+  return el("button", { type: "button", className: "btn", onclick: (e) => {
     if (armed) { job(); return; }
-    armed = true; e.currentTarget.textContent = ask;
+    armed = true; e.currentTarget.textContent = ask; e.currentTarget.classList.add("hot");
   } }, text);
 }
 function card(o) {
   const it = o.items, isOpen = o.status === "new" || o.status === "confirmed";
   const lines = [];
   list(it.bags).forEach((b) => {
-    lines.push(el("li", { className: "row" }, el("strong", {}, `Tüte mit ${count(b)} Cookies, ${b.size}`), el("span", {}, chf(b.price || 0))));
+    lines.push(el("li", { className: "line" }, el("b", {}, `Tüte mit ${count(b)} Cookies, ${b.size}`), el("span", { className: "tnum" }, Number(b.price || 0).toFixed(2))));
     list(b.lines).forEach((l) => lines.push(el("li", { className: "sub" }, `${l.n}× ${l.name}${l.melt ? ", Soft Melt" : ""}`)));
   });
-  list(it.extras).forEach((x) => lines.push(el("li", { className: "row" }, el("span", {}, String(x.text)), x.price ? el("span", {}, chf(x.price)) : null)));
-  const main = o.status === "new" ? el("button", { type: "button", className: "btn", onclick: () => change(o, { status: "confirmed" }, "Bstätigt") }, "Bstätige")
-    : o.status === "confirmed" ? el("button", { type: "button", className: "btn line", onclick: () => change(o, { status: "done" }, "Abgholt") }, "Isch abgholt") : null;
-  return el("article", { className: "card " + o.status },
-    el("div", { className: "row" }, el("h3", {}, o.name), el("span", { className: "tag" }, STATUS[o.status])),
+  list(it.extras).forEach((x) => lines.push(el("li", { className: "line" }, el("span", {}, String(x.text)), x.price ? el("span", { className: "tnum" }, Number(x.price).toFixed(2)) : null)));
+  const main = o.status === "new" ? el("button", { type: "button", className: "btn main", onclick: () => change(o, { status: "confirmed" }, "Bstätigt") }, "Bstätige")
+    : o.status === "confirmed" ? el("button", { type: "button", className: "btn main", onclick: () => change(o, { status: "done" }, "Abgholt") }, "Isch abgholt") : null;
+  return el("article", { className: "card order " + o.status },
+    el("div", { className: "head" }, el("h3", { className: "t-3" }, o.name), el("span", { className: "tag" }, STATUS[o.status])),
     el("div", {}, contactLink(o), el("p", { className: "small" }, `Nr. ${o.id}, bstellt am ${new Date(o.created_at).toLocaleString("de-CH", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })}${it.lang === "en" ? ", uf Änglisch" : ""}`)),
     el("ul", {}, ...lines),
     o.note ? el("p", { className: "note" }, o.note) : null,
-    el("p", { className: "row sum" }, "Total", el("span", {}, chf(o.total))),
-    el("label", { className: "switch" }, "Zahlt", el("input", { type: "checkbox", role: "switch", checked: o.paid, onchange: (e) => change(o, { paid: e.target.checked }, "Gspeicheret").then(renderOrders) })),
-    el("div", { className: "acts" }, main,
-      isOpen ? sure("Absäge", "Sicher absäge?", () => change(o, { status: "cancelled" }, "Abgseit"))
-        : el("button", { type: "button", className: "quiet", onclick: () => change(o, { status: "confirmed" }, "Wieder offe") }, "Wieder ufmache"),
-      isOpen ? null : sure("Lösche", "Für immer lösche?", async () => {
+    el("p", { className: "line sum t-4" }, "Total", el("span", { className: "tnum" }, chf(o.total))),
+    toggle("Zahlt", o.paid, (paid) => change(o, { paid }, "Gspeicheret").then(renderOrders)),
+    el("div", { className: "acts" },
+      isOpen ? sure("Absäge", "Sicher absäge?", () => change(o, { status: "cancelled" }, "Abgseit")) : null, main,
+      isOpen ? null : sure("Lösche", "Für immer?", async () => {
         if (await run(() => daten.deleteOrder(o.id), "Glöscht")) { past = past.filter((x) => x !== o); renderOrders(); }
-      })));
+      }),
+      isOpen ? null : el("button", { type: "button", className: "btn", onclick: () => change(o, { status: "confirmed" }, "Wieder offe") }, "Wieder ufmache")));
 }
 function renderOrders() {
   const fresh = open.filter((o) => o.status === "new").length;
@@ -117,19 +132,19 @@ function renderOrders() {
   document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
   const box = $("orders");
   if (view === "past") {
-    box.replaceChildren(past === null ? el("p", {}, "Lade …") : past.length ? el("div", { className: "cards" }, ...past.map(card)) : el("p", { className: "empty" }, "No nüt erledigt."));
+    box.replaceChildren(past === null ? el("p", {}, "Lade …") : past.length ? el("div", { className: "cards" }, ...past.map(card)) : el("p", { className: "card empty" }, "No nüt erledigt."));
     return;
   }
-  if (!open.length) { box.replaceChildren(el("p", { className: "empty" }, "Kei offni Bstellige. Neui erschiined da vo sälber.")); return; }
+  if (!open.length) { box.replaceChildren(el("p", { className: "card empty" }, "Kei offni Bstellige. Neui erschiined da vo sälber.")); return; }
   const groups = new Map();
   [...open].sort((a, b) => (a.pickup_date || "9").localeCompare(b.pickup_date || "9") || a.id - b.id)
     .forEach((o) => { const k = o.pickup_date || ""; groups.set(k, [...(groups.get(k) || []), o]); });
   box.replaceChildren(...[...groups].map(([k, orders]) => {
     const bake = bakeList(orders), late = k && k < today();
     return el("div", { className: "day" },
-      el("div", { className: "day-head" }, el("h2", {}, k ? nice(k) : "Datum no offe"),
-        el("span", { className: late ? "danger" : "small" }, late ? "Scho verbii" : k === today() ? "Hüt" : `${orders.length} ${orders.length === 1 ? "Bstellig" : "Bstellige"}`)),
-      bake.length ? el("div", { className: "bake" }, el("strong", {}, `Zum Bache: ${bake.reduce((n, b) => n + b[1], 0)} Cookies`), el("ul", {}, ...bake.map(([t, n]) => el("li", {}, `${n}× ${t}`)))) : null,
+      el("div", { className: "day-head" }, el("h2", { className: "t-2" }, k ? nice(k) : "Datum no offe"),
+        el("span", { className: late ? "msg bad" : "meta" }, late ? "Scho verbii" : k === today() ? "Hüt" : `${orders.length} ${orders.length === 1 ? "Bstellig" : "Bstellige"}`)),
+      bake.length ? el("div", { className: "bake" }, el("h3", { className: "t-4" }, `Zum Bache: ${bake.reduce((n, b) => n + b[1], 0)} Cookies`), el("ul", {}, ...bake.map(([t, n]) => el("li", {}, el("b", { className: "tnum" }, `${n}×`), ` ${t}`)))) : null,
       el("div", { className: "cards" }, ...orders.map(card)));
   }));
 }
@@ -144,27 +159,27 @@ function renderCalendar() {
   const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
   $("month-title").textContent = `${MONTHS[month.getMonth()]} ${month.getFullYear()}`;
   $("month-back").disabled = key(first) <= now;
-  const cells = [1, 2, 3, 4, 5, 6, 0].map((d) => el("span", { className: "dow" }, ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][d]));
+  const cells = [1, 2, 3, 4, 5, 6, 0].map((d) => el("span", { className: "small" }, ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][d]));
   for (let i = 0; i < (first.getDay() + 6) % 7; i++) cells.push(el("span"));
   for (let d = 1; d <= days; d++) {
     const k = key(new Date(month.getFullYear(), month.getMonth(), d)), st = dayState(k), n = open.filter((o) => o.pickup_date === k).length;
     cells.push(el("button", { type: "button", className: "cal-day " + st, disabled: k < now, "data-day": k, "aria-pressed": String(k === picked),
-      "aria-label": `${nice(k)}: ${STATES.find((s) => s[0] === st)[1]}${n ? `, ${n} Bstellige` : ""}`,
-      onclick: () => { picked = k; renderCalendar(); document.querySelector(`[data-day="${k}"]`).focus(); } }, String(d), n ? el("b", {}, String(n)) : null));
+      "aria-label": `${nice(k)}: ${STATES.find((s) => s[0] === st)[1]}${n ? `, ${n} ${n === 1 ? "Bstellig" : "Bstellige"}` : ""}`,
+      onclick: () => { picked = k; renderCalendar(); document.querySelector(`[data-day="${k}"]`).focus(); } }, el("b", { className: "tnum" }, String(d)), st === "coffee" ? icon("coffee", 15) : st === "closed" ? icon("x", 15) : null, n ? el("span", { className: "badge" }, String(n)) : null));
   }
   $("month").replaceChildren(...cells);
 
   const n = open.filter((o) => o.pickup_date === picked).length, st = dayState(picked);
-  $("day").replaceChildren(el("h2", {}, nice(picked)),
+  $("day").replaceChildren(el("h2", { className: "t-3" }, nice(picked)),
     seg("Was gilt a dem Tag?", STATES, st, async (id) => {
       const days = Object.fromEntries(Object.entries(settings.days).filter(([k]) => k >= today()));   // alti Täg ufruume
       if (id === settings.week[toDate(picked).getDay()]) delete days[picked]; else days[picked] = id;
       await save({ days }); renderCalendar();
     }),
-    el("p", { className: "small" }, st === "closed" ? "A dem Tag chan niemer abhole." : st === "coffee" ? "Chunde chönd Cookies abhole und Kafi bstelle." : "Chunde chönd Cookies abhole, ohni Kafi."),
-    n ? el("p", { className: st === "closed" ? "danger" : "" }, st === "closed" ? `Achtung: ${n} ${n === 1 ? "Bstellig isch" : "Bstellige sind"} scho für dä Tag. Mäld dich bi dene Chunde.` : `${n} ${n === 1 ? "Bstellig" : "Bstellige"} für dä Tag.`) : "");
+    el("p", { className: "meta" }, st === "closed" ? "A dem Tag chan niemer abhole." : st === "coffee" ? "Chunde chönd Cookies abhole und Kafi bstelle." : "Chunde chönd Cookies abhole, ohni Kafi."),
+    n ? el("p", { className: st === "closed" ? "msg bad" : "meta" }, st === "closed" && icon("alert"), st === "closed" ? `Achtung: ${n} ${n === 1 ? "Bstellig isch" : "Bstellige sind"} scho für dä Tag. Mäld dich bi dene Chunde.` : `${n} ${n === 1 ? "Bstellig" : "Bstellige"} für dä Tag.`) : "");
 
-  $("week").replaceChildren(...[1, 2, 3, 4, 5, 6, 0].map((d) => el("div", { className: "week-row" }, el("strong", {}, DAYS[d]),
+  $("week").replaceChildren(...[1, 2, 3, 4, 5, 6, 0].map((d) => el("div", { className: "row" }, el("b", { className: "grow" }, DAYS[d]),
     seg(DAYS[d], STATES, settings.week[d], async (id) => {
       const week = [...settings.week]; week[d] = id;
       await save({ week }); renderCalendar();
@@ -176,26 +191,26 @@ $("month-next").addEventListener("click", () => { month = new Date(month.getFull
 /* --- Iistellige --- */
 let keys = [];
 function renderSettings() {
-  const toggle = (text, checked, set) => el("label", { className: "switch" }, text, el("input", { type: "checkbox", role: "switch", checked, onchange: async (e) => { await set(e.target.checked); renderSettings(); } }));
-  const pausedText = el("textarea", { rows: 2, id: "paused-text", value: settings.pausedText, onchange: (e) => save({ pausedText: e.target.value.trim() }), placeholder: "z. B. Ich bin i de Ferie. Ab em 10. Januar bach ich wieder." });
-  const soon = el("textarea", { rows: 3, id: "soon", value: settings.comingSoon.join("\n"), onchange: (e) => save({ comingSoon: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean) }) });
-  const lead = (by) => async () => { await save({ leadDays: settings.leadDays + by }); renderSettings(); };
+  const store = (key) => async (value) => { await save({ [key]: value }); renderSettings(); };
+  const pausedText = el("textarea", { className: "field", rows: 2, id: "paused-text", value: settings.pausedText, onchange: (e) => save({ pausedText: e.target.value.trim() }), placeholder: "z. B. Ich bin i de Ferie. Ab em 10. Januar bach ich wieder." });
+  const soon = el("textarea", { className: "field", rows: 3, id: "soon", value: settings.comingSoon.join("\n"), onchange: (e) => save({ comingSoon: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean) }) });
+  const lead = settings.leadDays, setLead = store("leadDays"), setOut = store("soldOut");
+  const box = (title, ...kids) => el("div", { className: "card" }, el("h2", { className: "t-3" }, title), ...kids);
   $("settings").replaceChildren(
-    el("p", { className: "lead" }, "Alles wird sofort gspeicheret."),
-    el("div", { className: "set" }, el("h2", {}, "Bstellige aanäh"),
-      toggle(settings.paused ? "De Shop macht Pause" : "De Shop isch offe", !settings.paused, (on) => save({ paused: !on })),
-      settings.paused ? el("label", {}, "Was sölled d’Chunde läse?", pausedText) : null),
-    el("div", { className: "set" }, el("h2", {}, "Vorlaufziit"), el("p", { className: "lead" }, "So vill Täg im Vorus mues mer mindeschtens bstelle."),
-      el("div", { className: "step" }, el("button", { type: "button", "aria-label": "En Tag weniger", disabled: settings.leadDays <= 1, onclick: lead(-1) }, "−"),
-        el("span", {}, `${settings.leadDays} ${settings.leadDays === 1 ? "Tag" : "Täg"}`), el("button", { type: "button", "aria-label": "En Tag meh", disabled: settings.leadDays >= 14, onclick: lead(1) }, "+"))),
-    el("div", { className: "set" }, el("h2", {}, "Sorte"), el("p", { className: "lead" }, "Schalt us, was grad uusverchauft isch."),
-      el("div", {}, ...COOKIES.map(([id, name]) => toggle(name, !settings.soldOut.includes(id), (on) => save({ soldOut: on ? settings.soldOut.filter((x) => x !== id) : [...settings.soldOut, id] }))))),
-    el("div", { className: "set" }, el("h2", {}, "Bald neu"), el("label", {}, "Pro Ziile ei Sorte. Läär heisst: d’Ziile verschwindet im Shop.", soon)),
-    el("div", { className: "set" }, el("h2", {}, "Aamäldig"),
-      keys.length ? el("div", {}, ...keys.map((k) => el("div", { className: "row" }, el("span", {}, `${k.friendly_name || "Passkey"}, sit ${new Date(k.created_at).toLocaleDateString("de-CH")}`),
-        keys.length > 1 ? sure("Entferne", "Sicher entferne?", async () => { await run(() => daten.removePasskey(k.id), "Entfernt"); await loadKeys(); }) : ""))) : el("p", { className: "lead" }, "No kei Passkey iigrichtet."),
-      el("button", { type: "button", className: "btn line", onclick: addPasskey }, keys.length ? "No es Grät drzue" : "Passkey iirichte"),
-      el("button", { type: "button", className: "quiet", onclick: async () => { await daten.logout(); location.reload(); } }, "Abmälde")));
+    box("Bstellige aanäh",
+      toggle(settings.paused ? "De Shop macht Pause" : "De Shop isch offe", !settings.paused, (on) => store("paused")(!on)),
+      settings.paused ? el("label", {}, el("b", {}, "Was sölled d’Chunde läse?"), pausedText) : null,
+      el("div", { className: "row" }, el("div", { className: "grow" }, el("b", {}, "Vorlaufziit"), el("p", { className: "small" }, "So vill Täg im Vorus mues mer mindeschtens bstelle.")),
+        el("div", { className: "stepper" }, el("button", { type: "button", "aria-label": "En Tag weniger", disabled: lead <= 1, onclick: () => setLead(lead - 1) }, icon("minus", 20)),
+          el("b", { "aria-live": "polite" }, String(lead)), el("button", { type: "button", "aria-label": "En Tag meh", disabled: lead >= 14, onclick: () => setLead(lead + 1) }, icon("plus", 20))))),
+    box("Sorte", el("p", { className: "meta" }, "Schalt us, was grad uusverchauft isch."),
+      ...COOKIES.map(([id, name, pic]) => toggle(name, !settings.soldOut.includes(id), (on) => setOut(on ? settings.soldOut.filter((x) => x !== id) : [...settings.soldOut, id]), pic))),
+    box("Bald neu", el("label", {}, el("span", { className: "meta" }, "Pro Ziile ei Sorte. Läär heisst: Im Shop staht nüt."), soon)),
+    box("Aamäldig",
+      ...(keys.length ? keys.map((k) => el("div", { className: "row" }, el("span", { className: "grow" }, `${k.friendly_name || "Passkey"}, sit ${new Date(k.created_at).toLocaleDateString("de-CH")}`),
+        keys.length > 1 ? sure("Entferne", "Sicher?", async () => { await run(() => daten.removePasskey(k.id), "Entfernt"); await loadKeys(); }) : null)) : [el("p", { className: "meta" }, "No kei Passkey iigrichtet.")]),
+      el("div", { className: "acts" }, el("button", { type: "button", className: "btn", onclick: async () => { await daten.logout(); location.reload(); } }, "Abmälde"),
+        el("button", { type: "button", className: "btn", onclick: addPasskey }, keys.length ? "No es Grät" : "Passkey iirichte"))));
 }
 async function loadKeys() {
   const ok = await run(async () => { keys = (await daten.passkeys()) || []; });
@@ -213,6 +228,7 @@ function tab(name) {
   document.querySelectorAll("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== name; });
   window.scrollTo(0, 0);
 }
+window.addEventListener("scroll", () => document.body.classList.toggle("scrolled", window.scrollY > 24), { passive: true });
 document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => tab(b.dataset.tab)));
 
 function showLogin(text = "") {

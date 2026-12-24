@@ -1,0 +1,650 @@
+/* ==========================================================================
+   Buhu Bakery – Shop
+   Zoberscht staht alles, wo mer aapasse cha: Sorte, Priis, Verpackig, Kafi.
+   Ablauf: Tüte fülle (#tuete) → Chorb (#chorb) → Abhole (#abhole) → Merci (#merci).
+   ========================================================================== */
+const EMAIL = "bestellung@buhubakery.ch";
+
+/* Kaländer, uusverchaufti Sorte, Pause und «Bald neu» chömed us de Datebank vo de Laura (/admin/, Adrässe: shop-daten.js).
+   Gaht d'Verbindig nöd, gälted die Wärt da, und d'Bstellig chunt nur per Mail. */
+let shop = { week: ["coffee", "open", "open", "open", "open", "open", "open"], days: {}, leadDays: 2, paused: false, pausedText: "", soldOut: [], comingSoon: ["Toblerone Brownie"] };
+
+/* Cookie-Grössine. De Priis vo re Tüte isch Aazahl × Priis, minus Rabatt. */
+const COOKIE_SIZES = [
+  { id: "buhu",   name: "Mocke",     gram: 64, price: 5,   note: "de Chlassiker, en rächte Brocke i de Hand.", en: ["Big one", "the classic, a proper handful."] },
+  { id: "halb",   name: "Zwei Biss", gram: 25, price: 2,   note: "grad rächt für zwüschedure.", en: ["Two bites", "just right in between."] },
+  { id: "bienli", name: "Ein Biss",  gram: 15, price: 1.5, note: "verschwindet i eim Biss, und i jedi Tüte chunt eine meh.", en: ["One bite", "gone in one bite, and every bag gets one extra."] },
+];
+const MINI_SIZE = "bienli";   // da passt i jedi Tüte ein Cookie meh
+const BAG_SIZES = [{ n: 4, discount: 0.05 }, { n: 6, discount: 0.08 }, { n: 12, discount: 0.12 }];
+const MELT_PRICE = 0.5;       // Soft Melt pro Cookie, nöd rabattiert
+const WRAP_PRICE = 0.5;       // jede Cookie einzeln schön verpackt, pro Cookie
+const MAX_BAGS = 30;          // meh nimmt d'Datebank nöd aa
+
+/* Verpackig vo de ganze Bstellig. De Ufpriis hanget vo de Aazahl Cookies ab. */
+const PACKAGING = [
+  { id: "kraft", label: "Papiertüte",       en: "Paper bag",        price: () => 0 },
+  { id: "nice",  label: "Schöni Verpackig", en: "Pretty packaging", price: (n) => (n >= 30 ? 2.5 : n > 9 ? 1 : 0.5) },
+  { id: "gift",  label: "Gschänk-Box",      en: "Gift box",         price: () => 2.5 },
+];
+const COFFEES = [
+  { id: "cappuccino", name: "Cappuccino",   price: 4.8 },
+  { id: "espresso",   name: "Espresso",     price: 3.5 },
+  { id: "creme",      name: "Kaffee Crème", price: 4 },
+];
+
+/* Allergene: `allergens` isch s'Bsundrige pro Sorte. Gluten, Eier und Milch hend alli, das staht i ALLERGY.
+   D'interni id heisst us historische Gründ no "oreo", s'Produkt sind Neo-Guetzli. */
+const COOKIES = [
+  { id: "oreo", slug: "neo", pic: "neo-cookies", name: "Neo Cookies", short: "Neo", note: "Dunkle Schoggi-Cookie mit wiisser Schoggi-Drizzle & halbem Neo-Guetzli.", allergens: ["Soja"], from: "us de Neo-Guetzli",
+    en: { note: "Dark chocolate cookie with white chocolate drizzle & half a Neo biscuit.", from: "from the Neo biscuits" } },
+  { id: "lotus", slug: "lotus", pic: "lotus-biscoff-cookie", name: "Lotus (Biscoff)", short: "Lotus", note: "Goldige Cookie mit wiisse Schoggi-Stückli, Milchschoggi-Drizzle & Biscoff-Guetzli.", allergens: ["Soja"], from: "us de Guetzli und de Schoggi", mayContain: "Nüss (i de wiisse Schoggi)",
+    en: { note: "Golden cookie with white chocolate chunks, milk chocolate drizzle & a Biscoff biscuit.", from: "from the biscuits and the chocolate", may: "nuts (in the white chocolate)" } },
+  { id: "ovoclassic", slug: "ovomaltine-classic", pic: "ovomaltine-classic-cookie", name: "Ovomaltine Classic", short: "Ovo Classic", note: "Milchschoggi-Cookie mit Ovi-Stück & Fleur de Sel.", allergens: ["Haselnuss", "Gerstemalz", "Soja"], from: "us de Ovomaltine-Schoggi",
+    en: { note: "Milk chocolate cookie with a piece of Ovomaltine chocolate & fleur de sel.", from: "from the Ovomaltine chocolate" } },
+  { id: "ovonoir", slug: "ovomaltine-noir", pic: "ovomaltine-noir-cookie", name: "Ovomaltine Noir", short: "Ovo Noir", note: "Dunkle Schoggi-Cookie mit Ovi-Stück & wiisser Drizzle.", allergens: ["Haselnuss", "Gerstemalz", "Soja"], from: "us de Ovomaltine-Schoggi",
+    en: { note: "Dark chocolate cookie with a piece of Ovomaltine chocolate & white drizzle.", from: "from the Ovomaltine chocolate" } },
+  { id: "cinnamon", slug: "cinnamon-dream", pic: "cinnamon-dream-cookie", name: "Cinnamon Dream", short: "Cinnamon", note: "Zimt-Cookie mit Zimt-Swirl & Pekannuss.", allergens: ["Pekannuss"], plainOnly: true,
+    en: { note: "Cinnamon cookie with a cinnamon swirl & pecan." } },
+];
+const ALLERGEN_EN = { Soja: "soy", Haselnuss: "hazelnut", Gerstemalz: "barley malt", Pekannuss: "pecan" };
+const ALLERGY = () => t("Alli Cookies enthalted Gluten, Eier und Milch. Bache wird i re Privatchuchi, wo au Nüss verarbeitet werded. Bi ere schwere Allergie schriib mer bitte churz vorher.",
+  "All cookies contain gluten, eggs and milk. They are baked in a private kitchen where nuts are also processed. If you have a severe allergy, please write to me first.");
+
+/* --- Sprach -------------------------------------------------------------------
+   Züridütsch isch de Standard. Im HTML staht s'Änglische im data-en, da im Skript: t("Züridütsch", "English"). */
+let lang = "gsw";
+try { if (localStorage.getItem("buhu_lang") === "en") lang = "en"; } catch { /* egal */ }
+const t = (gsw, en) => (lang === "en" ? en : gsw);
+
+/* --- Chliini Hälfer ------------------------------------------------------------ */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt()};`);
+const chf = (n) => "CHF " + n.toFixed(2);
+const round05 = (v) => Math.round(v * 20) / 20;
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cookieOf = (id) => COOKIES.find((c) => c.id === id);
+const sizeOf = (id) => COOKIE_SIZES.find((g) => g.id === id);
+const sizeName = (id) => t(sizeOf(id).name, sizeOf(id).en[0]);
+const photo = (id, extra = "") => `<img src="assets/cookies/${cookieOf(id).pic}.webp" alt="" width="396" height="396" ${extra}>`;
+const ICONS = {
+  basket: '<path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>', check: '<path d="M20 6 9 17l-5-5"/>',
+  plus: '<path d="M5 12h14M12 5v14"/>', minus: '<path d="M5 12h14"/>', left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+  trash: '<path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"/>',
+  coffee: '<path d="M10 2v2M14 2v2M6 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>',
+  alert: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>', moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  cookie: '<path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01"/>',
+};
+const icon = (name, size = 20) => `<svg class="i" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+
+/* Zeichnet en Teil neu, ohni dass Fokus, Iigab oder laufendi Bewegig verlore gönd. */
+function morph(a, b) {
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName || (a.dataset?.key ?? "") !== (b.dataset?.key ?? "")) { a.replaceWith(b); return; }
+  if (a.nodeType !== 1) { if (a.data !== b.data) a.data = b.data; return; }
+  for (const { name } of [...a.attributes]) if (!b.hasAttribute(name)) a.removeAttribute(name);
+  for (const { name, value } of b.attributes) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+  if (a.nodeName === "TEXTAREA" || a.nodeName === "INPUT") {
+    const value = a.nodeName === "INPUT" ? b.getAttribute("value") ?? "" : b.value;
+    if (a !== document.activeElement && a.value !== value) a.value = value;
+    return;
+  }
+  morphKids(a, b);
+}
+function morphKids(a, b) {
+  const next = [...b.childNodes], keyed = new Map([...a.children].filter((c) => c.dataset.key).map((c) => [c.dataset.key, c]));
+  next.forEach((y, i) => {
+    const x = a.childNodes[i], k = y.dataset?.key;
+    if (k && keyed.has(k)) { const same = keyed.get(k); if (same !== x) a.insertBefore(same, x ?? null); morph(same, y); }
+    else if (!x) a.append(y);
+    else if (x.dataset?.key && x.dataset.key !== k) a.insertBefore(y, x);
+    else morph(x, y);
+  });
+  while (a.childNodes.length > next.length) a.lastChild.remove();
+}
+function draw(el, html) {
+  const tpl = document.createElement("template");
+  tpl.innerHTML = html;
+  morphKids(el, tpl.content);
+}
+let toastTimer;
+function toast(text, label, undo) {
+  clearTimeout(toastTimer);
+  document.querySelector(".toast")?.remove();
+  const box = document.createElement("div");
+  box.className = "toast"; box.setAttribute("role", "status");
+  document.body.append(box);
+  box.append(text);
+  if (undo) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label;
+    b.addEventListener("click", () => { box.remove(); undo(); render(); });
+    box.append(b);
+  }
+  toastTimer = setTimeout(() => box.remove(), undo || text.length > 40 ? 6000 : 2800);
+}
+
+/* --- Datum --------------------------------------------------------------------- */
+const WEEKDAYS = () => t(["Sunntig", "Mäntig", "Ziischtig", "Mittwuch", "Dunschtig", "Friitig", "Samschtig"], ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]);
+const SHORT_DAYS = () => t(["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
+const MONTHS = () => t(["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "Auguscht", "Septämber", "Oktober", "Novämber", "Dezämber"], ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]);
+// De Kalendertag muess au churz nach Mitternacht und i jedere Ziitzone stimme.
+const dateKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const toDate = (key) => new Date(key + "T00:00:00");
+function dayFromToday(n) {
+  const [y, m, d] = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-").map(Number);
+  return new Date(y, m - 1, d + n);
+}
+const niceDate = (key) => { const d = toDate(key); return `${WEEKDAYS()[d.getDay()]}, ${d.getDate()}${t(".", "")} ${MONTHS()[d.getMonth()]}`; };
+const mailDate = (key) => { const d = toDate(key); return `${SHORT_DAYS()[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`; };
+/* Was gilt a dem Tag: "open", "coffee" oder "closed" */
+const dayState = (key) => shop.days[key] ?? shop.week[toDate(key).getDay()];
+const isCoffeeDay = (key = state.day) => Boolean(key) && dayState(key) === "coffee";
+const canPickUp = (key) => key >= dateKey(dayFromToday(shop.leadDays)) && dayState(key) !== "closed";
+const soldOut = (id) => shop.soldOut.includes(id);
+const allSoldOut = () => COOKIES.every((c) => soldOut(c.id));
+const leadText = () => t(shop.leadDays === 1 ? "1 Tag" : `${shop.leadDays} Täg`, shop.leadDays === 1 ? "1 day" : `${shop.leadDays} days`);
+
+/* --- Zuestand -------------------------------------------------------------------
+   En Tüte: { size, cookieSize, melt, items: [{ u, id }], auto, q, u }. `auto`: d'Tüte wachst mit, bis öpper d'Aazahl sälber wählt. */
+let uid = Date.now();
+const freshBag = (cookieSize = "buhu") => ({ size: 4, cookieSize, melt: false, items: [], auto: true });
+const freshOrder = () => ({ bag: freshBag(), cart: [], edit: null, held: null, pack: "kraft", wrap: false, coffees: {}, ownCup: false, day: null, later: false });
+const state = { ...freshOrder(), name: "", contact: "", note: "", errors: {}, last: null, sending: false, sizeTip: false };
+const KEPT = Object.keys(freshOrder());   // überläbt s'Neulade vo de Siite, ohni Name und Kontakt
+try { Object.assign(state, JSON.parse(sessionStorage.getItem("buhu_order"))); } catch { /* egal */ }
+function keep() {
+  try { sessionStorage.setItem("buhu_order", JSON.stringify(Object.fromEntries(KEPT.map((k) => [k, state[k]])))); } catch { /* egal */ }
+}
+
+const extra = (cookieSize) => (cookieSize === MINI_SIZE ? 1 : 0);
+const capOf = (bag) => bag.size + extra(bag.cookieSize);
+const maxOf = (bag) => BAG_SIZES.at(-1).n + extra(bag.cookieSize);
+const isFull = (bag) => bag.items.length >= capOf(bag);
+const countOf = (bag, id) => bag.items.filter((i) => i.id === id).length;
+const isMelt = (bag, id) => bag.melt && !cookieOf(id).plainOnly;
+const bagLines = (bag) => COOKIES.map((c) => ({ c, n: countOf(bag, c.id) })).filter((l) => l.n);
+const discountOf = (n) => BAG_SIZES.find((z) => z.n === n).discount;
+/* Rabatt gilt uf d'Cookies, nöd uf de Soft-Melt-Uufpriis. */
+const cookiePrice = (n, bag, size = bag.size) => round05(n * sizeOf(bag.cookieSize).price * (1 - discountOf(size)));
+const bagPrice = (bag) => cookiePrice(bag.items.length, bag) + bag.items.filter((i) => isMelt(bag, i.id)).length * MELT_PRICE;
+const fullPrice = (bag, n) => cookiePrice(n + extra(bag.cookieSize), bag, n);
+const hasSoldOut = (bag) => bag.items.some((i) => soldOut(i.id));
+const bagsInCart = () => state.cart.reduce((n, b) => n + b.q, 0);
+function sums() {
+  const cookies = state.cart.reduce((n, b) => n + b.items.length * b.q, 0);
+  const pack = PACKAGING.find((p) => p.id === state.pack), packPrice = cookies ? pack.price(cookies) : 0;
+  const wrapPrice = state.wrap ? cookies * WRAP_PRICE : 0;
+  const coffees = COFFEES.filter((k) => state.coffees[k.id]).map((k) => ({ ...k, n: state.coffees[k.id], sum: k.price * state.coffees[k.id] }));
+  const total = state.cart.reduce((n, b) => n + bagPrice(b) * b.q, 0) + packPrice + wrapPrice + coffees.reduce((n, k) => n + k.sum, 0);
+  return { cookies, pack, packPrice, wrapPrice, coffees, total };
+}
+
+/* --- Tüte fülle ------------------------------------------------------------------ */
+let parked = [];    // was i de chlinere Tüte kei Platz het, chunt zrugg, wenn si wieder grösser wird
+let bonus = null;   // de Extra-Cookie bi «Ein Biss», wo de Buhu drzue gleit het
+const newItem = (id) => ({ u: ++uid, id });
+/* Die chlinscht Tüte, wo alles ine passt. Vo sälber wird nur e Tüte chliner, wo au vo sälber gwachse isch. */
+function fitSize(bag) {
+  const n = bag.items.length;
+  if (bag.auto || n > capOf(bag)) bag.size = (BAG_SIZES.find((z) => z.n + extra(bag.cookieSize) >= n) || BAG_SIZES.at(-1)).n;
+}
+function trim(bag) { while (bag.items.length > capOf(bag)) parked.push(bag.items.pop().id); }
+function unpark(bag) { while (parked.length && !isFull(bag)) bag.items.push(newItem(parked.pop())); }
+/* De Buhu füllt uf: immer die Sorte, wo's am wenigschte drvo hät. */
+function fillUp(bag) {
+  parked = [];
+  const there = COOKIES.filter((c) => !soldOut(c.id));
+  let last = null;
+  while (there.length && !isFull(bag)) {
+    last = newItem(there.reduce((a, b) => (countOf(bag, b.id) < countOf(bag, a.id) ? b : a)).id);
+    bag.items.push(last);
+  }
+  return last;
+}
+function addCookie(id) {
+  if (state.bag.items.length >= maxOf(state.bag) || soldOut(id)) return;
+  parked = []; state.sizeTip = false;
+  state.bag.items.push(newItem(id));
+  fitSize(state.bag);
+}
+function removeCookie(i) {
+  if (i < 0) return;
+  parked = []; state.sizeTip = false;
+  state.bag.items.splice(i, 1);
+  fitSize(state.bag);
+}
+function setBagSize(n) {
+  const bag = state.bag, before = bag.size, auto = bag.auto, had = bag.items.length;
+  bag.size = n; bag.auto = false; state.sizeTip = false;
+  trim(bag); unpark(bag);
+  const gone = had - bag.items.length;
+  if (gone > 0) toast(t(gone === 1 ? "1 Cookie het kei Platz meh" : `${gone} Cookies hend kei Platz meh`, gone === 1 ? "1 cookie no longer fits" : `${gone} cookies no longer fit`), t("Zrugg", "Undo"),
+    () => { bag.size = before; bag.auto = auto; unpark(bag); });
+}
+/* Anderi Cookie-Grössi: e volli Tüte bliibt voll. «Ein Biss» het ein Platz meh, bim Zruggwächsle gaht genau dä Cookie wieder use. */
+function setCookieSize(id) {
+  const bag = state.bag, was = isFull(bag);
+  bag.cookieSize = id; state.sizeTip = true;
+  unpark(bag);
+  if (was && !isFull(bag)) bonus = fillUp(bag);
+  else if (bag.items.length > capOf(bag)) {
+    const i = bag.items.findIndex((x) => x.u === bonus?.u);
+    if (i >= 0) bag.items.splice(i, 1);
+    trim(bag);
+    bonus = null;
+  }
+}
+/* Goht mer us ere Tüte use, wo grad gänderet wird: isch si voll, gilt d'Änderig, susch bliibt die alt. */
+function leaveEdit() {
+  if (state.edit === null) return;
+  const old = state.cart[state.edit];
+  if (old && isFull(state.bag)) state.cart[state.edit] = { ...state.bag, q: old.q, u: old.u };
+  state.edit = null; state.bag = state.held || freshBag(); state.held = null;
+  parked = []; bonus = null;
+}
+function bagToCart() {
+  if (bagsInCart() >= MAX_BAGS) { toast(t(`Meh als ${MAX_BAGS} Tüte? Schriib mer a ${EMAIL}`, `More than ${MAX_BAGS} bags? Write to ${EMAIL}`)); return false; }
+  state.cart.push({ ...state.bag, q: 1, u: ++uid });
+  state.bag = freshBag(state.bag.cookieSize);
+  parked = []; bonus = null;
+  return true;
+}
+
+/* --- Bstellig als Date und als Mail ------------------------------------------------- */
+/* Für d'Laura immer Züridütsch, egal weli Sprach d'Chundin gwählt het. */
+function orderData(s) {
+  return { lang,
+    bags: state.cart.flatMap((b) => Array(b.q).fill({ size: sizeOf(b.cookieSize).name, price: bagPrice(b), lines: bagLines(b).map(({ c, n }) => ({ name: c.name, melt: isMelt(b, c.id), n })) })),
+    extras: [
+      ...s.coffees.map((k) => ({ text: `${k.n}× ${k.name}`, price: k.sum })),
+      ...(s.coffees.length ? [{ text: state.ownCup ? "Eigene Becher" : "Einweg-Becher" }] : []),
+      { text: s.pack.label, price: s.packPrice },
+      ...(s.wrapPrice ? [{ text: "Jede Cookie einzeln schön verpackt", price: s.wrapPrice }] : []),
+    ] };
+}
+function orderMail(s) {
+  const bags = state.cart.map((b, i) => `\n${b.q > 1 ? b.q + "× " : ""}${t("Tüte", "Bag")} ${i + 1}: ${capOf(b)} Cookies – ${chf(bagPrice(b) * b.q)}\n   ${t("Cookie-Grössi", "Cookie size")}: ${sizeName(b.cookieSize)} (${sizeOf(b.cookieSize).gram} g)\n` +
+    bagLines(b).map(({ c, n }) => `   • ${n}× ${c.name} (${isMelt(b, c.id) ? "Soft Melt" : t("eifach so", "plain")})\n`).join("")).join("");
+  const coffees = s.coffees.length ? "\n" + s.coffees.map((k) => `- ${k.n}× ${k.name}\n`).join("") + (state.ownCup ? t("- Becher: ich bring min eigene mit ♻️\n", "- Cup: I’ll bring my own ♻️\n") : t("- Becher: Einweg bitte\n", "- Cup: disposable, please\n")) : "";
+  const pack = `\n${t("Verpackig", "Packaging")}: ${t(s.pack.label, s.pack.en)}${s.packPrice ? ` (+${chf(s.packPrice)})` : ""}, ${s.wrapPrice ? t(`jede Cookie einzeln schön verpackt (+${chf(s.wrapPrice)})`, `every cookie packed beautifully (+${chf(s.wrapPrice)})`) : t("jede Cookie einzeln iipackt", "every cookie wrapped individually")}\n`;
+  const note = state.note.trim();
+  return t("Hoi BuhuBakery!\n\nIch hätt gärn:\n", "Hi BuhuBakery!\n\nI would like:\n") + bags + coffees + pack +
+    `\nTotal: ${chf(s.total)}\n\n${t("Wunschtermin für d’Abholig", "Pickup day")}: ${state.day ? mailDate(state.day) : t("es spöters Datum, gseh Bemerkig", "a later date, see note")}\n` +
+    (note ? `${t("Bemerkig", "Note")}: ${note}\n` : "") + `Name: ${state.name.trim()}\n${t("Kontakt", "Contact")}: ${state.contact.trim()}\n\n` + t("Merci & en Gruess!", "Thank you and best wishes!");
+}
+const mailto = (subject, body) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject + " – BuhuBakery")}&body=${encodeURIComponent(body)}`;
+const lastMail = () => mailto(state.last.id ? t(`Bstellig ${state.last.id}`, `Order ${state.last.id}`) : t("Cookie-Tüte Aafrag", "Cookie bag request"), state.last.mail);
+/* Meh als 12: kei Priis, defür e vorbereiteti Mail mit em, wo scho gwählt isch. */
+function requestMail() {
+  const b = state.bag, g = sizeOf(b.cookieSize), picked = bagLines(b).map((l) => l.c.name).join(", ");
+  return mailto(t("Aafrag für meh als 12 Cookies", "Request for more than 12 cookies"),
+    t(`Hoi BuhuBakery!\n\nIch hätt gärn meh als 12 Cookies.\n\nAazahl: \nCookie-Grössi: ${g.name} (${g.gram} g)\nSorte: ${picked}\nSoft Melt Chärn: ${b.melt ? "ja" : "nei"}\nWunschtermin für d’Abholig: \nName: \n\nMerci & en Gruess!`,
+      `Hi BuhuBakery!\n\nI would like more than 12 cookies.\n\nHow many: \nCookie size: ${g.en[0]} (${g.gram} g)\nFlavours: ${picked}\nSoft Melt centre: ${b.melt ? "yes" : "no"}\nPickup day: \nName: \n\nThank you and best wishes!`));
+}
+
+/* --- Verbindig zur Datebank ----------------------------------------------------------- */
+const DB = typeof SHOP_DB !== "undefined" && SHOP_DB.url ? SHOP_DB : null;
+const dbFetch = (path, body) => fetch(DB.url + "/rest/v1/" + path, {
+  method: body ? "POST" : "GET", headers: { apikey: DB.key, "Content-Type": "application/json" },
+  body: body && JSON.stringify(body), cache: "no-store", signal: AbortSignal.timeout(9000),
+});
+async function loadSettings() {
+  if (!DB) return;
+  try {
+    const res = await dbFetch("shop_settings?id=eq.1&select=data");
+    if (!res.ok) return;
+    shop = { ...shop, ...(await res.json())[0].data };
+  } catch { return; }
+  // Was nüm gaht, flügt use. Fertigi Tüte im Chorb bliibed und säged, was fählt.
+  if (hasSoldOut(state.bag)) { state.bag.items = state.bag.items.filter((i) => !soldOut(i.id)); fitSize(state.bag); }
+  if (state.day && !canPickUp(state.day)) state.day = null;
+  render();
+}
+/* Schickt d'Bstellig a d'Datebank. Git { id }, { refused } oder {} zrugg, wenn d'Verbindig nöd gaht. */
+async function placeOrder(order) {
+  if (!DB) return {};
+  try {
+    const res = await dbFetch("rpc/shop_place_order", order), answer = await res.json();
+    return res.ok ? { id: Number(answer) } : ["shop_paused", "bad_date", "day_closed"].includes(answer.message) ? { refused: answer.message } : {};
+  } catch { return {}; }
+}
+const pauseText = () => [t("De Shop macht grad Pause.", "The shop is taking a break right now."), shop.pausedText].filter(Boolean).join(" ");
+const pauseBox = () => (shop.paused ? `<p class="pause" role="status">${icon("moon")}<span>${esc(pauseText())}</span></p>` : "");
+async function sendOrder() {
+  if (state.sending || shop.paused) return;
+  const e = {};
+  if (!state.day && !state.later) e.day = t("Wähl zerscht en Tag im Kaländer.", "Pick a day in the calendar first.");
+  if (!state.name.trim()) e.name = t("Schriib mer no din Name.", "Please add your name.");
+  if (!/\S+@\S+\.\S+/.test(state.contact) && state.contact.replace(/\D/g, "").length < 9) e.contact = state.contact.trim() ? t("Das gseht nöd ganz fertig us. Lueg bitte nomal.", "That doesn’t look complete. Please check.") : t("Gib mer dini Handynummere oder E-Mail.", "Please give me your phone number or email.");
+  if (state.later && !state.note.trim()) e.note = t("Schriib mer no, welles Datum dir passt.", "Please tell me which date suits you.");
+  state.errors = e;
+  if (Object.keys(e).length) { render(); showError(); return; }
+
+  const s = sums(), mail = orderMail(s);
+  const request = { p_name: state.name.trim(), p_contact: state.contact.trim(), p_note: state.note.trim(), p_pickup: state.day, p_items: orderData(s), p_total: s.total };
+  state.sending = true; render();
+  const answer = await placeOrder(request);
+  state.sending = false;
+  if (answer.refused) {
+    await loadSettings();
+    if (!shop.paused) { state.day = null; state.errors = { day: t("Dä Tag gaht leider nüm. Wähl bitte en andere.", "That day is no longer possible. Please pick another one.") }; }
+    render();
+    if (!shop.paused) showError();
+    return;
+  }
+  state.last = { id: answer.id, request, mail, name: request.p_name, day: state.day, cookies: s.cookies, coffee: s.coffees.length > 0, total: s.total, bag: state.cart[0] };
+  // Erscht wenn si gspeicheret isch, wird de Chorb läär. Susch cha mer zrugg und nomal probiere.
+  if (answer.id) clearOrder();
+  go("merci");
+  location.href = lastMail();
+}
+function clearOrder() { Object.assign(state, freshOrder(), { note: "", errors: {} }); parked = []; bonus = null; }
+function showError() {
+  const first = document.querySelector("#flow .msg.bad, #flow [aria-invalid]")?.closest("label, .cal");
+  first?.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" });
+  first?.querySelector("input, textarea, button:not(:disabled)")?.focus({ preventScroll: true });
+}
+
+/* --- Bildli vo de Tüte ------------------------------------------------------------------
+   D'Cookies stönd i Reihe hinder em Papier, die hinderscht Reihe füllt sich zerscht. */
+const ROWS = { 4: [2, 2], 5: [2, 3], 6: [3, 3], 7: [3, 4], 12: [4, 4, 4], 13: [4, 5, 4] };
+const COOKIE_WIDTH = { 4: 42, 5: 38, 6: 38, 7: 34, 12: 30, 13: 27.5 };
+function spot(i, bag) {
+  const cap = capOf(bag), rows = ROWS[cap], w = COOKIE_WIDTH[cap] * (0.45 + 0.55 * Math.sqrt(sizeOf(bag.cookieSize).gram / 64));
+  let row = 0, col = i;
+  while (col >= rows[row]) col -= rows[row++];
+  const n = rows[row], front = rows.length - 1 - row, gap = n > 1 ? Math.min(w * 0.95, (90 - w) / (n - 1)) : 0, wobble = (i * 37) % 11 / 11 - 0.5;
+  return `width:${w.toFixed(1)}%;left:${(50 + (col - (n - 1) / 2) * gap - w / 2 + wobble * 2).toFixed(1)}%;top:${(34 - w * 0.56 - front * w * 0.5 + wobble * 4).toFixed(1)}%;rotate:${(wobble * 70).toFixed(0)}deg`;
+}
+const bagArt = (bag, live) => `<div class="bag"><img class="paper" src="assets/bag.webp" alt="" width="540" height="549">${bag.items.map((it, i) => {
+  const cls = `c${isMelt(bag, it.id) ? " melt" : ""}`;
+  return live ? `<button type="button" class="${cls}" data-key="c${it.u}" data-act="out" data-id="${it.u}" style="${spot(i, bag)}" aria-label="${cookieOf(it.id).name} ${t("usenäh", "– take out")}">${photo(it.id)}</button>`
+    : `<span class="${cls}" style="${spot(i, bag)}">${photo(it.id)}</span>`;
+}).join("")}<img class="paper" src="assets/bag-front.webp" alt="" width="540" height="549"><img class="sticker" src="assets/logo.png" alt="" width="720" height="720"></div>`;
+
+/* --- Teil, wo meh als eimal vorchömed ------------------------------------------------------ */
+const stepper = (n, name, act, id, max) => `<span class="stepper"><button type="button" data-act="${act}" data-id="${id}" data-by="-1"${n ? "" : " disabled"} aria-label="${name}: ${t("eine weniger", "one less")}">${icon("minus")}</button><b aria-live="polite">${n}</b><button type="button" data-act="${act}" data-id="${id}" data-by="1"${max ? " disabled" : ""} aria-label="${name}: ${t("eine meh", "one more")}">${icon("plus")}</button></span>`;
+const toggle = (on, act, title, small = "") => `<button type="button" class="tog" role="switch" aria-checked="${on}" data-act="${act}"><span class="grow"><b>${title}</b>${small ? `<span class="small">${small}</span>` : ""}</span><span class="sw" aria-hidden="true"></span></button>`;
+const meltToggle = () => toggle(state.bag.melt, "melt", t("Mit Soft Melt Chärn", "With a Soft Melt centre"), t("flüssig i de Mitti, + CHF 0.50 pro Cookie", "liquid in the middle, + CHF 0.50 per cookie"));
+const soldOutTag = () => `<span class="tag">${t("Grad uusverchauft", "Sold out right now")}</span>`;
+const payBar = (sum, small, button) => `<div class="pay"><div><p class="num tnum">${sum}</p><p class="small">${small}</p></div>${button}</div>`;
+const langButton = () => `<button type="button" class="icon-btn lang" data-act="lang" lang="${t("en", "gsw")}" aria-label="${t("In English", "Uf Schwiizerdütsch")}">${t("EN", "CH")}</button>`;
+/* Ufem Handy het de Wäg dur d'Bstellig en eigeti Chopfziile mit Zrugg. */
+const FLOW = ["bag", "cart", "order"];
+const fbar = (title) => {
+  const step = FLOW.indexOf(route.page);
+  return `<div class="fbar"><button type="button" class="round" data-act="back" aria-label="${t("Zrugg", "Back")}">${icon("left", 24)}</button><b class="t-3">${title}</b><span class="end">${langButton()}${step >= 0 ? `<span class="of">${step + 1} ${t("vo", "of")} 3</span>` : `<a class="round" href="#chorb" aria-label="${t("Chorb", "Basket")}">${icon("basket", 22)}</a>`}</span></div>`;
+};
+const way = () => `<ol class="way" aria-label="${t("Schritt", "Steps")}">${[["tuete", t("Tüte", "Bag")], ["chorb", t("Chorb", "Basket")], ["abhole", t("Abhole", "Pickup")]].map(([hash, name], i) => {
+  const at = FLOW.indexOf(route.page), inner = `<span class="num">${i < at ? icon("check", 17) : i + 1}</span>${name}`;
+  return `<li>${i === at ? `<span aria-current="step">${inner}</span>` : i < at || state.cart.length ? `<a href="#${hash}">${inner}</a>` : `<span class="off">${inner}</span>`}</li>`;
+}).join("")}</ol>`;
+
+/* --- Siite --------------------------------------------------------------------------------- */
+const PAGES = {
+  cookie() {
+    const c = cookieOf(route.id), b = state.bag, n = countOf(b, c.id);
+    return `${fbar("")}<div class="detail"><div class="pic">${photo(c.id)}</div><div class="text"><h1 class="t-1" tabindex="-1">${c.name}</h1><p class="lead">${esc(t(c.note, c.en.note))}</p>
+      <div class="picks" role="group" aria-label="${t("Grössi", "Size")}">${COOKIE_SIZES.map((g) => `<button type="button" class="pick" data-act="cookieSize" data-id="${g.id}" aria-pressed="${b.cookieSize === g.id}">${photo(c.id, `style="width:${Math.round(56 * Math.sqrt(g.gram / 64))}px"`)}<b>${sizeName(g.id)}</b><span>${g.gram} g</span><b class="tnum">${chf(g.price)}</b></button>`).join("")}</div>
+      ${c.plainOnly ? `<p class="meta">${t("Die Sorte gits nur ohni Soft Melt Chärn.", "This one only comes without a Soft Melt centre.")}</p>` : meltToggle()}
+      <div class="buy">${soldOut(c.id) ? soldOutTag() : n ? `${stepper(n, c.name, "put", c.id, b.items.length >= maxOf(b))}<a class="btn main" href="#tuete">${t("Zur Tüte", "To the bag")}${icon("right")}</a>` : `<button type="button" class="btn main" data-act="put" data-id="${c.id}" data-by="1"${b.items.length >= maxOf(b) ? " disabled" : ""}>${icon("plus")}${t("I d’Tüte", "Add to bag")}</button>`}</div>
+      <div class="allergens"><p><b>${allergens(c)}</b></p><p>${ALLERGY()}</p></div></div></div>
+      <nav class="w more" aria-label="${t("Anderi Sorte", "Other flavours")}">${COOKIES.filter((x) => x !== c).map((x) => `<a href="#sorte-${x.slug}">${photo(x.id)}<b>${x.short}</b></a>`).join("")}</nav>`;
+  },
+
+  bag() {
+    const b = state.bag, n = b.items.length, cap = capOf(b), max = n >= maxOf(b), full = isFull(b), none = allSoldOut();
+    const main = full ? `<button type="button" class="btn main" data-act="done">${state.edit !== null ? t("Fertig", "Done") : t("I de Chorb", "Add to basket")}</button>`
+      : `<button type="button" class="btn${n ? " main" : ""}" data-act="mix"${none ? " disabled" : ""}>${n ? t("Räscht mische", "Mix the rest") : t("Misch mer eini", "Mix one for me")}</button>`;
+    return `${fbar("")}<div class="w build">
+      <div class="stage"><img class="room" src="assets/cafe.webp" alt="" width="1691" height="930"><div class="says"><img src="assets/buhu-klein.webp" alt="" width="128" height="128"><p aria-live="polite">${esc(buhuSays())}</p></div>${bagArt(b, true)}</div>
+      <div class="side">${way()}<h1 class="t-2" tabindex="-1">${t("Füll dini Tüte", "Fill your bag")}</h1>${pauseBox()}
+        <section class="card"><div class="seg sizes" role="group" aria-label="${t("Aazahl Cookies", "Number of cookies")}">${BAG_SIZES.map((z) => `<button type="button" data-act="bagSize" data-id="${z.n}" aria-pressed="${b.size === z.n}"><b>${z.n + extra(b.cookieSize)}</b><small class="tnum">${chf(fullPrice(b, z.n))}</small><small>−${Math.round(z.discount * 100)}%</small></button>`).join("")}<a href="${esc(requestMail())}" data-act="more" aria-label="${t("Meh als 12 Cookies, uf Aafrag", "More than 12 cookies, on request")}"><b>12+</b><small>${t("uf Aafrag", "on request")}</small></a></div>
+          <ul class="shelf">${COOKIES.map((c) => { const k = countOf(b, c.id), out = soldOut(c.id); return `<li class="row"><button type="button" class="name" data-act="put" data-id="${c.id}" data-by="1"${max || out ? " disabled" : ""} aria-label="${t(`${c.name} i d’Tüte`, `Add ${c.name} to the bag`)}">${photo(c.id)}<b>${c.name}</b></button>${out && !k ? `<span class="tag">${t("Uusverchauft", "Sold out")}</span>` : stepper(k, c.name, "put", c.id, max || out)}</li>`; }).join("")}</ul></section>
+        <section class="card options"><div class="seg" role="group" aria-label="${t("Grössi vo de Cookies", "Cookie size")}">${COOKIE_SIZES.map((g) => `<button type="button" data-act="cookieSize" data-id="${g.id}" aria-pressed="${b.cookieSize === g.id}"><b>${sizeName(g.id)}</b><small>${g.gram} g, ${chf(g.price)}</small></button>`).join("")}</div>${meltToggle()}</section>
+        ${payBar(chf(bagPrice(b)), `${n} ${t("vo", "of")} ${cap} Cookies`, main)}</div></div>`;
+  },
+
+  cart() {
+    const b = state.bag, n = b.items.length;
+    const waiting = !n ? "" : isFull(b) ? t("Dini Tüte isch voll, aber no nöd im Chorb.", "Your bag is full, but not in the basket yet.") : t(`I dinere Tüte het’s ${n} vo ${capOf(b)} Cookies. Füll si uf, denn chunt si da ine.`, `Your bag has ${n} of ${capOf(b)} cookies. Fill it up and it goes in here.`);
+    const next = isFull(b) ? `<button type="button" class="btn main" data-act="done">${t("I de Chorb", "Add to basket")}</button>` : `<a class="btn main" href="#tuete">${n ? t("Wiiter fülle", "Keep filling") : t("Tüte fülle", "Fill a bag")}</a>`;
+    if (!state.cart.length) return `${fbar(t("Chorb", "Basket"))}<div class="w empty"><img src="assets/buhu-baker.webp" alt="" width="1254" height="1254"><h1 class="t-1" tabindex="-1">${t("De Chorb isch no läär", "Your basket is empty")}</h1><p class="lead">${waiting || t("Füll zerscht e Tüte mit dine Lieblingscookies.", "Fill a bag with your favourite cookies first.")}</p>${next}</div>`;
+    const s = sums(), bad = state.cart.some(hasSoldOut), many = bagsInCart() >= MAX_BAGS;
+    return `${fbar(t("Chorb", "Basket"))}<div class="w two"><div class="left">${way()}<h1 class="t-1" tabindex="-1">${t("Din Chorb", "Your basket")}</h1>
+      <ul class="bags">${state.cart.map((x, i) => { const out = [...new Set(x.items.filter((k) => soldOut(k.id)).map((k) => cookieOf(k.id).name))], name = `${capOf(x)} Cookies, ${sizeName(x.cookieSize)}`; return `<li class="card" data-key="b${x.u}">${bagArt(x)}<div><div class="line"><h2 class="t-3">${name}</h2><p class="t-3 tnum">${chf(bagPrice(x) * x.q)}</p></div><p class="meta">${bagLines(x).map((l) => `${l.n}× ${l.c.short}`).join(", ")}${x.items.some((k) => isMelt(x, k.id)) ? t(", mit Soft Melt", ", with Soft Melt") : ""}</p>
+        ${out.length ? `<p class="msg bad">${icon("alert", 18)}${out.join(", ")}: ${t("grad uusverchauft. Ändere d’Tüte bitte.", "sold out right now. Please change this bag.")}</p>` : ""}
+        <div class="do"><span class="stepper"><button type="button" data-act="qty" data-id="${i}" data-by="-1" aria-label="${name}: ${x.q > 1 ? t("ei Tüte weniger", "one bag less") : t("Tüte entferne", "remove bag")}">${icon(x.q > 1 ? "minus" : "trash")}</button><b aria-live="polite">${x.q}</b><button type="button" data-act="qty" data-id="${i}" data-by="1"${x.q > 8 || many ? " disabled" : ""} aria-label="${name}: ${t("ei Tüte meh", "one bag more")}">${icon("plus")}</button></span><button type="button" class="link" data-act="edit" data-id="${i}" aria-label="${t("Ändere", "Change")}: ${name}">${t("Ändere", "Change")}</button></div></div></li>`; }).join("")}</ul>
+      ${waiting ? `<div class="card waiting"><p>${waiting}</p>${next.replace("btn main", "btn small-btn")}</div>` : `<a class="btn another" href="#tuete">${icon("plus")}${t("No e Tüte", "Another bag")}</a>`}</div>
+      <div class="right"><section class="card"><h2 class="t-3">${t("Verpackig", "Packaging")}</h2><div class="picks" role="group" aria-label="${t("Verpackig", "Packaging")}">${PACKAGING.map((p) => { const more = p.price(s.cookies); return `<button type="button" class="pick pack" data-act="pack" data-id="${p.id}" aria-pressed="${state.pack === p.id}"><img src="assets/pack-${p.id}.webp" alt="" height="66"><b>${t(p.label, p.en)}</b><span>${more ? "+ " + chf(more) : t("inbegriffe", "included")}</span></button>`; }).join("")}</div>
+        ${toggle(state.wrap, "wrap", t("Jede Cookie einzeln schön verpackt", "Every cookie packed beautifully"), t("+ CHF 0.50 pro Cookie", "+ CHF 0.50 per cookie"))}</section>
+        ${payBar(chf(s.total), `${s.cookies} Cookies`, bad ? `<button type="button" class="btn main" disabled>${t("Zur Abholig", "To pickup")}</button>` : `<a class="btn main" href="#abhole">${t("Zur Abholig", "To pickup")}</a>`)}</div></div>`;
+  },
+
+  order() {
+    const s = sums(), e = state.errors;
+    const first = dayFromToday(shop.leadDays), back = (first.getDay() + 6) % 7;   // drü Wuche, ab em Mäntig
+    const bad = (k) => (e[k] ? `<span class="msg bad" id="e-${k}" role="alert">${icon("alert", 18)}${e[k]}</span>` : "");
+    const invalid = (k) => (e[k] ? ` aria-invalid="true" aria-describedby="e-${k}"` : "");
+    const tip = state.later ? t("Kei Problem. Schriib mer une dis Datum.", "No problem. Write your date below.") : state.day ? `<b>${niceDate(state.day)}</b>` : t(`${leadText()} bruch ich zum Bache. Bi ${icon("coffee", 16)} gits au Kafi.`, `I need ${leadText()} to bake. Days with ${icon("coffee", 16)} have coffee too.`);
+    const line = (text, value) => `<div><dt>${text}</dt><dd class="tnum">${value}</dd></div>`;
+    return `${fbar(t("Abhole", "Pickup"))}<form class="w two" data-form novalidate><div class="left">${way()}<h1 class="t-1" tabindex="-1">${t("Wänn chunsch verbii?", "When will you come by?")}</h1>
+      <section class="card cal"><div class="week dow" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<span>${SHORT_DAYS()[d]}</span>`).join("")}</div>${[0, 1, 2].map((w) => `<div class="week">${[0, 1, 2, 3, 4, 5, 6].map((d) => {
+        const date = dayFromToday(shop.leadDays - back + w * 7 + d), key = dateKey(date), free = canPickUp(key), coffee = free && isCoffeeDay(key);
+        return `<button type="button" data-act="day" data-id="${key}" aria-pressed="${state.day === key}" aria-label="${niceDate(key)}${coffee ? t(", mit Kafi", ", with coffee") : ""}"${free ? "" : " disabled"}><b class="tnum">${date.getDate()}${t(".", "")}</b>${coffee ? icon("coffee", 16) : `<small>${date.getDate() === 1 || (!w && !d) ? MONTHS()[date.getMonth()].slice(0, 3) : ""}</small>`}</button>`;
+      }).join("")}</div>`).join("")}
+        ${e.day ? bad("day") : `<p class="msg" aria-live="polite">${tip}</p>`}
+        ${toggle(state.later, "later", t("Es spöters Datum", "A later date"))}</section>
+      ${isCoffeeDay() ? `<section class="card coffee" data-key="coffee"><div class="head"><h2 class="t-3">${t("En Kafi drzue?", "A coffee with that?")}</h2><img src="assets/cup.webp" alt="" width="277" height="330"></div>${COFFEES.map((k) => `<div class="row"><div class="grow"><b>${k.name}</b><p class="small tnum">${chf(k.price)}</p></div>${stepper(state.coffees[k.id] || 0, k.name, "coffee", k.id, state.coffees[k.id] > 8)}</div>`).join("")}${s.coffees.length ? toggle(state.ownCup, "cup", t("Ich bring min Becher mit ♻️", "I’ll bring my own cup ♻️"), state.ownCup ? "" : t("Susch gits en Einweg-Becher.", "Otherwise you get a disposable cup.")) : ""}</section>` : ""}
+      <section class="card who" data-key="who"><h2 class="t-3">${t("Wer holt’s ab?", "Who picks it up?")}</h2>
+        <label><b>${t("Wie heissisch du?", "What’s your name?")}</b><input class="field" data-in="name" autocomplete="name" maxlength="100" value="${esc(state.name)}"${invalid("name")}>${bad("name")}</label>
+        <label><b>${t("Wie chan ich dich erreiche?", "How can I reach you?")}</b><input class="field" data-in="contact" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="150" placeholder="${t("Handynummere oder E-Mail", "Phone number or email")}" value="${esc(state.contact)}"${invalid("contact")}>${bad("contact")}</label>
+        <label><b>${state.later ? t("Welles Datum wettsch?", "Which date would you like?") : t("Wettsch mer no öppis säge?", "Anything else you’d like to tell me?")}</b><textarea class="field" data-in="note" rows="2" maxlength="1000" placeholder="${state.later ? t("Zum Biispiil: am 20. Februar", "For example: 20 February") : ""}"${invalid("note")}>${esc(state.note)}</textarea>${bad("note")}</label>
+        <p class="small">${t("Die Aagabe speicher ich nur für dini Bstellig.", "I save these only so I can handle your order.")}</p></section></div>
+      <div class="right"><section class="card sum"><h2 class="t-3">${t("Dini Bstellig", "Your order")}</h2><dl>${state.cart.map((b) => line(`${b.q > 1 ? b.q + "× " : ""}${capOf(b)} Cookies, ${sizeName(b.cookieSize)}<span class="small">${bagLines(b).map((l) => `${l.n}× ${l.c.short}`).join(", ")}${b.items.some((k) => isMelt(b, k.id)) ? ", Soft Melt" : ""}</span>`, (bagPrice(b) * b.q).toFixed(2))).join("")}${line(t(s.pack.label, s.pack.en), s.packPrice ? s.packPrice.toFixed(2) : t("inbegriffe", "included"))}${s.wrapPrice ? line(t("Jede Cookie schön verpackt", "Every cookie packed beautifully"), s.wrapPrice.toFixed(2)) : ""}${s.coffees.map((k) => line(`${k.n}× ${k.name}`, k.sum.toFixed(2))).join("")}${state.day || state.later ? line(t("Abhole", "Pickup"), state.day ? niceDate(state.day) : t("spöters Datum", "later date")) : ""}</dl><a class="link" href="#chorb">${t("Chorb ändere", "Change basket")}</a></section>${pauseBox()}
+        ${payBar(chf(s.total), t("TWINT, erscht nach de Bstätigung", "TWINT, only after confirmation"), `<button class="btn main"${state.sending || shop.paused || state.cart.some(hasSoldOut) ? " disabled" : ""}>${state.sending ? t("Wird gschickt …", "Sending …") : t("Abschicke", "Send")}</button>`)}</div></form>`;
+  },
+
+  thanks() {
+    const o = state.last, item = (i, text) => `<li>${icon(i, 22)}<span>${text}</span></li>`;
+    return `<div class="thanks"><img class="room" src="assets/entrance.webp" alt="" width="1774" height="887"><div class="in"><div class="gift"><img class="bee" src="assets/buhu-baker.webp" alt="" width="1254" height="1254">${bagArt(o.bag)}</div>
+      <section class="card"><h1 class="t-1" tabindex="-1">${t("Merci", "Thank you")}, ${esc(o.name.split(" ")[0])}!</h1><p class="lead">${o.day ? t(`Ich fröi mich uf dich am <b>${niceDate(o.day)}</b>.`, `I look forward to seeing you on <b>${niceDate(o.day)}</b>.`) : t("Ich mäld mich bi dir wägem Datum.", "I’ll write to you about the date.")}</p>
+      <ul>${item("cookie", `${o.cookies} Cookies${o.coffee ? t(" und Kafi", " and coffee") : ""}, ${chf(o.total)}`)}${o.id ? item("check", `<b>${t(`Dini Bstellig isch gspeicheret, Nummere ${o.id}.`, `Your order is saved, number ${o.id}.`)}</b>`) + item("mail", t("Schick mer bitte no d’Mail, denn gsehn ich si sofort. Ich schriib der zrugg, mit de genaue Adress und de Nummere für TWINT.", "Please also send the email, so I see it right away. I’ll write back with the exact address and the TWINT number."))
+        : item("mail", t("<b>Schick mer bitte no d’Mail ab.</b> Erscht denn chunt dini Bstellig aa. Ich schriib der zrugg, mit de genaue Adress und de Nummere für TWINT.", "<b>Please send the email now.</b> Your order only reaches me that way. I’ll write back with the exact address and the TWINT number."))}</ul>
+      <div class="pair"><button type="button" class="btn" data-act="copy">${t("Text kopiere", "Copy text")}</button><button type="button" class="btn main" data-act="mail"${state.sending ? " disabled" : ""}>${t("Mail ufmache", "Open email")}</button></div>
+      <p class="small">${t(`Kei Mail ufgange? Kopier de Text und schick en a <b>${EMAIL}</b>.`, `No email window? Copy the text and send it to <b>${EMAIL}</b>.`)}</p>
+      <button type="button" class="link" data-act="finish">${t("Fertig", "Done")}</button></section></div></div>`;
+  },
+};
+function allergens(c) {
+  return `${t("Mit", "With")} ${c.allergens.map((a) => t(a, ALLERGEN_EN[a])).join(", ")}${c.from ? " " + t(c.from, c.en.from) : ""}.${c.mayContain ? t(` Cha ${c.mayContain} enthalte.`, ` May contain ${c.en.may}.`) : ""}`;
+}
+/* De Buhu hilft bim Uswähle. */
+function buhuSays() {
+  const b = state.bag, left = capOf(b) - b.items.length, g = sizeOf(b.cookieSize);
+  if (state.sizeTip) return `${sizeName(g.id)}: ${t(g.note, g.en[1])}`;
+  if (left <= 0) return state.edit !== null ? t("Voll! So isch si wieder parat.", "Full! Ready again.") : t("D’Tüte isch voll. Mmh, das gseht guet us!", "The bag is full. Mmm, that looks good!");
+  if (allSoldOut()) return t("Grad isch alles uusverchauft.", "Everything is sold out right now.");
+  if (!b.items.length) return state.cart.length ? t("No e Tüte, sehr gern!", "Another bag, with pleasure!") : t("Hoi, ich bi de Buhu. Was söll ine?", "Hi, I’m Buhu. What goes in?");
+  return left === 1 ? t("Es hät no Platz für ein Cookie.", "There’s room for one more cookie.") : t(`Es hät no Platz für ${left} Cookies.`, `There’s room for ${left} more cookies.`);
+}
+function cookieCards() {
+  const b = state.bag, soon = shop.comingSoon.map((s) => String(s).trim()).filter(Boolean);
+  return COOKIES.map((c) => { const n = countOf(b, c.id); return `<li><a class="pic" href="#sorte-${c.slug}" aria-label="${t(`${c.name} aaluege`, `Look at ${c.name}`)}">${photo(c.id)}</a><h3 class="t-3"><a href="#sorte-${c.slug}" tabindex="-1">${c.name}</a></h3><p class="meta">${esc(t(c.note, c.en.note))}<span class="small">${allergens(c)}</span></p><div class="add">${soldOut(c.id) ? soldOutTag() : n ? stepper(n, c.name, "put", c.id, b.items.length >= maxOf(b)) : `<button type="button" class="btn small-btn" data-act="put" data-id="${c.id}" data-by="1"${b.items.length >= maxOf(b) ? " disabled" : ""} aria-label="${t(`${c.name} zur Tüte`, `Add ${c.name} to the bag`)}">${icon("plus", 18)}${t("Zur Tüte", "Add to bag")}</button>`}</div></li>`; }).join("") +
+    (soon.length ? `<li class="soon" data-key="soon"><div><p><b>${t("Bald neu", "Coming soon")}</b></p>${soon.map((s) => `<p class="t-3">${esc(s)}</p>`).join("")}</div></li>` : "");
+}
+
+/* --- Alles zeichne ---------------------------------------------------------------------------- */
+const TITLES = { home: [document.title, "BuhuBakery: handmade cookies and dessert near Zurich"], about: ["Über mich", "About"], bag: ["Dini Tüte", "Your bag"], cart: ["Din Chorb", "Your basket"], order: ["Abhole", "Pickup"], thanks: ["Merci", "Thank you"] };
+function render() {
+  if (!isCoffeeDay()) { state.coffees = {}; state.ownCup = false; }
+  const page = route.page, b = state.bag, n = b.items.length, bags = bagsInCart();
+  document.body.dataset.page = page;
+  $("home").hidden = page !== "home";
+  $("about").hidden = page !== "about";
+  $("flow").hidden = !PAGES[page];
+  $("site-footer").hidden = page === "thanks";
+  if (PAGES[page]) {
+    $("flow").className = `flow p-${page}`;
+    draw($("flow"), PAGES[page]());
+  }
+  if (page === "home") draw($("sorten"), cookieCards());
+  if (page === "about") draw(document.querySelector("[data-fbar]"), fbar(t("Über mich", "About")));
+  document.querySelectorAll("[data-pause]").forEach((el) => { el.hidden = !shop.paused; draw(el, shop.paused ? icon("moon") + `<span>${esc(pauseText())}</span>` : ""); });
+  document.querySelectorAll("[data-lead]").forEach((el) => { el.textContent = leadText(); });
+  document.querySelectorAll("[data-nav]").forEach((a) => { if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+
+  $("basket").setAttribute("aria-label", t(`Chorb, ${bags} Tüte`, `Basket, ${bags} ${bags === 1 ? "bag" : "bags"}`));
+  draw($("basket"), icon("basket", 23) + (bags ? `<b class="badge tnum">${bags}</b>` : ""));
+  $("go-bag").hidden = FLOW.includes(page) || page === "thanks";
+  $("go-bag").classList.toggle("main", page !== "cookie");
+  draw($("go-bag"), n ? `${t("Dini Tüte", "Your bag")} <span class="tnum">${n}/${capOf(b)}</span>` : t("Bstelle", "Order"));
+  $("dock").hidden = !(page === "home" && n);
+  document.body.classList.toggle("has-dock", !$("dock").hidden);
+  draw($("dock"), `<span class="minis" aria-hidden="true">${b.items.slice(-4).map((i) => photo(i.id)).join("")}</span><span class="grow"><b>${t("Dini Tüte", "Your bag")}</b><span class="small tnum">${n} ${t("vo", "of")} ${capOf(b)}, ${chf(bagPrice(b))}</span></span><span class="arrow">${icon("right", 22)}</span>`);
+  document.title = page === "home" ? t(...TITLES.home) : `${page === "cookie" ? cookieOf(route.id).name : t(...TITLES[page])} – BuhuBakery`;
+  keep();
+}
+/* Die feschte Texte vo de Startsiite und vo Über mich */
+function setLang(next) {
+  lang = next;
+  try { localStorage.setItem("buhu_lang", lang); } catch { /* egal */ }
+  document.documentElement.lang = t("de-CH", "en");
+  document.querySelectorAll("[data-en]").forEach((el) => { el.dataset.gsw ??= el.innerHTML; el.innerHTML = t(el.dataset.gsw, el.dataset.en); });
+  for (const [attr, en, gsw] of [["aria-label", "enLabel", "gswLabel"], ["alt", "enAlt", "gswAlt"]])
+    document.querySelectorAll(`[data-en-${attr === "alt" ? "alt" : "label"}]`).forEach((el) => { el.dataset[gsw] ??= el.getAttribute(attr); el.setAttribute(attr, t(el.dataset[gsw], el.dataset[en])); });
+  document.querySelectorAll("[data-allergy]").forEach((el) => { el.textContent = ALLERGY(); });
+  const b = document.querySelector("#site-header .lang");
+  b.textContent = t("EN", "CH"); b.lang = t("en", "gsw"); b.setAttribute("aria-label", t("In English", "Uf Schwiizerdütsch"));
+  state.errors = {};
+  render();
+}
+
+/* --- Wäg dur d'Siite: jedi Siite het en eigeti Adrässe hinder em # --------------------------------- */
+const HASHES = { tuete: "bag", cafe: "bag", chorb: "cart", abhole: "order", merci: "thanks", "ueber-mich": "about" };
+function parse() {
+  const hash = decodeURIComponent(location.hash.slice(1)), c = COOKIES.find((x) => hash === "sorte-" + x.slug);
+  if (c) return { page: "cookie", id: c.id };
+  return HASHES[hash] ? { page: HASHES[hash] } : { page: "home", anchor: ["sortiment", "bestellen", "froege"].includes(hash) ? hash : null };
+}
+let route = { page: "home" };
+const go = (hash) => { location.hash = hash; };
+history.scrollRestoration = "manual";
+let at = history.state?.i ?? 0, places = {};
+try { places = JSON.parse(sessionStorage.getItem("buhu_places")) || {}; } catch { /* egal */ }
+function markScroll() {
+  document.body.classList.toggle("scrolled", scrollY > 24);
+  document.body.classList.toggle("on-honey", route.page === "home" && scrollY < document.querySelector(".hero").offsetHeight - 30);
+}
+addEventListener("scroll", () => { places[at] = scrollY; markScroll(); }, { passive: true });
+addEventListener("pagehide", () => { try { sessionStorage.setItem("buhu_places", JSON.stringify(places)); } catch { /* egal */ } });
+
+function navigate(first) {
+  const next = parse(), before = route;
+  if (before.page === "bag" && next.page !== "bag") leaveEdit();
+  if (next.page === "order" && !state.cart.length) { location.replace("#chorb"); return; }
+  if (next.page === "thanks" && (!state.last || state.last.done)) { location.replace("#top"); return; }
+  const known = history.state?.i, back = known !== undefined && known < at;
+  if (known === undefined) { if (!first) at++; history.replaceState({ i: at }, ""); } else at = known;
+  const place = known !== undefined ? places[at] : undefined;
+  if (next.page !== "bag") state.sizeTip = false;
+  $("menu").close();
+  const show = () => {
+    route = next;
+    render();
+    const target = next.anchor && $(next.anchor), same = !first && before.page === "home" && next.page === "home";
+    if (place !== undefined) scrollTo({ top: place, behavior: "instant" });
+    else if (target) target.scrollIntoView({ behavior: same && !calm() ? "smooth" : "instant" });
+    else scrollTo({ top: 0, behavior: same && !calm() ? "smooth" : "instant" });
+    markScroll();
+    if (first) return;
+    const title = target ? target.querySelector("h2") : document.querySelector("main > :not([hidden]) h1");
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+  };
+  if (first || !document.startViewTransition || calm() || (before.page === next.page && before.id === next.id)) { show(); return; }
+  document.documentElement.dataset.dir = back ? "back" : "on";
+  const change = document.startViewTransition(show);
+  change.ready.catch(() => {});
+  change.finished.catch(() => {});
+}
+addEventListener("hashchange", () => navigate());
+
+/* --- Was bim Tippe passiert -------------------------------------------------------------------------- */
+const ACT = {
+  lang: () => setLang(t("en", "gsw")),
+  back: () => { if (at > 0) history.back(); else go("top"); },
+  menu: () => {
+    draw($("menu"), `<div class="head"><b class="t-3">${t("Menü", "Menu")}</b><button type="button" class="round plain" data-act="close" aria-label="${t("Zuemache", "Close")}">${icon("x", 22)}</button></div>` +
+      [["sortiment", "Cookies"], ["bestellen", t("So gaht’s", "How it works")], ["ueber-mich", t("Über mich", "About")], ["froege", t("Fröge", "FAQ")]].map(([h, name]) => `<a class="t-2" href="#${h}">${name}</a>`).join("") + `<a class="btn main wide" href="#tuete">${t("Tüte fülle", "Fill a bag")}</a>`);
+    $("menu").showModal();
+  },
+  close: () => $("menu").close(),
+  put: (d) => { if (d.by > 0) addCookie(d.id); else removeCookie(state.bag.items.findLastIndex((i) => i.id === d.id)); },
+  out: (d) => removeCookie(state.bag.items.findIndex((i) => i.u === Number(d.id))),
+  mix: () => { fillUp(state.bag); state.sizeTip = false; },
+  bagSize: (d) => setBagSize(Number(d.id)),
+  cookieSize: (d) => setCookieSize(d.id),
+  melt: () => { state.bag.melt = !state.bag.melt; state.sizeTip = false; },
+  more: () => toast(t(`Gärn! Kei Mail ufgange? ${EMAIL}`, `Gladly! No email window? ${EMAIL}`)),
+  done: () => { if (state.edit !== null) leaveEdit(); else if (!bagToCart()) return; if (route.page !== "cart") go("chorb"); },
+  qty: (d) => {
+    const i = Number(d.id), b = state.cart[i];
+    b.q += Number(d.by);
+    if (b.q) return;
+    state.cart.splice(i, 1);
+    toast(t("Tüte isch dusse", "Bag removed"), t("Zrugg", "Undo"), () => { b.q = 1; state.cart.splice(i, 0, b); });
+  },
+  edit: (d) => {
+    const b = state.cart[Number(d.id)];
+    state.held = state.bag.items.length ? state.bag : null;
+    state.edit = Number(d.id);
+    state.bag = { size: b.size, cookieSize: b.cookieSize, melt: b.melt, items: b.items.filter((i) => !soldOut(i.id)), auto: false };
+    parked = []; bonus = null;
+    go("tuete");
+  },
+  pack: (d) => { state.pack = d.id; },
+  wrap: () => { state.wrap = !state.wrap; },
+  day: (d) => { state.day = d.id; state.later = false; delete state.errors.day; delete state.errors.note; },
+  later: () => { state.later = !state.later; if (state.later) state.day = null; delete state.errors.day; delete state.errors.note; },
+  coffee: (d) => { state.coffees[d.id] = Math.max(0, (state.coffees[d.id] || 0) + Number(d.by)); },
+  cup: () => { state.ownCup = !state.ownCup; },
+  copy: async () => {
+    try { await navigator.clipboard.writeText(state.last.mail); toast(t("Kopiert", "Copied")); }
+    catch { toast(t("Het nöd klappt", "That didn’t work")); }
+  },
+  mail: async () => {
+    const o = state.last;
+    if (!o.id && !state.sending) {   // no nöd gspeicheret: nomal probiere
+      state.sending = true; render();
+      o.id = (await placeOrder(o.request)).id;
+      state.sending = false;
+      if (o.id) clearOrder();
+      render();
+    }
+    location.href = lastMail();
+  },
+  finish: () => { clearOrder(); state.last.done = true; go("top"); },
+};
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-act]");
+  if (el && !el.disabled) { ACT[el.dataset.act](el.dataset); render(); return; }
+  if (e.target === $("menu")) $("menu").close();
+  // De gliich Link nomal: d'Adrässe änderet nöd, also sälber häre gah
+  const link = e.target.closest('a[href^="#"]');
+  if (link && link.hash === (location.hash || "#top")) { e.preventDefault(); $("menu").close(); (route.anchor && link.hash !== "#top" ? $(route.anchor) : document.body).scrollIntoView({ behavior: calm() ? "auto" : "smooth" }); }
+});
+document.addEventListener("input", (e) => {
+  const k = e.target.dataset?.in;
+  if (!k) return;
+  state[k] = e.target.value;
+  if (state.errors[k]) { delete state.errors[k]; render(); }
+});
+document.addEventListener("submit", (e) => { if (e.target.matches("[data-form]")) { e.preventDefault(); sendOrder(); } });
+
+document.querySelector(".menu-btn").innerHTML = icon("menu", 23);
+setLang(lang);
+navigate(true);
+loadSettings();

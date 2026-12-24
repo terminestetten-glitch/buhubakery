@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffb71b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BuhuBakery">
 <meta property="og:locale" content="de_CH">
@@ -104,1381 +104,156 @@
 }
 </script>
 <link rel="preload" as="image" href="assets/buhu-baker.webp" fetchpriority="high">
-<style>
-/* Schrift lokal mitgliefered – Lizenz i assets/fonts */
-@font-face { font-family: Inter; src: url("assets/fonts/inter.woff2"); font-weight: 100 900; font-display: swap; }
-
-/* Schwiizer Stil: eis Raschter, ei Schrift, linksbündig, Honiggälb + Schwarz wie de Buhu. */
-:root {
-  color-scheme: light;
-  --ground: #fff; --raised: #fff; --wash: #f4f2ed;
-  --ink: #111; --ink-soft: #565656; --line: #d4d4d0; --accent: #111; --accent-bright: #ffb71b; --honey: #ffb71b;
-  --font: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --gutter: clamp(1.15rem, 4vw, 4rem);
-  --header: 4.5rem;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--header); }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { animation: none !important; transition: none !important; }
-}
-body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 var(--font); -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { font-weight: 700; line-height: 1.05; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.045em; }
-h3 { font-size: 1.15rem; letter-spacing: -.015em; line-height: 1.25; }
-p { margin: 0 0 1em; }
-a { color: inherit; text-underline-offset: .2em; }
-@media (hover: hover) { a:hover { text-decoration-thickness: .14em; } }
-svg { max-width: 100%; }
-button { font: inherit; color: inherit; cursor: pointer; border-radius: 0; }
-a, button, label { touch-action: manipulation; }   /* schnälls Tippe söll nöd zoome */
-:is(a, button, input, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.wrap { width: min(84rem, 100% - var(--gutter) * 2); margin-inline: auto; }
-
-.hidden { display: none !important; }
-
-/* --- Kopfzeile ----------------------------------------------------------- */
-.site-header { position: sticky; top: 0; z-index: 20; background: var(--ground); }
-.site-header .wrap { display: flex; align-items: center; gap: 1rem 2.2rem; height: var(--header); }
-.brand { display: flex; align-items: center; gap: .55rem; margin-right: auto; font-size: 1.35rem; font-weight: 750; letter-spacing: -.04em; text-decoration: none; }
-@media (hover: hover) { .brand:hover { color: inherit; } }
-.brand .chef { width: 2.6rem; }
-.site-nav { display: flex; gap: 2rem; }
-@media (hover: hover) { .site-header .site-nav a:hover { text-decoration: underline; text-decoration-thickness: .14em; text-underline-offset: .4em; } }
-.site-nav a { text-decoration: none; font-weight: 500; white-space: nowrap; padding-block: .65rem; }
-.bag-link { background: var(--accent); color: #fff; font-weight: 650; text-decoration: none; padding: .65rem 1.2rem; white-space: nowrap; }
-@media (hover: hover) { .bag-link:hover { background: var(--honey); color: var(--ink); } }
-.menu-btn { display: none; }
-@media (max-width: 52rem) {
-  :root { --header: 3.9rem; }
-  .site-header .wrap { gap: 0 .6rem; }
-  .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -.6rem; padding: 0; background: none; border: 0; }
-  .menu-btn span { width: 1.5rem; height: 1rem; border-block: 3px solid; background: linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat; }
-  .menu-btn[aria-expanded="true"] span { border-top-color: transparent; border-bottom-color: transparent; }
-  .site-nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 0; padding: .4rem var(--gutter) 1.2rem; background: #fff; border-bottom: 2px solid var(--ink); }
-  .site-nav.open { display: flex; }
-  .site-nav a { padding-block: .8rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -.03em; border-top: 1px solid var(--line); }
-  .bag-link { padding: .6rem .9rem; font-size: .92rem; }
-  .brand { font-size: 1.12rem; white-space: nowrap; }
-  .brand .chef { width: 2.3rem; }
-}
-@media (max-width: 24rem) { .brand span:not(.art) { display: none; } .brand .chef { width: 2.7rem; } }
-
-/* Sprach: ganz rächts obe */
-.lang { display: flex; }
-.lang button { min-width: 2.6rem; min-height: 44px; padding: 0 .4rem; background: none; border: 0; font-weight: 500; }
-.lang button[aria-pressed="true"] { font-weight: 750; text-decoration: underline; text-decoration-thickness: .14em; text-underline-offset: .4em; }
-@media (hover: hover) { .lang button:hover { text-decoration: underline; text-underline-offset: .4em; } }
-.site-header .bag-link + .lang { margin-left: -1.2rem; margin-right: -.4rem; }
-@media (max-width: 52rem) { .site-header .bag-link + .lang { margin: 0; } .lang button { min-width: 2.1rem; font-size: .92rem; } }
-/* Uf ganz schmale Handys nur die ander Sprach, susch het d’Tüte kei Platz. */
-@media (max-width: 26rem) { .lang button[aria-pressed="true"] { display: none; } }
-
-/* S’Aquarell het 3 × 3 Motive, mit eme chline Rand pro Motiv. */
-.art {
-  display: block; aspect-ratio: 1; width: 100%; flex: none;
-  background: url("assets/menu.webp") var(--x, 2%) var(--y, 2%) / 316.67% no-repeat;
-}
-.lotus, .cinnamon { --x: 49.5%; }
-.ovoclassic { --x: 97%; }
-.ovonoir, .cinnamon { --y: 48.5%; }
-.art.chef { background: url("assets/buhu-baker.webp") center / contain no-repeat; }
-
-/* --- Buhu: bliibt a sim Platz näbe em Regal und hilft bim Uswähle ----------- */
-#buhu-figure { pointer-events: none; }
-
-.btn {
-  display: inline-block; padding: .95rem 1.6rem; font-weight: 650; text-decoration: none; text-align: center;
-  background: var(--accent); color: #fff; border: 0; transition: background-color .2s;
-}
-.btn[hidden] { display: none; }
-@media (hover: hover) { .btn:hover { background: var(--honey); color: var(--ink); } }
-.btn[aria-disabled="true"], .btn[aria-disabled="true"]:hover { background: var(--wash); color: var(--ink-soft); }
-
-/* --- Iigang: de Buhu gross uf Honiggälb --------------------------------------- */
-.hero { position: relative; overflow: hidden; background: var(--honey); }
-.hero .wrap { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; min-height: min(100svh - var(--header), 58rem); padding-block: 1.8rem 2.2rem; }
-.hero p { margin: 0; font-weight: 600; }
-.hero h1 { position: relative; z-index: 1; font-size: min(10vw, 17svh, 9.6rem); font-weight: 800; line-height: .86; letter-spacing: -.065em; }
-.hero h1 span { display: block; }
-.hero img { position: absolute; right: 1vw; bottom: -5%; width: min(47vw, 90svh); height: auto; }
-.hero .btn { position: relative; z-index: 1; align-self: start; font-size: 1.2rem; padding: 1.2rem 2.2rem; }
-@media (hover: hover) { .hero .btn:hover { background: #fff; } }
-@media (max-width: 52rem) {
-  /* De Buhu luegt vo unde ine und wird vom Rand aagschnitte. */
-  .hero { height: calc(100svh - var(--header)); min-height: 33rem; max-height: 62rem; }
-  .hero .wrap { min-height: 0; justify-content: start; gap: 1.1rem; padding-block: 1.2rem 0; }
-  .hero h1 { font-size: min(17.4vw, 8.2rem); }
-  .hero img { position: static; order: 1; flex: none; width: min(92vw, 38rem); margin: 0 auto; }
-}
-
-/* --- Sorte: feuf Plakat, jedes i sinere Farb ----------------------------------- */
-.posters-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.5rem 1.1rem; }
-.posters-head p { margin: 0; }
-.posters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.posters li { display: flex; flex-direction: column; background: var(--c); color: var(--t, #111); padding: 1.5rem 1.3rem 1.4rem; overflow: hidden; }
-.posters img { display: block; width: 116%; max-width: none; height: auto; aspect-ratio: 1; margin: 0 0 1.5rem -8%; }
-.posters h3 { font-size: clamp(1.5rem, 2.1vw, 2.3rem); font-weight: 750; line-height: 1; letter-spacing: -.05em; }
-.posters p { margin: .8rem 0 .7rem; }
-.posters small { font-size: .85rem; line-height: 1.4; margin-bottom: 1.3rem; }
-.posters .btn { margin-top: auto; background: var(--t, #111); color: var(--c); padding-inline: .8rem; }
-@media (hover: hover) { .posters .btn:hover { background: var(--honey); color: #111; } }
-.posters :focus-visible { outline-color: var(--t, #111); }
-/* D’Chnöpf sölled ohni Scrolle z’gseh sii, au wenn unde d’Ziile mit de Tüte staht. */
-@media (min-width: 64.01rem) {
-  .posters li { padding-top: .8rem; }
-  .posters img { width: clamp(9rem, 100svh - 36.5rem, 116%); margin: 0 0 .9rem 50%; translate: -50%; }
-}
-@media (max-width: 64rem) and (min-width: 40.01rem) {
-  .posters { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .posters li { grid-column: span 2; }
-  .posters li:nth-child(n+4) { grid-column: span 3; }
-  .posters li:nth-child(n+4) img { width: 78%; margin-left: 11%; }
-}
-@media (max-width: 40rem) {
-  .posters { grid-template-columns: 1fr; }
-  .posters li { display: grid; grid-template-columns: 1fr 9.6rem; column-gap: .8rem; align-items: center; padding: 1.4rem var(--gutter); }
-  .posters img { grid-column: 2; grid-row: 1 / span 4; width: 12rem; margin: 0; }
-  .posters h3 { font-size: 1.7rem; align-self: end; }
-  .posters p { margin: .5rem 0; font-size: .97rem; line-height: 1.4; }
-  .posters small { margin: 0; align-self: start; }
-  .posters .btn { justify-self: start; margin-top: .9rem; padding: .8rem 1.3rem; }
-}
-.posters-foot { display: grid; gap: .8rem 2rem; padding-block: 1.3rem; }
-.posters-foot p { margin: 0; }
-@media (min-width: 52rem) { .posters-foot { grid-template-columns: 3fr 2fr; } }
-
-/* Fixi Ziile unde: wie voll isch d’Tüte? Verschwindet, sobald d’Tüte sälber z’gseh isch. */
-.bag-bar { position: fixed; inset: auto 0 0; z-index: 15; background: var(--honey); border-top: 2px solid var(--ink); padding: .7rem 0 calc(.7rem + env(safe-area-inset-bottom)); }
-.bag-bar[hidden] { display: none; }
-.bag-bar .wrap { display: flex; align-items: center; gap: 1.2rem; }
-.bag-bar p { margin: 0 auto 0 0; display: flex; align-items: baseline; gap: .9rem; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
-.bag-bar b { font-size: 1.7rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
-.minis { display: flex; gap: .25rem; }
-.minis i { width: 2.4rem; aspect-ratio: 1; border: 2px dashed #1118; border-radius: 50%; }
-.minis img { width: 2.4rem; height: 2.4rem; }
-.bag-bar .btn { white-space: nowrap; padding-inline: 1.3rem; }
-@media (hover: hover) { .bag-bar .btn:hover { background: #fff; } }
-.has-bar { scroll-padding-bottom: 5.5rem; }
-.has-bar .site-footer { padding-bottom: 6.5rem; }
-@media (max-width: 52rem) { .minis { display: none; } }
-@media (max-width: 22.5rem) { #bar-total { display: none; } }
-
-/* --- Sektione --------------------------------------------------------------- */
-.section { --pad: clamp(3.5rem, 8vw, 7.5rem); padding-block: var(--pad); scroll-margin-top: calc(1.5rem - var(--pad)); }
-.section.tint { background: var(--wash); }
-.section h2 { margin-bottom: clamp(1.6rem, 4vw, 3.5rem); }
-
-.flow { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem 1.5rem; }
-.flow li { border-top: 3px solid var(--ink); padding-top: .8rem; }
-.flow b { display: block; font-size: clamp(4.5rem, 9vw, 8rem); font-weight: 750; line-height: .95; letter-spacing: -.07em; margin-bottom: 1rem; }
-.flow h3 { font-size: 1.5rem; letter-spacing: -.035em; }
-.flow p { margin: .4rem 0 0; max-width: 24rem; }
-@media (min-width: 60rem) { .flow { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 59.99rem) and (min-width: 34rem) { .flow { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 33.99rem) { .flow li { display: grid; grid-template-columns: 5rem 1fr; } .flow b { grid-row: span 2; margin: 0; } }
-
-.about { display: grid; gap: 2rem; }
-.about img { width: 100%; height: auto; display: block; }
-@media (max-width: 51.99rem) { .about img { aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; } }
-.about p { max-width: 38rem; font-size: 1.1rem; line-height: 1.6; }
-.pull-quote { margin: 2rem 0; font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; }
-@media (min-width: 52rem) { .about { grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 6rem); } .about img { position: sticky; top: calc(var(--header) + 1.5rem); } .about { align-items: start; } }
-
-@media (min-width: 60rem) { .faq { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 6rem); } }
-.faq-item { border-top: 1px solid var(--ink); }
-.faq-item:last-child { border-bottom: 1px solid var(--ink); }
-.faq-item summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; list-style: none; cursor: pointer; padding: 1.15rem 0; font-weight: 650; font-size: 1.25rem; letter-spacing: -.02em; line-height: 1.3; }
-@media (hover: hover) { .faq-item summary:hover { text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .25em; } }
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: "+"; color: var(--accent); font-size: 1.9rem; line-height: 1; font-weight: 400; }
-.faq-item[open] summary::after { content: "−"; }
-.faq-item div { max-width: 40rem; padding-bottom: 1.5rem; }
-
-/* --- De Schluss: de letscht Cookie --------------------------------------------- */
-.last { background: var(--ink); color: #fff; overflow: hidden; }
-.last .wrap { display: grid; align-items: center; gap: 2rem; padding-block: clamp(3rem, 7vw, 6rem); }
-.last h2 { font-size: clamp(3rem, 7.4vw, 8rem); font-weight: 800; line-height: .9; letter-spacing: -.06em; margin-bottom: 2rem; }
-.last .btn { background: var(--honey); color: var(--ink); font-size: 1.2rem; padding: 1.2rem 2.2rem; }
-@media (hover: hover) { .last .btn:hover { background: #fff; } }
-.last :focus-visible { outline-color: #fff; }
-.last img { display: block; width: min(100%, 25rem); height: auto; }
-@media (min-width: 52rem) { .last .wrap { grid-template-columns: 7fr 4fr; } }
-@media (max-width: 51.99rem) { .last img { width: 58vw; order: -1; margin-left: -4vw; } }
-
-/* --- Bstelle: ei Frag aufs Mal ---------------------------------------------- */
-.builder { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
-.builder > * { min-width: 0; }
-.order { display: flex; flex-direction: column; background: #fff; }
-/* Links füllt sich d’Tüte, de Buhu git Tipps dezue. */
-.guide { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1.2rem; min-height: 8.5rem; background: var(--honey); }
-.guide img { display: block; width: 100%; height: auto; }
-.says { min-width: 0; overflow-wrap: anywhere; }
-.says p { margin: 0; font-size: 1.6rem; font-weight: 700; line-height: 1.15; letter-spacing: -.04em; text-wrap: pretty; max-width: 28rem; }
-.says .quiet { display: block; min-height: 2.75rem; padding: 0; font-size: 1.05rem; letter-spacing: 0; }
-.tray { background: var(--honey); }
-.slots { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: .7rem; margin: auto; width: 100%; }
-.slot { aspect-ratio: 1; min-height: 0; border: 2px dashed #1118; border-radius: 50%; }
-/* D’Sorte zum Drzuelege, grad under de Tüte */
-.picks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; }
-.picks[hidden] { display: none; }
-.picks button { display: grid; justify-items: center; gap: .2rem; padding: .35rem .1rem .45rem; background: #fff; border: 0; font-size: .82rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.15; }
-.picks img { width: 3.4rem; height: auto; }
-@media (hover: hover) { .picks button:hover { box-shadow: inset 0 0 0 2px var(--ink); } }
-.picks button:disabled { background: #fff8; box-shadow: none; cursor: default; }
-.picks button:disabled img { opacity: .55; }
-button.slot { position: relative; display: grid; place-items: center; padding: 0; background: none; border-color: transparent; }
-button.slot img { width: calc(112% * var(--size)); max-width: none; height: auto; }
-@media (hover: hover) { button.slot:hover img { opacity: .75; } }
-button.slot.melt::after { content: ""; position: absolute; right: calc(50% - 44% * var(--size)); bottom: calc(50% - 44% * var(--size)); width: 16%; aspect-ratio: 1; border-radius: 50%; background: #b5480a; border: 2px solid #fff; }
-.tray-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0; font-weight: 650; }
-.tray-foot b { font-size: 2.6rem; font-weight: 800; letter-spacing: -.06em; line-height: 1; }
-@media (min-width: 60rem) {
-  .builder { grid-template-columns: 7fr 5fr; gap: clamp(2rem, 4vw, 4rem); }
-  .shop { position: sticky; top: calc(var(--header) + 1rem); display: flex; flex-direction: column; min-height: min(41rem, 100svh - var(--header) - 8.2rem); background: var(--honey); padding: 1.4rem 1.8rem 1.6rem; }
-  .tray { flex: 1; display: flex; flex-direction: column; gap: 1rem; }
-  .slots { max-width: calc(var(--cols) * clamp(6rem, (100svh - 35.5rem) / var(--rows), 12.5rem)); }
-  .order { min-height: 41rem; }
-}
-/* Ufem Handy bliibt de Buhu under de Chopfzile chläbe, so isch er i jedem Schritt debii. */
-@media (max-width: 59.99rem) {
-  .shop { display: contents; }
-  .builder { margin-inline: calc(-1 * var(--gutter)); }
-  .guide { position: sticky; top: var(--header); z-index: 4; grid-template-columns: 5rem 1fr; gap: .9rem; height: 6rem; min-height: 0; padding: .3rem var(--gutter); }
-  .says p { font-size: 1.05rem; line-height: 1.25; letter-spacing: -.02em; }
-  .says .quiet { min-height: 0; padding: .25rem 0; font-size: 1rem; }
-  .tray { padding: .4rem var(--gutter) 1rem; }
-  .tray.later { display: none; }
-  .slots { grid-template-columns: repeat(var(--cols-s), minmax(0, 1fr)); gap: .35rem; max-width: 34rem; margin-inline: 0; }
-  .tray-foot b { font-size: 1.5rem; }
-  .tray-foot { margin-top: .6rem; }
-  .picks { margin-top: .7rem; }
-  .picks img { width: 2.9rem; }
-  .picks button { font-size: .76rem; }
-  .order { padding: 1.2rem var(--gutter) 0; }
-}
-#cafe h2 { margin-bottom: 1.6rem; }
-@media (max-width: 40rem) { #cafe h2 { font-size: min(2.2rem, 8.2vw); margin-bottom: 1rem; } }
-.progress { list-style: none; margin: 0; padding: 0 0 1.4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
-.progress button { width: 100%; min-height: 44px; padding: .45rem 0 0; background: none; border: 0; border-top: 3px solid var(--line); text-align: left; font-size: .92rem; font-weight: 500; color: var(--ink-soft); }
-.progress button.done { border-color: var(--ink); color: var(--ink); }
-.progress button[aria-current] { border-color: var(--honey); border-top-width: 8px; padding-top: calc(.45rem - 5px); color: var(--ink); font-weight: 700; }
-.progress button:disabled { cursor: default; }
-#step-title { font-size: 2.1rem; letter-spacing: -.045em; padding-bottom: 1rem; }
-#step-title:focus { outline: none; }
-/* De Titel liit über de chläbende Chnopf-Ziile, susch verdeckt si en bim Inescrolle. */
-.progress, #step-title { position: relative; z-index: 3; background: #fff; }
-.step[hidden] { display: none; }
-.step { display: grid; gap: .7rem; align-content: start; padding-bottom: 1rem; }
-.small { font-size: .82rem; line-height: 1.45; color: var(--ink-soft); margin: 0; }
-
-.choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
-.step h4 { margin: .4rem 0 0; font-size: 1rem; font-weight: 650; }
-.choice { display: grid; justify-items: start; align-content: end; gap: .1rem; padding: .7rem .8rem; text-align: left; background: #fff; border: 0; box-shadow: inset 0 0 0 1px var(--line); }
-.choice .pic { height: 4.2rem; display: grid; align-items: center; }
-.choice .art { width: calc(4.2rem * var(--size, 1)); }
-.choice .num { font-size: 3rem; font-weight: 700; letter-spacing: -.06em; line-height: 1; height: auto; padding-bottom: .3rem; }
-.choice strong { font-weight: 650; }
-.choice small { color: var(--ink-soft); font-size: .88rem; }
-.choice .price { font-variant-numeric: tabular-nums; font-size: .95rem; }
-@media (hover: hover) { .choice:hover { box-shadow: inset 0 0 0 1px var(--ink); } }
-.choice[aria-pressed="true"] { background: var(--honey); box-shadow: inset 0 0 0 2px var(--ink); }
-.choice[aria-pressed="true"] small { color: var(--ink); }
-
-.item-list { list-style: none; margin: 0; padding: 0; }
-.item-row { display: flex; align-items: center; gap: .75rem; padding: .3rem 0; border-bottom: 1px solid var(--line); }
-.item-info { flex: 1; min-width: 0; line-height: 1.3; }
-.item-info strong { display: block; font-size: .98rem; }
-.item-info small { color: var(--ink-soft); font-size: .79rem; }
-.qty { display: flex; align-items: center; }
-.qty button {
-  display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--accent); font-size: 1.25rem; padding: 0;
-}
-.qty button::before { content: attr(data-op); display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1.5px solid; line-height: 1; }
-.qty button[data-op="+"]:not(:disabled)::before { background: var(--accent); color: var(--raised); border-color: var(--accent); }
-.qty button:disabled { opacity: .35; cursor: default; }
-.qty output { min-width: 1.4rem; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
-
-.switch { display: flex; align-items: center; gap: .8rem; min-height: 44px; cursor: pointer; line-height: 1.3; }
-.switch input {
-  appearance: none; flex: none; width: 2.9rem; height: 1.7rem; margin: 0; border-radius: 2rem; cursor: pointer;
-  background: var(--raised); border: 2px solid var(--ink-soft); position: relative; transition: background .2s, border-color .2s;
-}
-.switch input::after { content: ""; position: absolute; top: .2rem; left: .2rem; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--ink-soft); transition: translate .2s, background .2s; }
-.switch input:checked { background: var(--accent); border-color: var(--accent); }
-.switch input:checked::after { translate: 1.2rem 0; background: var(--raised); }
-.switch strong { display: block; font-size: .95rem; }
-.switch small { color: var(--ink-soft); font-size: .82rem; }
-:is(input, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.pickup-calendar { display: grid; gap: .35rem; }
-.pickup-calendar-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
-.pickup-dow { text-align: center; font-size: .8rem; color: var(--ink-soft); }
-.pickup-day {
-  border: 1px solid var(--line); background: var(--ground); color: var(--ink);
-  height: 3.3rem; padding: 0; line-height: 1.15; font-weight: 650; font-size: .92rem;
-}
-.pickup-day .cup { display: block; font-size: .78rem; }
-@media (hover: hover) { .pickup-day:hover { border-color: var(--accent); } }
-.pickup-day:disabled { background: none; border-color: transparent; color: var(--ink-soft); opacity: .55; cursor: default; }
-.pickup-day[aria-pressed="true"] { background: var(--honey); border-color: var(--ink); color: var(--ink); }
-
-.quiet { background: none; border: 0; color: var(--accent); font-weight: 650; min-height: 44px; padding: 0 .3rem; text-decoration: underline; text-underline-offset: .25em; justify-self: start; }
-.quiet[aria-pressed="true"] { background: var(--wash); padding: 0 .9rem; text-decoration: none; }
-.coffee { border-top: 1px solid var(--line); padding-top: .7rem; }
-.coffee h4 { margin: 0 0 .2rem; font-size: 1.1rem; font-weight: 650; }
-.note { display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; }
-.who { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .8rem; }
-.sold-out { margin-top: auto; padding-block: .95rem; }
-.shop-note { margin: 0; padding: .9rem var(--gutter); background: var(--ink); color: #fff; font-weight: 600; text-align: center; white-space: pre-line; }
-.note :is(textarea, input) { font: 400 1rem/1.4 var(--font); width: 100%; padding: .6rem .7rem; border: 1px solid var(--ink-soft); border-radius: 0; background: var(--ground); color: var(--ink); resize: vertical; }
-
-#summary-list { list-style: none; margin: 0; padding: 0; font-size: .95rem; font-variant-numeric: tabular-nums; }
-#summary-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .3rem 0 .1rem; }
-#summary-list li + li:not(.sub) { border-top: 1px solid var(--line); margin-top: .35rem; padding-top: .45rem; }
-#summary-list .sub { color: var(--ink-soft); font-size: .86rem; padding: 0; }
-#summary-list .tools { justify-content: start; gap: .6rem; padding: 0; }
-#summary-list .quiet { font-size: .86rem; }
-
-.order-nav {
-  position: sticky; bottom: 0; z-index: 2; margin-top: auto; display: flex; align-items: center; gap: .9rem;
-  background: #fff; border-top: 1px solid var(--ink); padding: .8rem 0 calc(.8rem + env(safe-area-inset-bottom));
-}
-#order-total { white-space: nowrap; margin-left: auto; font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.order-nav .btn { min-width: 9rem; }
-.order-nav [hidden] { display: none; }
-@media (max-width: 30rem) {
-  .order-nav .btn { min-width: 7rem; padding-inline: 1.1rem; }
-  .progress { padding-bottom: 1rem; }
-  #step-title { font-size: 1.7rem; padding-bottom: .7rem; }
-  .choice { padding: .6rem; }
-  .choice .pic:not(.num) { height: 3.3rem; }
-  .choice .art { width: calc(3.3rem * var(--size, 1)); }
-  .choice .num { font-size: 2.4rem; }
-  .pickup-calendar, .pickup-calendar-week { gap: .22rem; }
-  .pickup-day { font-size: .8rem; height: 2.9rem; }
-}
-.choice.more { grid-template-columns: 1fr auto; align-items: center; min-height: 3rem; text-decoration: none; }
-/* Verpackig: ei Ziile pro Uuswahl, de Priis rächts. */
-#pack-buttons { grid-template-columns: 1fr; gap: .4rem; }
-#pack-buttons .choice { grid-template-columns: 3.4rem 1fr auto; align-items: center; column-gap: .9rem; padding: .5rem .9rem; }
-#pack-buttons svg { width: 3.4rem; height: 2.8rem; }
-#pack-buttons small { display: block; }
-#pack-buttons .price { font-weight: 650; }
-.order-nav .btn { white-space: nowrap; }
-@media (max-width: 22.5rem) {
-  .site-header .wrap { column-gap: .5rem; }
-  .lang button { min-width: 2rem; padding: 0; }
-  .item-row { gap: .45rem; }
-  .picks button { font-size: .66rem; }
-  .qty button { width: 38px; }
-  .order-nav { gap: .5rem; }
-  .order-nav .btn { min-width: 0; padding-inline: .7rem; font-size: .92rem; }
-  #order-total { font-size: 1rem; }
-}
-
-/* --- Fuessziile ------------------------------------------------------------- */
-.site-footer { background: var(--ink); color: #fff; font-size: 1rem; padding-block: 2rem 1.4rem; }
-@media (hover: hover) { .site-footer a:hover, .site-footer button:hover { color: #fff; } }
-.site-footer :focus-visible { outline-color: #fff; }
-.footer-cols { border-top: 1px solid #fff; padding-top: 1.6rem; display: grid; gap: 1.6rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
-.footer-cols > div { display: flex; flex-direction: column; gap: .25rem; align-items: start; }
-.footer-cols a { padding-block: .1rem; }
-.footer-copy { margin-top: clamp(2rem, 5vw, 4rem); }
-
-/* --- Admin-Panel ---------------------------------------------------------- */
-.footer-copy { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.footer-copy a { display: inline-flex; align-items: center; min-height: 44px; }
-
-@media (prefers-reduced-motion: no-preference) {
-  a, button { transition: color .2s, background-color .2s, box-shadow .2s; }
-}
-</style>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/baloo-2.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunito.woff2" crossorigin>
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="shop.css">
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <!-- Usschnitte für d'bewegliche Sache uf de Theke. -->
-    <pattern id="kraft" width="1" height="1" viewBox="20 12 575 571" preserveAspectRatio="none">
-      <image href="assets/cafe-details.webp" width="1254" height="1254"/>
-    </pattern>
-    <pattern id="nice" width="1" height="1" viewBox="6 822 312 390">
-      <image href="assets/menu.webp" width="1254" height="1254"/>
-    </pattern>
-    <pattern id="gift" width="1" height="1" viewBox="627 725 624 430">
-      <image href="assets/cafe-details.webp" width="1254" height="1254"/>
-    </pattern>
-  </defs>
-</svg>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="BuhuBakery – zum Seitenanfang" data-en-label="BuhuBakery, back to top">
-      <span class="art chef" aria-hidden="true"></span>
-      <span>Buhu Bakery</span>
-    </a>
-    <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation" data-en-label="Main navigation">
-      <a href="#sortiment">Cookies</a>
-      <a href="#bestellen" data-en="How it works">So gaht’s</a>
-      <a href="#ueber-mich" data-en="About">Über mich</a>
-      <a href="#froege" data-en="FAQ">Fröge</a>
-    </nav>
-    <a class="bag-link" href="#sortiment"><span id="bag-label">Bstelle</span></a>
-    <div class="lang" role="group" aria-label="Sprach / Language">
-      <button type="button" data-lang="gsw" lang="gsw" aria-label="CH, Schwiizerdütsch">CH</button>
-      <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
-    </div>
-    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menü" data-en-label="Menu"><span></span></button>
-  </div>
+<div class="strip" aria-hidden="true"></div>
+<header class="nav" id="site-header">
+  <a class="brand" href="#top" aria-label="Buhu Bakery, Startsiite" data-en-label="Buhu Bakery, home"><img src="assets/buhu-klein.webp" alt="" width="128" height="128">Buhu Bakery</a>
+  <nav aria-label="Hauptnavigation" data-en-label="Main navigation">
+    <a href="#sortiment" data-nav="cookie">Cookies</a>
+    <a href="#bestellen" data-en="How it works">So gaht’s</a>
+    <a href="#ueber-mich" data-nav="about" data-en="About">Über mich</a>
+    <a href="#froege" data-en="FAQ">Fröge</a>
+  </nav>
+  <button type="button" class="icon-btn lang" data-act="lang"></button>
+  <a class="icon-btn basket" id="basket" href="#chorb"></a>
+  <a class="btn main small-btn go" id="go-bag" href="#tuete"></a>
+  <button type="button" class="icon-btn menu-btn" data-act="menu" aria-haspopup="dialog" aria-label="Menü" data-en-label="Menu"></button>
 </header>
 
-<main id="top">
-  <p class="shop-note" id="shop-note" role="status" hidden></p>
-  <section class="hero" aria-label="BuhuBakery">
-    <div class="wrap">
+<main id="main">
+<!-- Startsiite und Über mich stönd als feschte Text da (Google, ohni JavaScript). Alles bim Bstelle zeichnet shop.js i #flow. -->
+<div id="home">
+  <section class="hero" aria-label="Buhu Bakery">
+    <div class="w">
+      <h1 class="t-hero"><span data-en="The only">De Schreck</span> <span data-en="scare is">isch nur,</span> <span data-en="running">wenn’s kei</span> <span data-en="out.">meh het.</span></h1>
       <p data-en="Handmade cookies from Dübendorf near Zurich">Handgmachti Cookies us Dübendorf bi Züri</p>
-      <h1><span data-en="The only">De Schreck</span> <span data-en="scare is">isch nur,</span> <span data-en="running">wenn’s kei</span> <span data-en="out.">meh het.</span></h1>
-      <img src="assets/buhu-baker.webp" alt="De Buhu: e Biene im Geischterkostüm mit Chochmütze und Honiglöffel" data-en-alt="Buhu, a bee in a ghost costume with a chef’s hat and a honey dipper" width="1254" height="1254">
-      <a class="btn" href="#sortiment" data-en="Order now">Jetzt bstelle</a>
+      <p class="pause" data-pause role="status" hidden></p>
+      <a class="btn dark" href="#tuete" data-en="Fill a bag">Tüte fülle</a>
+      <img class="bee" src="assets/buhu-baker.webp" alt="De Buhu: e Biene im Geischterkostüm mit Chochmütze und Honiglöffel" data-en-alt="Buhu, a bee in a ghost costume with a chef’s hat and a honey dipper" width="1254" height="1254">
     </div>
   </section>
 
-  <section id="sortiment" aria-labelledby="h-pick">
-    <div class="wrap posters-head">
-      <h2 id="h-pick" data-en="Pick your cookies">Wähl dini Cookies</h2>
-      <p data-en="A bag holds 4, 6 or 12 cookies. Three sizes, from CHF 1.50 per cookie.">I e Tüte passed 4, 6 oder 12 Cookies. Drei Grössine, ab CHF 1.50 pro Cookie.</p>
-    </div>
-    <ul class="posters" id="sorten-grid"></ul>
-    <div class="wrap posters-foot">
-      <p class="small" id="sortiment-allergy"></p>
-      <p id="coming-soon"></p>
-    </div>
-  </section>
-
-  <section class="section" id="cafe">
-    <div class="wrap">
-      <h2 data-en="Build your cookie bag">Bau dir dini Cookie-Tüte</h2>
-      <div class="builder">
-        <div class="shop">
-          <div class="guide">
-            <img src="assets/buhu-baker.webp" alt="" width="1254" height="1254">
-            <div class="says"><p id="buhu-hint" aria-live="polite"></p></div>
-          </div>
-          <div class="tray">
-            <div class="slots" id="slots" role="group" aria-label="Cookies i dinere Tüte. Atippe nimmt si wieder use." data-en-label="Cookies in your bag. Tap one to take it out."></div>
-            <div class="picks" id="picks" role="group" aria-label="Cookies drzue lege" data-en-label="Add cookies"></div>
-            <p class="tray-foot"><b id="tray-count"></b><span id="tray-more"></span></p>
-          </div>
-        </div>
-
-        <!-- Ei Frag aufs Mal. De Buhu näbedra (.guide) hilft i jedem Schritt. -->
-        <div class="order" id="bstellig">
-          <ol class="progress" aria-label="Schritt" data-en-label="Steps"></ol>
-          <h3 id="step-title" tabindex="-1"></h3>
-
-          <div class="step" data-step="0">
-            <h4 id="h-size" data-en="Size">Grössi</h4>
-            <div class="choices" role="group" aria-labelledby="h-size" id="cookie-size-chips"></div>
-            <h4 id="h-count" data-en="Number of cookies">Aazahl Cookies</h4>
-            <div class="choices" role="group" aria-labelledby="h-count" id="size-buttons"></div>
-            <a class="choice more" id="more-link" href="mailto:bestellung@buhubakery.ch"><strong data-en="More than 12 cookies">Meh als 12 Cookies</strong><span class="price" data-en="On request">Uf Aafrag</span></a>
-            <label class="switch"><input type="checkbox" role="switch" id="melt"><span><strong data-en="With a Soft Melt centre">Mit Soft Melt Chärn</strong><small data-en="liquid in the middle, + CHF 0.50 per cookie">flüssig i de Mitti, + CHF 0.50 pro Cookie</small></span></label>
-          </div>
-          <div class="step" data-step="1" hidden>
-            <div class="pickup-calendar" id="pickup-calendar"></div>
-            <button type="button" class="quiet" id="other-day" aria-pressed="false" data-en="A later date">Es spöters Datum</button>
-            <div id="coffee-content"></div>
-          </div>
-          <div class="step" data-step="2" hidden>
-            <h4 id="h-pack" data-en="Packaging">Verpackig</h4>
-            <div class="choices" role="group" aria-labelledby="h-pack" id="pack-buttons"></div>
-            <label class="switch"><input type="checkbox" role="switch" id="wrap"><span><strong data-en="Every cookie packed beautifully">Jede Cookie einzeln schön verpackt</strong><small id="wrap-price"></small></span></label>
-            <ul id="summary-list"></ul>
-            <label class="note"><span id="note-label"></span><textarea id="order-note" rows="2" maxlength="1000"></textarea></label>
-            <div class="who">
-              <label class="note"><span data-en="Your name">Din Name</span><input id="cust-name" autocomplete="name" maxlength="100" required></label>
-              <label class="note"><span data-en="Phone or email">Handynummere oder E-Mail</span><input id="cust-contact" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="150" required></label>
-            </div>
-            <p class="small" data-en="I save these only so I can handle your order.">Die Aagabe speicher ich nur für dini Bstellig.</p>
-            <button class="quiet" id="add-box-btn" type="button" data-en="+ Add another bag">+ No e Tüte drzue</button>
-            <div id="sent-help" hidden>
-              <p id="saved-text"></p>
-              <p class="small" data-en="No email window? Copy the text and send it to &lt;strong&gt;bestellung@buhubakery.ch&lt;/strong&gt;.">Isch kei Mail ufgange? Kopier de Text und schick en a <strong>bestellung@buhubakery.ch</strong>.</p>
-              <button class="quiet" id="copy-order" type="button" data-en="Copy text">Text kopiere</button>
-            </div>
-          </div>
-
-          <div class="order-nav">
-            <button type="button" class="quiet" id="step-back" data-en="Back">Zrugg</button>
-            <span id="order-total"></span>
-            <button type="button" class="btn btn-primary" id="step-next" data-en="Next">Wiiter</button>
-            <button type="button" class="btn btn-primary" id="order-btn" hidden></button>
-          </div>
-        </div>
+  <section class="band" id="sortiment" aria-labelledby="h-pick">
+    <div class="w">
+      <div class="top-line">
+        <h2 class="t-1" id="h-pick" data-en="Pick your cookies">Wähl dini Cookies</h2>
+        <p class="lead" data-en="A bag holds 4, 6 or 12 cookies. Three sizes, from CHF 1.50 per cookie.">I e Tüte passed 4, 6 oder 12 Cookies. Drei Grössine, ab CHF 1.50 pro Cookie.</p>
       </div>
+      <ul class="five" id="sorten"></ul>
+      <p class="meta allergy" data-allergy></p>
     </div>
   </section>
 
-  <section class="section tint" id="bestellen">
-    <div class="wrap">
-      <h2 data-en="How it works">So gaht’s</h2>
-      <ol class="flow">
-        <li><b aria-hidden="true">1</b><h3 data-en="Order">Bstelle</h3><p data-en="Build your bag and send me the request. At least &lt;span data-lead&gt;2 days&lt;/span&gt; ahead, so everything is freshly baked.">Stell dini Tüte zäme und schick mer d’Aafrag. Mindeschtens <span data-lead>2 Täg</span> im Vorus, so isch alles frisch bache.</p></li>
-        <li><b aria-hidden="true">2</b><h3 data-en="Confirmation">Bstätigung</h3><p data-en="I’ll write back. The email has the exact address and the TWINT number.">Ich schriib der zrugg. I de Mail staht di genau Adress und d’Nummere für TWINT.</p></li>
-        <li><b aria-hidden="true">3</b><h3 data-en="Pay">Zahle</h3><p data-en="By TWINT, before pickup.">Per TWINT, vor de Abholig.</p></li>
-        <li><b aria-hidden="true">4</b><h3 data-en="Pick up">Abhole</h3><p data-en="At my place in Dübendorf, any day. On Sundays there’s coffee to go.">Bi mir z’Dübendorf, a jedem Tag. Am Sunntig gits Kafi zum Mitnäh.</p></li>
+  <section id="bestellen" aria-labelledby="h-how">
+    <div class="w">
+      <h2 class="t-1" id="h-how" data-en="How it works">So gaht’s</h2>
+      <ol class="steps">
+        <li><span class="num n" aria-hidden="true">1</span><div><h3 class="t-3" data-en="Order">Bstelle</h3><p data-en="Build your bag and send me the request. At least &lt;span data-lead&gt;2 days&lt;/span&gt; ahead, so everything is freshly baked.">Stell dini Tüte zäme und schick mer d’Aafrag. Mindeschtens <span data-lead>2 Täg</span> im Vorus, so isch alles frisch bache.</p></div></li>
+        <li><span class="num n" aria-hidden="true">2</span><div><h3 class="t-3" data-en="Confirmation">Bstätigung</h3><p data-en="I’ll write back. The email has the exact address and the TWINT number.">Ich schriib der zrugg. I de Mail staht di genau Adress und d’Nummere für TWINT.</p></div></li>
+        <li><span class="num n" aria-hidden="true">3</span><div><h3 class="t-3" data-en="Pay">Zahle</h3><p data-en="By TWINT, before pickup.">Per TWINT, vor de Abholig.</p></div></li>
+        <li><span class="num n" aria-hidden="true">4</span><div><h3 class="t-3" data-en="Pick up">Abhole</h3><p data-en="At my place in Dübendorf, any day. On Sundays there’s coffee to go.">Bi mir z’Dübendorf, a jedem Tag. Am Sunntig gits Kafi zum Mitnäh.</p></div></li>
       </ol>
     </div>
   </section>
 
-  <section class="section" id="ueber-mich">
-    <div class="wrap about">
-      <img src="assets/laura.jpg" alt="Laura vo de BuhuBakery" data-en-alt="Laura from BuhuBakery" loading="lazy" width="900" height="1200">
+  <section class="band" aria-labelledby="h-laura">
+    <div class="w about">
+      <img src="assets/laura-portrait.webp" alt="Laura vo de Buhu Bakery" data-en-alt="Laura from Buhu Bakery" loading="lazy" width="620" height="660">
       <div>
-        <h2 data-en="Hi, I’m Laura.">Hoi, ich bi d’Laura.</h2>
-        <p data-en="My love of baking started very early, in my grandma’s kitchen. What began with stirring dough together, tasting and of course nibbling has stayed a great passion of mine to this day.">Mini Liebi fürs Backe het scho ganz früeh agfange – nämlich i de Chuchi vo minere Oma. Was damals mit zäme Teig rüehre, probiere und natürlich nasche agfange het, isch bis hüt e grossi Leidäschaft vo mir bliebe.</p>
-        <p data-en="Today I experiment, create and above all bake a lot in my own kitchen. I love trying out new recipes and turning simple ingredients into something that makes people light up. For me that’s the best part of baking: the moment someone takes the first bite and you can see straight away that it tastes good. 🍪">Hüt wird i minere eigene Chuchi experimentiert, kreiert und vor allem ganz viel bache. Ich lieb's, neui Rezept uszprobiere und us eifache Zutate öppis z'mache, wo Mensche zum Strahle bringt. Denn genau das isch für mich s'Schönste am Backe: De Moment, wenn öpper de erscht Biss nimmt und mer sofort gseht – das schmeckt. 🍪</p>
-        <blockquote class="pull-quote" data-en="“Sometimes all you need is something really good.”">«Mängisch bruchts eifach öppis richtig Feins.»</blockquote>
-        <p data-en="Buhu Bakery isn’t a big bakehouse or a factory. It’s my little bakery at home. Every creation is made in my kitchen, with a lot of heart, love for detail and the wish to give you a small moment of happiness.">Buhu Bakery isch kei grossi Backstube und kei Fabrik. Es isch mini chlini Bakery vo dihei. Jede Kreation entstaht i minere Chuchi, mit viel Herzbluet, Liebi zum Detail und em Wunsch, dir en chline Glücksmoment mitzgeh.</p>
-        <p data-en="Because sometimes it doesn’t take much to be happy. 🐝🤎">Denn mängisch bruchts gar nöd viel zum glücklich sii. 🐝🤎</p>
+        <h2 class="t-1" id="h-laura" data-en="Hi, I’m Laura.">Hoi, ich bi d’Laura.</h2>
+        <p data-en="Buhu Bakery isn’t a big bakehouse or a factory. It’s my little bakery at home.">Buhu Bakery isch kei grossi Backstube und kei Fabrik. Es isch mini chlini Bakery vo dihei.</p>
+        <blockquote class="t-2" data-en="“Sometimes all you need is something really good.”">«Mängisch bruchts eifach öppis richtig Feins.»</blockquote>
+        <a class="btn" href="#ueber-mich" data-en="My story">Mini Gschicht</a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="froege">
-    <div class="wrap faq">
-      <h2 data-en="Common questions">Hüfigi Fröge</h2>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary data-en="How long do the cookies keep?">Wie lang halted d'Cookies?</summary>
-          <div data-en="About 5–6 days. After that they’re still good, but less moist and more crumbly. &lt;strong&gt;Best kept in the fridge&lt;/strong&gt;: that’s where they last longest and taste best.">Öppe 5–6 Täg. Nachhär sind si no guet, aber nüm so saftig – eher chrümelig.
-            <strong>Am beschte im Chüelschrank ufbewahre</strong>, so halted si am längschte und schmecked am beschte.</div>
+  <section id="froege" aria-labelledby="h-faq">
+    <div class="w faq">
+      <h2 class="t-1" id="h-faq" data-en="Common questions">Hüfigi Fröge</h2>
+      <div class="card">
+        <details name="faq" open>
+          <summary class="t-4" data-en="How long do the cookies keep?">Wie lang halted d’Cookies?</summary>
+          <p data-en="About 5–6 days. After that they’re still good, but less moist and more crumbly. &lt;strong&gt;Best kept in the fridge&lt;/strong&gt;: that’s where they last longest and taste best.">Öppe 5–6 Täg. Nachhär sind si no guet, aber nüm so saftig, eher chrümelig. <strong>Am beschte im Chüelschrank ufbewahre</strong>, so halted si am längschte und schmecked am beschte.</p>
         </details>
-        <details class="faq-item">
-          <summary data-en="Do they contain allergens?">Het's Allergene drin?</summary>
-          <div id="faq-allergy"></div>
+        <details name="faq">
+          <summary class="t-4" data-en="Do they contain allergens?">Het’s Allergene drin?</summary>
+          <p><span data-allergy></span> <span data-en="Anything else is listed with each cookie. It comes from the bought biscuits and the chocolate.">Was suscht no drin isch, staht bi jedere Sorte. Das chunt vo de zuegchaufte Guetzli und de Schoggi.</span></p>
         </details>
-        <details class="faq-item">
-          <summary data-en="How are they packed?">Wie isch das mit de Verpackig?</summary>
-          <div data-en="Every cookie is wrapped individually. The whole order also comes in a brown paper bag, which is included in the price. &lt;strong&gt;Pretty packaging&lt;/strong&gt; with a ribbon and sticker costs extra: CHF 0.50, from 10 cookies CHF 1.00 and from 30 cookies CHF 2.50. A &lt;strong&gt;gift box&lt;/strong&gt; costs CHF 2.50. If you like, I also pack every single cookie beautifully, for CHF 0.50 extra per cookie.">Jede Cookie chunt einzeln iipackt. D'ganzi Bstellig chunt zuesätzlich i e bruni Papiertüte –
-            die isch im Priis inbegriffe. <strong>Schöni Verpackig</strong> mit Bändeli und Sticker chostet extra: CHF 0.50, ab 10 Cookies CHF 1.00
-            und ab 30 Cookies CHF 2.50. E <strong>Gschänk-Box</strong> chostet CHF 2.50. Uf Wunsch pack ich au jede Cookie einzeln schön ii, das chostet CHF 0.50 pro Cookie extra.</div>
+        <details name="faq">
+          <summary class="t-4" data-en="How are they packed?">Wie isch das mit de Verpackig?</summary>
+          <p data-en="Every cookie is wrapped individually. The whole order also comes in a brown paper bag, which is included in the price. &lt;strong&gt;Pretty packaging&lt;/strong&gt; with a ribbon and sticker costs extra: CHF 0.50, from 10 cookies CHF 1.00 and from 30 cookies CHF 2.50. A &lt;strong&gt;gift box&lt;/strong&gt; costs CHF 2.50. If you like, I also pack every single cookie beautifully, for CHF 0.50 extra per cookie.">Jede Cookie chunt einzeln iipackt. D’ganzi Bstellig chunt zuesätzlich i e bruni Papiertüte, die isch im Priis inbegriffe. <strong>Schöni Verpackig</strong> mit Bändeli und Sticker chostet extra: CHF 0.50, ab 10 Cookies CHF 1.00 und ab 30 Cookies CHF 2.50. E <strong>Gschänk-Box</strong> chostet CHF 2.50. Uf Wunsch pack ich au jede Cookie einzeln schön ii, das chostet CHF 0.50 pro Cookie extra.</p>
         </details>
-        <details class="faq-item">
-          <summary data-en="Can I order more than 12 cookies?">Chan ich meh als 12 Cookies bstelle?</summary>
-          <div data-en="Sure, on request: write to &lt;a href=&quot;mailto:bestellung@buhubakery.ch&quot;&gt;bestellung@buhubakery.ch&lt;/a&gt; and I’ll make you an offer. Or just add another bag at the end.">Klar, uf Aafrag: Schriib mer a <a href="mailto:bestellung@buhubakery.ch">bestellung@buhubakery.ch</a>, denn mach ich der es Aagebot. Oder leg am Schluss eifach no e Tüte drzue.</div>
+        <details name="faq">
+          <summary class="t-4" data-en="Can I order more than 12 cookies?">Chan ich meh als 12 Cookies bstelle?</summary>
+          <p data-en="Sure, on request: write to &lt;a href=&quot;mailto:bestellung@buhubakery.ch&quot;&gt;bestellung@buhubakery.ch&lt;/a&gt; and I’ll make you an offer. Or just add another bag to your basket.">Klar, uf Aafrag: Schriib mer a <a href="mailto:bestellung@buhubakery.ch">bestellung@buhubakery.ch</a>, denn mach ich der es Aagebot. Oder leg eifach no e Tüte in Chorb.</p>
         </details>
       </div>
     </div>
   </section>
 
   <section class="last" aria-label="Bstelle" data-en-label="Order">
-    <div class="wrap">
+    <div class="w">
       <div>
-        <h2 data-en="So order now, before your colleague wants the last one.">Drum bstell en jetzt, bevor de Kolleg de letscht wett.</h2>
-        <a class="btn" href="#sortiment" data-en="Order now">Jetzt bstelle</a>
+        <h2 class="t-1" data-en="So order now, before your colleague wants the last one.">Drum bstell en jetzt, bevor de Kolleg de letscht wett.</h2>
+        <a class="btn dark" href="#tuete" data-en="Fill a bag">Tüte fülle</a>
       </div>
       <img src="assets/cookies/lotus-biscoff-cookie.webp" alt="" loading="lazy" width="396" height="396">
     </div>
   </section>
-
-</main>
-
-<div class="bag-bar" id="bag-bar" role="region" aria-label="Dini Tüte" data-en-label="Your bag" hidden>
-  <div class="wrap">
-    <span class="minis" id="bar-minis" aria-hidden="true"></span>
-    <p aria-live="polite"><b id="bar-count"></b><span id="bar-total"></span></p>
-    <a class="btn" href="#cafe" data-en="View bag">Zur Tüte</a>
-  </div>
 </div>
 
-<footer class="site-footer">
-  <div class="wrap footer-cols">
+<div id="about" class="flow" hidden>
+  <div class="bar" data-fbar></div>
+  <div class="about-art"><img src="assets/window.webp" alt="Gmalti Cookies uf eme Täller am Fänschter" data-en-alt="Painted cookies on a plate by the window" loading="lazy" width="1536" height="1024"></div>
+  <article class="w about-page">
+    <img src="assets/laura.jpg" alt="Laura vo de Buhu Bakery" data-en-alt="Laura from Buhu Bakery" loading="lazy" width="900" height="1200">
     <div>
-      <strong>Buhu Bakery</strong>
-      <span data-en="Handmade cookies, freshly baked to order">Handgmachti Cookies, früsch uf Bstellig bache</span>
+      <h1 class="t-1" data-en="Hi, I’m Laura.">Hoi, ich bi d’Laura.</h1>
+      <p class="lead" data-en="My love of baking started very early, in my grandma’s kitchen. What began with stirring dough together, tasting and of course nibbling has stayed a great passion of mine to this day.">Mini Liebi fürs Backe het scho ganz früeh agfange – nämlich i de Chuchi vo minere Oma. Was damals mit zäme Teig rüehre, probiere und natürlich nasche agfange het, isch bis hüt e grossi Leidäschaft vo mir bliebe.</p>
+      <p data-en="Today I experiment, create and above all bake a lot in my own kitchen. I love trying out new recipes and turning simple ingredients into something that makes people light up. For me that’s the best part of baking: the moment someone takes the first bite and you can see straight away that it tastes good. 🍪">Hüt wird i minere eigene Chuchi experimentiert, kreiert und vor allem ganz viel bache. Ich lieb's, neui Rezept uszprobiere und us eifache Zutate öppis z'mache, wo Mensche zum Strahle bringt. Denn genau das isch für mich s'Schönste am Backe: De Moment, wenn öpper de erscht Biss nimmt und mer sofort gseht – das schmeckt. 🍪</p>
+      <blockquote class="t-2" data-en="“Sometimes all you need is something really good.”">«Mängisch bruchts eifach öppis richtig Feins.»</blockquote>
+      <p data-en="Buhu Bakery isn’t a big bakehouse or a factory. It’s my little bakery at home. Every creation is made in my kitchen, with a lot of heart, love for detail and the wish to give you a small moment of happiness.">Buhu Bakery isch kei grossi Backstube und kei Fabrik. Es isch mini chlini Bakery vo dihei. Jede Kreation entstaht i minere Chuchi, mit viel Herzbluet, Liebi zum Detail und em Wunsch, dir en chline Glücksmoment mitzgeh.</p>
+      <p data-en="Because sometimes it doesn’t take much to be happy. 🐝🤎">Denn mängisch bruchts gar nöd viel zum glücklich sii. 🐝🤎</p>
+      <a class="btn main" href="#tuete" data-en="Fill a bag">Tüte fülle</a>
+    </div>
+  </article>
+</div>
+
+<div id="flow" hidden></div>
+</main>
+
+<footer class="foot" id="site-footer">
+  <div class="w">
+    <img src="assets/logo.png" alt="" width="720" height="720" loading="lazy">
+    <div>
+      <b data-en="Legal notice">Impressum</b>
+      <span>Buhu Bakery, Laura Blessing, Dübendorf</span>
+      <a class="link" href="mailto:bestellung@buhubakery.ch">bestellung@buhubakery.ch</a>
     </div>
     <div>
-      <strong data-en="Pickup">Abholig</strong>
-      <span>Dübendorf</span>
-      <span data-en="at least &lt;span data-lead&gt;2 days&lt;/span&gt; ahead">mindeschtens <span data-lead>2 Täg</span> im Vorus</span>
-      <a href="/cookies-bestellen/" data-en="Flavours &amp;amp; prices (German)">Sorte &amp; Priis</a>
-      <a href="/dessert-zuerich/" data-en="Dessert to pick up (German)">Dessert zum Abhole</a>
+      <b data-en="Pickup">Abholig</b>
+      <span data-en="Dübendorf, at least &lt;span data-lead&gt;2 days&lt;/span&gt; ahead">Dübendorf, mindeschtens <span data-lead>2 Täg</span> im Vorus</span>
+      <a class="link" href="/cookies-bestellen/" data-en="Flavours &amp;amp; prices (German)">Sorte &amp; Priis</a>
+      <a class="link" href="/dessert-zuerich/" data-en="Dessert to pick up (German)">Dessert zum Abhole</a>
     </div>
     <div>
-      <strong data-en="Legal notice">Impressum</strong>
-      <span>Laura Blessing</span>
-      <span>Dübendorf</span>
-      <a href="mailto:bestellung@buhubakery.ch">bestellung@buhubakery.ch</a>
+      <span data-en="© 2026 Buhu Bakery, baked with love in Dübendorf">© 2026 Buhu Bakery, mit Liebi bache z’Dübendorf</span>
+      <a class="link" href="/admin/" rel="nofollow">Admin</a>
+      <a class="link" href="#top" data-en="Back to top">Nach obe</a>
     </div>
-  </div>
-  <div class="wrap footer-copy">
-    <span data-en="© 2026 BuhuBakery, baked with love in Dübendorf">© 2026 BuhuBakery – mit Liebi bache z’Dübendorf</span>
-    <a href="/admin/" rel="nofollow">Admin</a>
   </div>
 </footer>
 
+<a class="dock" id="dock" href="#tuete" hidden></a>
+<dialog class="sheet" id="menu" aria-label="Menü" data-en-label="Menu"></dialog>
+
 <script src="shop-daten.js"></script>
-<script>
-/* ==========================================================================
-   BuhuBakery – Konfiguration
-   Hier kann alles Wichtige angepasst werden, ohne den Rest zu verstehen.
-   ========================================================================== */
-const CONFIG = {
-  orderEmail: "bestellung@buhubakery.ch",
-  currency: "CHF",
-};
-
-/* --- Verbindig zum Admin vo de Laura (/admin/) -------------------------------
-   Kaländer, uusverchaufti Sorte, Pause und «Bald neu» chömed us de Datebank (Adrässe: shop-daten.js).
-   Gaht d'Verbindig nöd, gälted die Wärt da, und d'Bstellig chunt wie früehner nur per Mail. */
-let shop = { week: ["coffee", "open", "open", "open", "open", "open", "open"], days: {}, leadDays: 2, paused: false, pausedText: "", soldOut: [], comingSoon: ["Toblerone Brownie"] };
-const DB = typeof SHOP_DB !== "undefined" && SHOP_DB.url ? SHOP_DB : null;
-const dbFetch = (path, body) => fetch(DB.url + "/rest/v1/" + path, {
-  method: body ? "POST" : "GET", headers: { apikey: DB.key, "Content-Type": "application/json" },
-  body: body && JSON.stringify(body), cache: "no-store", signal: AbortSignal.timeout(9000),
-});
-async function loadSettings() {
-  if (!DB) return;
-  try {
-    const res = await dbFetch("shop_settings?id=eq.1&select=data");
-    if (res.ok) shop = { ...shop, ...(await res.json())[0].data };
-  } catch (e) { return; }
-  // Was nüm gaht, flügt use
-  COOKIES.filter((c) => soldOut(c.id)).forEach((c) => VARIANTS.forEach((v) => { delete state.items[keyOf(c.id, v.id)]; }));
-  if (state.pickupDate && !canPickUp(state.pickupDate)) state.pickupDate = null;
-  renderPosters(); renderComingSoon(); render();
-}
-/* Schickt d'Bstellig a d'Datebank. Git { id }, { refused } oder {} zrugg, wenn d'Verbindig nöd gaht. */
-async function placeOrder(order) {
-  if (!DB) return {};
-  try {
-    const res = await dbFetch("rpc/shop_place_order", order), answer = await res.json();
-    return res.ok ? { id: answer } : ["shop_paused", "bad_date", "day_closed"].includes(answer.message) ? { refused: answer.message } : {};
-  } catch (e) { return {}; }
-}
-
-/* --- Sprach ------------------------------------------------------------------
-   Züridütsch isch de Standard. Texte im HTML: s'Änglische staht im data-en vom gliiche Element.
-   Texte im Skript: t("Züridütsch", "English"). S'Admin-Panel bliibt Züridütsch. */
-let lang = "gsw";
-try { if (localStorage.getItem("buhu_lang") === "en") lang = "en"; } catch (e) { /* egal */ }
-const t = (gsw, en) => (lang === "en" ? en : gsw);
-
-/* Cookie-Grössine (User, 07.08.2026). De Priis vo re Tüte rechnet sich us
-   Aazahl Cookies × Priis vo de gwählte Grössi - drum het d'Tüte-Grössi
-   sälber kei feste Priis meh, si seit nur no wieviel ine gönd. */
-const COOKIE_SIZES = [
-  { id: "buhu",   name: "Mocke",     gram: 64, price: 5,    note: "de Chlassiker, en rächte Brocke i de Hand.", en: ["Big one", "the classic, a proper handful."] },
-  { id: "halb",   name: "Zwei Biss",   gram: 25, price: 2,    note: "grad rächt für zwüschedure.", en: ["Two bites", "just right in between."] },
-  { id: "bienli", name: "Ein Biss",  gram: 15, price: 1.50, note: "verschwindet i eim Biss – und i jedi Tüte chunt eine meh.", en: ["One bite", "gone in one bite, and every bag gets one extra."] },
-];
-const sizeName = (g) => t(g.name, g.en[0]);
-const cookieSizeOf = (id) => COOKIE_SIZES.find((g) => g.id === id) || COOKIE_SIZES[0];
-/* Zeichnigs-Faktor: nöd linear nach Gwicht, susch wär de 15g-Cookie winzig.
-   D'Wurzle vom Verhältnis gitt e Grössi, wo me no guet cha atippe. */
-const cookieScale = () => {
-  const g = cookieSizeOf(state.cookieSize);
-  return Math.sqrt(g.gram / COOKIE_SIZES[0].gram) * 0.55 + 0.45;
-};
-
-/* Mängerabatt: je grösser d'Tüte, deschto günstiger pro Cookie. I Prozänt statt
-   i Franke, susch stimmt er nur bi eire Cookie-Grössi. */
-const SIZES = {
-  S:  { capacity: 4, discount: 0.05 },
-  M:  { capacity: 6, discount: 0.08 },
-  XL: { capacity: 12, discount: 0.12 },
-};
-const MELT_SURCHARGE = 0.5;   // pro Cookie, nöd rabattiert
-/* Uf 5 Rappe runde, wie's i de Schwiiz üblich isch */
-const round05 = (v) => Math.round(v * 20) / 20;
-/* Verpackig: jede Cookie isch einzeln iipackt. D'Uuswahl gilt für d'ganz Bstellig, nöd pro Tüte.
-   De Ufpriis hanget vo de Aazahl Cookies ab, drum isch er e Funktion. */
-const PACKAGING = [
-  { id: "kraft", label: "Papiertüte",       note: "eifach und schlicht",      en: ["Paper bag", "plain and simple"], box: "0 0 100 100",  surcharge: () => 0 },
-  { id: "nice",  label: "Schöni Verpackig", note: "mit Bändeli und Sticker",  en: ["Pretty packaging", "with ribbon and sticker"], box: "0 0 80 100",   surcharge: (n) => (n >= 30 ? 2.5 : n > 9 ? 1 : 0.5) },
-  { id: "gift",  label: "Gschänk-Box",      note: "fertig zum verschänke",    en: ["Gift box", "ready to give"], box: "0 0 145 100",  surcharge: () => 2.5 },
-];
-/* Jede Cookie einzeln schön verpackt, Priis pro Cookie */
-const WRAP = { price: 0.5 };
-const packaging = () => PACKAGING.find((p) => p.id === state.pack);
-const packName = () => t(packaging().label, packaging().en[0]);
-
-/* Allergene: `allergens` isch s'Bsundrige pro Sorte. Gluten, Eier und Milch hend
-   ALLI – das staht eimal zentral in ALLERGY_GENERAL statt bi jedere Sorte. */
-const ALLERGY_GENERAL = () => t("Alli Cookies enthalted Gluten, Eier und Milch. Bache wird i re Privatchuchi, wo au Nüss verarbeitet werded.",
-  "All cookies contain gluten, eggs and milk. They are baked in a private kitchen where nuts are also processed.");
-const ALLERGEN_EN = { Soja: "soy", Haselnuss: "hazelnut", Gerstemalz: "barley malt", Pekannuss: "pecan" };
-const allergensOf = (c) => c.allergens.map((a) => t(a, ALLERGEN_EN[a])).join(", ");
-const COOKIES = [
-  // Achtung: d'interni id heisst us historische Gründ no "oreo".
-  // S'Produkt sind aber Neo-Guetzli vo de Lidl – drum de Name "Neo Cookies".
-  { id: "oreo",       name: "Neo Cookies", short: "Neo", note: "Dunkle Schoggi-Cookie mit wiisser Schoggi-Drizzle & halbem Neo-Guetzli.", allergens: ["Soja"], allergenFrom: "us de Neo-Guetzli",
-    en: { note: "Dark chocolate cookie with white chocolate drizzle & half a Neo biscuit.", from: "from the Neo biscuits" } },
-  { id: "lotus",      name: "Lotus (Biscoff)", short: "Lotus", note: "Goldige Cookie mit wiisse Schoggi-Stückli, Milchschoggi-Drizzle & Biscoff-Guetzli.", allergens: ["Soja"], allergenFrom: "us de Guetzli und de Schoggi", mayContain: "Nüss (i de wiisse Schoggi)",
-    en: { note: "Golden cookie with white chocolate chunks, milk chocolate drizzle & a Biscoff biscuit.", from: "from the biscuits and the chocolate", may: "nuts (in the white chocolate)" } },
-  { id: "ovoclassic", name: "Ovomaltine Classic", short: "Ovo Classic", note: "Milchschoggi-Cookie mit Ovi-Stück & Fleur de Sel.",                allergens: ["Haselnuss", "Gerstemalz", "Soja"], allergenFrom: "us de Ovomaltine-Schoggi",
-    en: { note: "Milk chocolate cookie with a piece of Ovomaltine chocolate & fleur de sel.", from: "from the Ovomaltine chocolate" } },
-  { id: "ovonoir",    name: "Ovomaltine Noir", short: "Ovo Noir", note: "Dunkle Schoggi-Cookie mit Ovi-Stück & wiisser Drizzle.",           allergens: ["Haselnuss", "Gerstemalz", "Soja"], allergenFrom: "us de Ovomaltine-Schoggi",
-    en: { note: "Dark chocolate cookie with a piece of Ovomaltine chocolate & white drizzle.", from: "from the Ovomaltine chocolate" } },
-  { id: "cinnamon",   name: "Cinnamon Dream", short: "Cinnamon", note: "Zimt-Cookie mit Zimt-Swirl & Pekannuss – nur als Cookie, ohni Soft Melt Chärn.", allergens: ["Pekannuss"], plainOnly: true,
-    en: { note: "Cinnamon cookie with a cinnamon swirl & pecan. Only as a plain cookie, without a Soft Melt centre." } },
-];
-const VARIANTS = [
-  { id: "plain", label: "eifach so", en: "plain",   surcharge: 0 },
-  { id: "melt",  label: "Soft Melt", en: "Soft Melt", surcharge: 0.5 },
-];
-
-const COFFEES = [
-  { id: "cappuccino", name: "Cappuccino",   price: 4.80 },
-  { id: "espresso",   name: "Espresso",     price: 3.50 },
-  { id: "creme",      name: "Kaffee Crème", price: 4.00 },
-];
-
-function zurichToday() {
-  // Datum i de Zitzone Europe/Zurich, unabhängig vo de Ziitzone vom Bsuecher
-  const f = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit",
-  }).format(new Date());
-  const [y, m, d] = f.split("-").map(Number);
-  return { y, m, d, doy: Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) };
-}
-/* --- Zustand --------------------------------------------------------------- */
-const state = {
-  step: 0,             // 0 Tüte · 1 Abhole · 2 Aaluege und schicke. D’Sorte wählt mer obe bi de Plakat.
-  size: "S",           // Aazahl i de aktuelle Tüte: Schlüssel vo SIZES
-  items: {},           // "cookieId:variant" -> Aazahl (aktuelli Tüte)
-  cookieSize: "buhu",  // Grössi vo de einzelne Cookies (64g / 25g / 15g)
-  melt: false,         // Soft Melt gilt für d'ganzi Tüte
-  pack: "kraft",       // Verpackig vo de ganze Bstellig, id us PACKAGING
-  wrap: false,         // jede Cookie einzeln schön verpackt (WRAP)
-  savedBoxes: [],      // fertigi Tüte: { size, items, price, cookieSize, melt }
-  coffees: {},         // coffeeId -> Aazahl
-  ownCup: false,
-  pickupDate: null,    // "YYYY-MM-DD"
-  otherDay: false,     // spöters Datum, staht i de Bemerkig
-};
-const keyOf = (cid, vid) => cid + ":" + vid;
-// De Datum im Kalender und i de Mail muess au kurz nach Mitternacht de gliich sii.
-function dateKey(date) {
-  const two = n => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
-}
-/* Was gilt a dem Tag: "open", "coffee" oder "closed" */
-const dayState = (dateStr) => shop.days[dateStr] ?? shop.week[new Date(dateStr + "T00:00:00").getDay()];
-const isCoffeeDay = (dateStr = state.pickupDate) => Boolean(dateStr) && dayState(dateStr) === "coffee";
-const canPickUp = (dateStr) => dateStr >= dateKey(dayFromToday(shop.leadDays)) && dayState(dateStr) !== "closed";
-const soldOut = (id) => shop.soldOut.includes(id);
-const leadText = () => t(shop.leadDays === 1 ? "1 Tag" : `${shop.leadDays} Täg`, shop.leadDays === 1 ? "1 day" : `${shop.leadDays} days`);
-const totalCookies = (items = state.items) => Object.values(items).reduce((a, b) => a + b, 0);
-const totalCoffees = () => Object.values(state.coffees).reduce((a, b) => a + b, 0);
-/* Bi de chlinste Cookies ("Ein Biss", 15 g) passt überall eine meh i d'Tüte. */
-const MINI_SIZE = "bienli";
-const capOf = (key, cookieSize = state.cookieSize) => SIZES[key].capacity + (cookieSize === MINI_SIZE ? 1 : 0);
-const capacity = () => state.size ? capOf(state.size) : 0;
-/* Rabatt gilt uf d'Cookies, nöd uf de Soft-Melt-Uufpriis. */
-function boxPrice() {
-  if (!state.size) return 0;
-  const melts = Object.entries(state.items).reduce((sum, [k, n]) => k.endsWith(":melt") ? sum + n : sum, 0);
-  return round05(totalCookies() * cookieSizeOf(state.cookieSize).price * (1 - SIZES[state.size].discount)) + melts * MELT_SURCHARGE;
-}
-/* Was e volli Tüte vo dere Grössi choschtet */
-const fullBoxPrice = (key) => round05(capOf(key) * cookieSizeOf(state.cookieSize).price * (1 - SIZES[key].discount));
-const chf = (n) => CONFIG.currency + " " + n.toFixed(2);
-const boxTitle = (size, cookieSize) => t(`Tüte mit ${capOf(size, cookieSize)} Cookies`, `Bag of ${capOf(size, cookieSize)} cookies`);
-function boxContentLines(items) {
-  const out = [];
-  COOKIES.forEach((c) => VARIANTS.forEach((v) => {
-    const n = items[keyOf(c.id, v.id)] || 0;
-    if (n > 0) out.push(`${n}× ${c.name} (${t(v.label, v.en)})`);
-  }));
-  return out;
-}
-
-function art(id) {
-  return `<span class="art ${id}" aria-hidden="true"></span>`;
-}
-
-/* --- Bald-neu-Band --------------------------------------------------------- */
-
-function renderComingSoon() {
-  const items = shop.comingSoon.map((s) => String(s).trim()).filter(Boolean);
-  const el = document.getElementById("coming-soon");
-  el.hidden = !items.length;
-  el.innerHTML = `<strong>${t("Bald neu", "Coming soon")}:</strong> ${items.map((t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;")).join(", ")}`;
-}
-
-const $ = (id) => document.getElementById(id);
-const STEPS = [["Tüte", "Weli Tüte?", "Bag", "Which bag?"], ["Abhole", "Wänn chunsch verbii?", "Pickup", "When will you come by?"], ["Schicke", "Stimmt alles?", "Send", "Is everything right?"]];
-const variantOf = (c) => (state.melt && !c.plainOnly ? "melt" : "plain");
-const isFull = () => Boolean(state.size) && totalCookies() >= capacity();
-let sizePicked = false;   // für de Kommentar vom Buhu
-let autoSize = true;      // d’Tüte wachst mit, bis öpper d’Aazahl sälber wählt
-let nudge = "";           // Hiiwiis, wenn öpper z'früeh uf «Wiiter» tippt
-let order = {};            // die aktuell Bstellig, so wie si i d'Datebank chunt
-let saved = null;          // die letscht gschickt Bstellig: { key, id }
-let sending = false;
-const orderKey = () => JSON.stringify([order, $("cust-name").value, $("cust-contact").value, $("order-note").value]);
-const isSent = () => Boolean(saved) && saved.key === orderKey();
-const pauseText = () => [t("De Shop macht grad Pause.", "The shop is taking a break right now."), shop.pausedText].filter(Boolean).join(" ");
-
-/* Was fählt no? Läär = Schritt isch fertig. */
-function missing(step) {
-  if (step === 0 && !isFull() && (totalCookies() || !state.savedBoxes.length)) {
-    const left = capacity() - totalCookies();
-    return left === 1 ? t("Es hät no Platz für ein Cookie. Söll ich eine uswähle?", "There’s room for one more cookie. Shall I pick it?")
-      : t(`Es hät no Platz für ${left} Cookies. Söll ich mische?`, `There’s room for ${left} more cookies. Shall I mix?`);
-  }
-  if (step === 1 && !state.pickupDate && !state.otherDay) return t("Wähl zerscht en Tag im Kalender.", "Pick a day in the calendar first.");
-  if (step === 2) {
-    if (shop.paused) return pauseText();
-    if (state.otherDay && !$("order-note").value.trim()) return t("Schriib mer no, welles Datum dir passt.", "Please tell me which date suits you.");
-    if (!$("cust-name").value.trim()) return t("Wie heissisch du?", "What’s your name?");
-    if (!/\S+@\S+\.\S+/.test($("cust-contact").value) && $("cust-contact").value.replace(/\D/g, "").length < 9) return t("Wie chan ich dich erreiche? Gib mer dini Handynummere oder E-Mail.", "How can I reach you? Please give me your phone number or email.");
-  }
-  return "";
-}
-function goStep(step) {
-  if (step === state.step) { render(); return; }
-  state.step = step;
-  nudge = "";
-  render();
-  $("step-title").focus({ preventScroll: true });
-  // D'Siite bewegt sich nur, wenn mer d'Frag susch nöd ganz gsächt. Obe söll immer de Titel sii.
-  const title = document.querySelector("#cafe h2").getBoundingClientRect().top, header = document.querySelector(".site-header").offsetHeight;
-  if (title < header || $("bstellig").getBoundingClientRect().top + 420 > innerHeight) $("cafe").scrollIntoView({ behavior: title < header ? "instant" : "auto" });
-}
-STEPS.forEach((_, i) => {
-  const li = document.createElement("li");
-  li.innerHTML = `<button type="button"></button>`;
-  li.firstChild.addEventListener("click", () => goStep(i));
-  document.querySelector(".progress").appendChild(li);
-});
-$("step-back").addEventListener("click", () => goStep(state.step - 1));
-$("step-next").addEventListener("click", () => {
-  nudge = missing(state.step);
-  if (nudge) render(); else goStep(state.step + 1);
-});
-
-/* Schritt 1 */
-COOKIE_SIZES.forEach((g) => {
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "choice"; b.dataset.cookieSize = g.id;
-  b.innerHTML = `<span class="pic" style="--size:${0.4 + 0.6 * Math.sqrt(g.gram / COOKIE_SIZES[0].gram)}">${art("lotus")}</span>
-    <strong></strong><small>${g.gram} g</small><span class="price">${chf(g.price)}</span>`;
-  b.addEventListener("click", () => { changeCookieSize(g.id); });
-  $("cookie-size-chips").appendChild(b);
-});
-Object.keys(SIZES).forEach((key) => {
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "choice"; b.dataset.count = key;
-  b.innerHTML = `<span class="pic num"></span><span class="price"></span><small></small>`;
-  b.addEventListener("click", () => { autoSize = false; selectSize(key); });
-  $("size-buttons").appendChild(b);
-});
-
-$("wrap").addEventListener("change", (e) => { state.wrap = e.target.checked; render(); });
-$("melt").addEventListener("change", (e) => {
-  state.melt = e.target.checked;
-  const items = {};
-  COOKIES.forEach((c) => {
-    const n = countOf(c.id);
-    if (n) items[keyOf(c.id, variantOf(c))] = n;
-  });
-  state.items = items;
-  if (bonus) { const c = COOKIES.find((x) => x.id === bonus.split(":")[0]); bonus = keyOf(c.id, variantOf(c)); }
-  render();
-});
-const countOf = (cid) => VARIANTS.reduce((n, v) => n + (state.items[keyOf(cid, v.id)] || 0), 0);
-/* De Buhu füllt uf: immer die Sorte, wo's am wenigschte drvo hät. */
-function fillUp() {
-  parked = [];
-  let last = null;
-  const there = COOKIES.filter((c) => !soldOut(c.id));
-  if (!there.length) return null;
-  while (!isFull()) {
-    const c = there.reduce((a, b) => (countOf(b.id) < countOf(a.id) ? b : a));
-    const k = keyOf(c.id, variantOf(c));
-    state.items[k] = (state.items[k] || 0) + 1;
-    last = k;
-  }
-  return last;
-}
-function buhuMix() {
-  fillUp();
-  nudge = "";
-  render();
-  $("step-next").focus({ preventScroll: true });
-}
-
-const ALLERGY_FULL = () => ALLERGY_GENERAL() + t(" Bi ere schwere Allergie schriib mer bitte churz vorher.", " If you have a severe allergy, please write to me first.");
-
-/* Sorte: alles sichtbar, nüt zum Ufchlappe */
-const PHOTO = { oreo: "neo-cookies", lotus: "lotus-biscoff-cookie", ovoclassic: "ovomaltine-classic-cookie", ovonoir: "ovomaltine-noir-cookie", cinnamon: "cinnamon-dream-cookie" };
-const photo = (id) => `<img src="assets/cookies/${PHOTO[id]}.webp" alt="" width="396" height="396">`;
-/* Plakatfarb und Schriftfarb pro Sorte */
-const POSTER = { oreo: ["#f1e6d6", "#2a1710"], lotus: ["#8a3b12", "#fff"], ovoclassic: ["#f6c9a0", "#2a1710"], ovonoir: ["#e9dccb", "#2a1710"], cinnamon: ["#4a2315", "#fff"] };
-const renderPosters = () => { $("sorten-grid").innerHTML = COOKIES.map((c) => `<li style="--c:${POSTER[c.id][0]};--t:${POSTER[c.id][1]}">${photo(c.id)}<h3>${c.name}</h3><p>${t(c.note, c.en.note)}</p>
-  <small>${t("Mit", "With")} ${allergensOf(c)}${c.allergenFrom ? " " + t(c.allergenFrom, c.en.from) : ""}.${c.mayContain ? t(` Cha ${c.mayContain} enthalte.`, ` May contain ${c.en.may}.`) : ""}</small>
-  ${soldOut(c.id) ? `<strong class="sold-out">${t("Grad uusverchauft", "Sold out right now")}</strong>` : `<button type="button" class="btn" data-add="${c.id}" aria-label="${t("Zur Tüte", "Add to bag")}: ${c.name}">${t("Zur Tüte", "Add to bag")}</button>`}</li>`).join(""); };
-$("sorten-grid").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-add]");
-  if (!b) return;
-  // De Cookie isch dinne, und d'Siite gaht abe zur Tüte. De Räscht wählt mer grad det (.picks).
-  addCookie(b.dataset.add);
-  if (state.step) goStep(0);
-  $("cafe").scrollIntoView();
-  $("step-title").focus({ preventScroll: true });
-});
-
-/* D'Tüte: jede Platz isch en Kreis, wo sich füllt. Atippe nimmt de Cookie wieder use. */
-// Aazahl Spalte: Computer, Handy. Ufem Handy glich vill mit und ohni «Ein Biss», susch gumpet d'Siite bim Grössi wächsle.
-const TRAY = { 4: [2, 5], 5: [3, 5], 6: [3, 7], 7: [4, 7], 12: [4, 7], 13: [5, 7] };
-function renderTray() {
-  const cap = capacity(), [cols, small] = TRAY[cap], el = $("slots");
-  el.style.cssText = `--cols:${cols};--cols-s:${small};--rows:${Math.ceil(cap / cols)};--size:${cookieScale()}`;
-  const inside = COOKIES.flatMap((c) => VARIANTS.flatMap((v) => Array(state.items[keyOf(c.id, v.id)] || 0).fill({ c, v })));
-  el.innerHTML = Array.from({ length: cap }, (_, i) => inside[i]
-    ? `<button type="button" class="slot ${inside[i].v.id}" data-remove="${keyOf(inside[i].c.id, inside[i].v.id)}" aria-label="${inside[i].c.name} (${t(inside[i].v.label, inside[i].v.en)}) ${t("usenäh", "– take out")}">${photo(inside[i].c.id)}</button>`
-    : `<span class="slot"></span>`).join("");
-  $("bar-minis").innerHTML = Array.from({ length: cap }, (_, i) => inside[i] ? photo(inside[i].c.id) : "<i></i>").join("");
-  $("bar-count").textContent = `${totalCookies()} ${t("vo", "of")} ${cap}`;
-  $("bar-total").textContent = chf(boxPrice());
-  showBar();
-  $("tray-count").textContent = `${totalCookies()} ${t("vo", "of")} ${cap}`;
-  $("tray-more").textContent = state.savedBoxes.length ? t(`+ ${state.savedBoxes.length} Tüte parat`, `+ ${state.savedBoxes.length} more ready`) : "";
-  document.querySelector(".tray").classList.toggle("later", state.step > 0);
-  $("picks").hidden = state.step > 0;
-}
-let bagInView = false;
-function showBar() {
-  const show = totalCookies() > 0 && !bagInView;
-  $("bag-bar").hidden = !show;
-  document.documentElement.classList.toggle("has-bar", show);
-}
-new IntersectionObserver(([e]) => { bagInView = e.isIntersecting; showBar(); }, { rootMargin: "0px 0px -65% 0px" }).observe($("cafe"));
-COOKIES.forEach((c) => {
-  const b = document.createElement("button");
-  b.type = "button"; b.dataset.pick = c.id;
-  b.innerHTML = photo(c.id) + `<span>${c.short}</span>`;
-  b.addEventListener("click", () => addCookie(c.id));
-  $("picks").appendChild(b);
-});
-$("slots").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-remove]");
-  if (b) removeCookie(b.dataset.remove);
-});
-
-/* Schritt 2: drü Wuche ab Mäntig, z'früehi Täg sind gsperrt */
-const weekdays = () => t(["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
-function formatPickupDate(dateStr) {
-  const d = new Date(dateStr + "T00:00:00");
-  return `${weekdays()[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
-}
-function dayFromToday(n) {
-  const { y, m, d } = zurichToday();
-  return new Date(y, m - 1, d + n);
-}
-function renderPickupCalendar() {
-  const back = (dayFromToday(shop.leadDays).getDay() + 6) % 7;   // zrugg bis zum Mäntig
-  let html = "<div class='pickup-calendar-week' aria-hidden='true'>" +
-    [...weekdays().slice(1), weekdays()[0]].map((d) => `<span class="pickup-dow">${d}</span>`).join("") + "</div>";
-  for (let w = 0; w < 3; w++) {
-    html += "<div class='pickup-calendar-week'>";
-    for (let d = 0; d < 7; d++) {
-      const date = dayFromToday(shop.leadDays - back + w * 7 + d), dateStr = dateKey(date);
-      const free = canPickUp(dateStr), coffee = free && isCoffeeDay(dateStr);
-      html += `<button type="button" class="pickup-day" data-date="${dateStr}" aria-pressed="${state.pickupDate === dateStr}"` +
-        ` aria-label="${formatPickupDate(dateStr)}${coffee ? t(", mit Kafi", ", with coffee") : ""}"${free ? "" : " disabled"}>` +
-        `${date.getDate()}.${date.getMonth() + 1}.${coffee ? `<span class="cup">☕</span>` : ""}</button>`;
-    }
-    html += "</div>";
-  }
-  $("pickup-calendar").innerHTML = html;
-}
-$("pickup-calendar").addEventListener("click", (e) => {
-  const day = e.target.closest(".pickup-day:not(:disabled)");
-  if (!day) return;
-  state.pickupDate = day.dataset.date; state.otherDay = false; nudge = "";
-  render();
-});
-$("other-day").addEventListener("click", () => {
-  state.otherDay = !state.otherDay; nudge = "";
-  if (state.otherDay) state.pickupDate = null;
-  render();
-});
-function renderCoffee() {
-  const box = $("coffee-content");
-  if (!isCoffeeDay()) { box.innerHTML = ""; return; }
-  box.innerHTML = `<div class="coffee"><h4>${t("En Kafi drzue?", "A coffee with that?")}</h4><ul class="item-list">` + COFFEES.map((k) =>
-    `<li class="item-row"><div class="item-info"><strong>${k.name}</strong><small>${chf(k.price)}</small></div>
-      <div class="qty"><button type="button" data-coffee="${k.id}" data-op="−" aria-label="${t(`Ein ${k.name} weniger`, `One ${k.name} less`)}"${state.coffees[k.id] ? "" : " disabled"}></button><output>${state.coffees[k.id] || 0}</output><button type="button" data-coffee="${k.id}" data-op="+" aria-label="${t(`Ein ${k.name} meh`, `One more ${k.name}`)}"></button></div></li>`).join("") +
-    `</ul>${totalCoffees() ? `<label class="switch"><input type="checkbox" role="switch" id="own-cup"${state.ownCup ? " checked" : ""}><span><strong>${t("Ich bring min Becher mit", "I’ll bring my own cup")} ♻️</strong></span></label>` : ""}</div>`;
-}
-function changeCoffee(id, by) {
-  state.coffees[id] = Math.max(0, (state.coffees[id] || 0) + by);
-  render();
-}
-$("coffee-content").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-coffee]");
-  if (b) changeCoffee(b.dataset.coffee, b.dataset.op === "+" ? 1 : -1);
-});
-$("coffee-content").addEventListener("change", (e) => { state.ownCup = e.target.checked; render(); });
-
-/* Schritt 3 */
-PACKAGING.forEach((p) => {
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "choice"; b.dataset.pack = p.id;
-  const [, , w, h] = p.box.split(" ");
-  b.innerHTML = `<svg class="pack" viewBox="${p.box}" aria-hidden="true"><rect width="${w}" height="${h}" fill="url(#${p.id})"/></svg><span><strong></strong><small></small></span><span class="price"></span>`;
-  b.addEventListener("click", () => { state.pack = p.id; render(); });
-  $("pack-buttons").appendChild(b);
-});
-
-/* --- Aktione --------------------------------------------------------------- */
-/* Was i de chlinere Tüte kei Platz het, wird gmerkt und chunt zrugg, wenn d'Tüte wieder grösser wird. */
-let parked = [];
-function unpark() {
-  while (parked.length && !isFull()) {
-    const id = parked.pop();
-    const k = keyOf(id, variantOf(COOKIES.find((c) => c.id === id)));
-    state.items[k] = (state.items[k] || 0) + 1;
-  }
-}
-function trimOverflow() {
-  let over = totalCookies() - capacity();
-  for (const k of Object.keys(state.items).reverse()) {
-    while (over > 0 && state.items[k] > 0) { state.items[k]--; over--; parked.push(k.split(":")[0]); }
-  }
-}
-/* Die chlinscht Tüte, wo alles ine passt. Vo sälber wird nur e Tüte chliner, wo au vo sälber gwachse isch. */
-function fitSize() {
-  const keys = Object.keys(SIZES), n = totalCookies();
-  const key = keys.find((k) => capOf(k) >= n) || keys.at(-1);
-  if (autoSize || n > capacity()) state.size = key;
-  trimOverflow();
-}
-/* Anderi Cookie-Grössi: d'Tüte bliibt die gliich, und e volli Tüte bliibt voll. «Ein Biss» het ein Platz meh:
-   dä füllt de Buhu, und bim Zruggwächsle nimmt er genau dä Cookie wieder use. */
-let bonus = null;
-function changeCookieSize(id) {
-  const wasFull = isFull();
-  state.cookieSize = id; sizePicked = true; nudge = "";
-  unpark();
-  if (wasFull && !isFull()) bonus = fillUp();
-  else if (totalCookies() > capacity()) {
-    if (state.items[bonus] > 0) state.items[bonus]--;
-    trimOverflow();
-    bonus = null;
-  }
-  render();
-}
-const canAdd = () => totalCookies() < capOf(Object.keys(SIZES).at(-1));
-function selectSize(key) {
-  state.size = key;
-  nudge = "";
-  trimOverflow();
-  unpark();
-  render();
-}
-function addCookie(cid) {
-  if (!canAdd()) return;
-  parked = [];
-  const k = keyOf(cid, variantOf(COOKIES.find((c) => c.id === cid)));
-  state.items[k] = (state.items[k] || 0) + 1;
-  nudge = "";
-  fitSize();
-  render();
-}
-function removeCookie(k) {
-  parked = [];
-  if (state.items[k] > 0) state.items[k]--;
-  nudge = "";
-  fitSize();
-  render();
-}
-function storeBag() {
-  if (!state.size || !totalCookies()) return;
-  state.savedBoxes.push({ size: state.size, items: { ...state.items }, price: boxPrice(), cookieSize: state.cookieSize, melt: state.melt });
-  state.size = "S"; state.items = {}; autoSize = true; bonus = null; parked = [];
-}
-function editSavedBox(i) {
-  const [b] = state.savedBoxes.splice(i, 1);
-  storeBag();   // die aktuell Tüte nöd verlüüre
-  Object.assign(state, { size: b.size, items: { ...b.items }, cookieSize: b.cookieSize, melt: b.melt });
-  autoSize = false; bonus = null; parked = [];
-  goStep(0);
-}
-$("add-box-btn").addEventListener("click", () => { storeBag(); goStep(0); $("sortiment").scrollIntoView(); });
-$("summary-list").addEventListener("click", (e) => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  if (b.dataset.edit === "now") goStep(0);
-  else if (b.dataset.edit) editSavedBox(Number(b.dataset.edit));
-  else { state.savedBoxes.splice(Number(b.dataset.drop), 1); render(); }
-});
-
-/* --- Mail ------------------------------------------------------------------- */
-let orderBody = "";
-const mailText = () => {
-  const note = $("order-note").value.trim();
-  return orderBody + (note ? `${t("Bemerkig", "Note")}: ${note}\n` : "") + `Name: ${$("cust-name").value.trim()}\n${t("Kontakt", "Contact")}: ${$("cust-contact").value.trim()}\n\n` + t("Merci & en Gruess!", "Thank you and best wishes!");
-};
-const mailLink = () => `mailto:${CONFIG.orderEmail}?subject=${encodeURIComponent((saved?.id ? t(`Bstellig ${saved.id}`, `Order ${saved.id}`) : t("Cookie-Tüte Aafrag", "Cookie bag request")) + " – BuhuBakery")}&body=${encodeURIComponent(mailText())}`;
-["order-note", "cust-name", "cust-contact"].forEach((id) => $(id).addEventListener("input", () => {
-  if (nudge || $("sent-help").hidden === isSent()) { nudge = ""; render(); }
-}));
-$("order-btn").addEventListener("click", async () => {
-  if (sending) return;
-  nudge = missing(2);
-  if (nudge) {
-    render();
-    const empty = shop.paused ? null : state.otherDay && !$("order-note").value.trim() ? "order-note" : !$("cust-name").value.trim() ? "cust-name" : "cust-contact";
-    if (empty) $(empty).focus();
-    return;
-  }
-  if (!isSent() || !saved.id) {
-    const key = orderKey();
-    sending = true; render();
-    const answer = await placeOrder({
-      p_name: $("cust-name").value.trim(), p_contact: $("cust-contact").value.trim(), p_note: $("order-note").value.trim(),
-      p_pickup: state.pickupDate, p_items: { ...order.items, lang }, p_total: order.total,
-    });
-    sending = false;
-    if (answer.refused) {
-      await loadSettings();
-      if (!shop.paused) { state.pickupDate = null; goStep(1); nudge = t("Dä Tag gaht leider nüm. Wähl bitte en andere.", "That day is no longer possible. Please pick another one."); }
-      else nudge = pauseText();
-      render();
-      return;
-    }
-    saved = { key, id: answer.id };
-  }
-  render();
-  $("sent-help").scrollIntoView({ block: "center" });
-  location.href = mailLink();
-});
-/* Meh als 12: kei Priis, defür e vorbereiteti Mail mit em, wo scho gwählt isch. */
-function requestMail() {
-  const g = cookieSizeOf(state.cookieSize), picked = COOKIES.filter((c) => countOf(c.id)).map((c) => c.name).join(", ");
-  const body = t(`Hoi BuhuBakery!\n\nIch hätt gärn meh als 12 Cookies.\n\nAazahl: \nCookie-Grössi: ${g.name} (${g.gram} g)\nSorte: ${picked}\nSoft Melt Chärn: ${state.melt ? "ja" : "nei"}\nWunschtermin für d'Abholig: \nName: \n\nMerci & en Gruess!`,
-    `Hi BuhuBakery!\n\nI would like more than 12 cookies.\n\nHow many: \nCookie size: ${sizeName(g)} (${g.gram} g)\nFlavours: ${picked}\nSoft Melt centre: ${state.melt ? "yes" : "no"}\nPickup day: \nName: \n\nThank you and best wishes!`);
-  return `mailto:${CONFIG.orderEmail}?subject=${encodeURIComponent(t("Aafrag für meh als 12 Cookies – BuhuBakery", "Request for more than 12 cookies – BuhuBakery"))}&body=${encodeURIComponent(body)}`;
-}
-$("more-link").addEventListener("click", () => {
-  nudge = t(`Gärn! Kei Mail ufgange? ${CONFIG.orderEmail}`, `Gladly! No email window? ${CONFIG.orderEmail}`);
-  render();
-});
-$("copy-order").addEventListener("click", async (e) => {
-  const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(mailText()); b.textContent = t("Kopiert ✓", "Copied ✓"); }
-  catch { b.textContent = t("Het nöd klappt", "That didn’t work"); }
-  setTimeout(() => { b.textContent = t("Text kopiere", "Copy text"); }, 2500);
-});
-
-/* --- Alles zeichne ----------------------------------------------------------- */
-// Die Teil werded neu zeichnet. De Tastatur-Fokus söll am gliiche Chnopf bliibe.
-const REDRAWN = ["pickup-calendar", "coffee-content", "slots", "summary-list"];
-function render() {
-  const box = REDRAWN.map($).find((el) => el.contains(document.activeElement));
-  const spot = box ? [...box.querySelectorAll("button, input, [tabindex]")].indexOf(document.activeElement) : -1;
-  if (!isCoffeeDay()) { state.coffees = {}; state.ownCup = false; }
-
-  // Wird d'Tüte spöter wieder gänderet und isch nüm voll, gahts zrugg zum erschte Schritt.
-  if (state.step > 0 && missing(0)) state.step = 0;
-
-  const allBags = [...state.savedBoxes];
-  if (state.size && totalCookies()) allBags.push({ size: state.size, items: state.items, price: boxPrice(), cookieSize: state.cookieSize, current: true });
-  const coffees = COFFEES.filter((k) => state.coffees[k.id]);
-  const cookies = allBags.reduce((n, b) => n + capOf(b.size, b.cookieSize), 0);
-  const packPrice = allBags.length ? packaging().surcharge(cookies) : 0;
-  const wrapPrice = state.wrap ? cookies * WRAP.price : 0;
-  const total = allBags.reduce((sum, b) => sum + b.price, 0) + coffees.reduce((sum, k) => sum + k.price * state.coffees[k.id], 0) + packPrice + wrapPrice;
-  // Für d'Laura immer Züridütsch, egal weli Sprach d'Chundin gwählt het
-  order = { total, items: {
-    bags: allBags.map((b) => ({ size: cookieSizeOf(b.cookieSize).name, price: b.price,
-      lines: COOKIES.flatMap((c) => VARIANTS.map((v) => ({ name: c.name, melt: v.id === "melt", n: b.items[keyOf(c.id, v.id)] || 0 }))).filter((l) => l.n) })),
-    extras: [
-      ...coffees.map((k) => ({ text: `${state.coffees[k.id]}× ${k.name}`, price: k.price * state.coffees[k.id] })),
-      ...(coffees.length ? [{ text: state.ownCup ? "Eigene Becher" : "Einweg-Becher" }] : []),
-      { text: packaging().label, price: packPrice },
-      ...(wrapPrice ? [{ text: "Jede Cookie einzeln schön verpackt", price: wrapPrice }] : []),
-    ] } };
-
-  document.querySelectorAll(".step").forEach((el) => { el.hidden = Number(el.dataset.step) !== state.step; });
-  $("step-title").textContent = t(STEPS[state.step][1], STEPS[state.step][3]);
-  document.querySelectorAll(".progress button").forEach((b, i) => {
-    b.classList.toggle("done", i < state.step);
-    if (i === state.step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
-    b.disabled = i > state.step && STEPS.slice(0, i).some((_, k) => missing(k));
-  });
-
-  document.querySelectorAll("[data-cookie-size]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cookieSize === state.cookieSize)));
-  document.querySelectorAll("[data-count]").forEach((b) => {
-    const key = b.dataset.count;
-    b.setAttribute("aria-pressed", String(key === state.size));
-    b.querySelector(".num").textContent = capOf(key);
-    b.querySelector("small").textContent = `${Math.round(SIZES[key].discount * 100)}% ${t("Rabatt", "off")}`;
-    b.querySelector(".price").textContent = chf(fullBoxPrice(key));
-  });
-  $("melt").checked = state.melt;
-  $("wrap").checked = state.wrap;
-  $("wrap-price").textContent = t(`jede i sim eigete schöne Säckli, + ${chf(WRAP.price)} pro Cookie`, `each in its own pretty bag, + ${chf(WRAP.price)} per cookie`);
-  $("more-link").href = requestMail();
-  COOKIES.forEach((c) => {
-    const b = document.querySelector(`[data-pick="${c.id}"]`);
-    b.disabled = isFull() || soldOut(c.id);
-    b.lastChild.textContent = soldOut(c.id) ? t("Uusverchauft", "Sold out") : c.short;
-  });
-
-  $("other-day").setAttribute("aria-pressed", String(state.otherDay));
-  renderPickupCalendar();
-  renderCoffee();
-  renderTray();
-  renderSummary(allBags, coffees, packPrice, wrapPrice);
-
-  PACKAGING.forEach((p) => {
-    const b = document.querySelector(`[data-pack="${p.id}"]`), extra = p.surcharge(cookies);
-    b.setAttribute("aria-pressed", String(p.id === state.pack));
-    b.querySelector(".price").textContent = extra ? `+ ${chf(extra)}` : t("inbegriffe", "included");
-  });
-  $("note-label").textContent = state.otherDay ? t("Welles Datum wettsch?", "Which date would you like?") : t("Wettsch mer no öppis säge?", "Anything else you’d like to tell me?");
-  const sent = isSent();
-  $("sent-help").hidden = !sent;
-  $("saved-text").innerHTML = sent && saved.id ? t(`<strong>Dini Bstellig isch gspeicheret, Nummere ${Number(saved.id)}.</strong> Schick mer bitte no d’Mail, denn gsehn ich si sofort.`, `<strong>Your order is saved, number ${Number(saved.id)}.</strong> Please also send the email, so I see it right away.`)
-    : t("<strong>Schick mer bitte no d’Mail ab.</strong> Erscht denn chunt dini Bstellig aa.", "<strong>Please send the email now.</strong> Your order only reaches me that way.");
-  $("order-btn").textContent = sending ? t("Wird gschickt …", "Sending …") : sent ? t("Mail nomal ufmache", "Open email") : t("Aafrag schicke", "Send request");
-  $("order-btn").disabled = sending;
-  $("shop-note").hidden = !shop.paused;
-  $("shop-note").textContent = pauseText();
-  document.querySelectorAll("[data-lead]").forEach((el) => { el.textContent = leadText(); });
-  $("order-total").textContent = total ? chf(total) : "";
-  $("step-back").hidden = state.step === 0;
-  $("step-next").hidden = state.step === 2;
-  $("order-btn").hidden = state.step !== 2;
-  $("step-next").setAttribute("aria-disabled", String(Boolean(missing(state.step))));
-
-  const count = allBags.reduce((n, b) => n + totalCookies(b.items), 0) + totalCoffees();
-  $("bag-label").textContent = count ? t(`Tüte (${count})`, `Bag (${count})`) : t("Bstelle", "Order");
-  document.querySelector(".bag-link").hash = count ? "cafe" : "sortiment";
-
-  orderBody = t("Hoi BuhuBakery!\n\nIch hätt gärn:\n", "Hi BuhuBakery!\n\nI would like:\n") + allBags.map((b, i) => {
-    const g = cookieSizeOf(b.cookieSize);
-    return `\n${t("Tüte", "Bag")} ${i + 1}: ${capOf(b.size, b.cookieSize)} Cookies – ${chf(b.price)}\n   ${t("Cookie-Grössi", "Cookie size")}: ${sizeName(g)} (${g.gram} g)\n` +
-      boxContentLines(b.items).map((t) => `   • ${t}\n`).join("");
-  }).join("") +
-    (coffees.length ? "\n" + coffees.map((k) => `- ${state.coffees[k.id]}× ${k.name}\n`).join("") +
-      t(`- Becher: ${state.ownCup ? "ich bring min eigene mit ♻️" : "Einweg bitte"}\n`, `- Cup: ${state.ownCup ? "I’ll bring my own ♻️" : "disposable, please"}\n`) : "") +
-    `\n${t("Verpackig", "Packaging")}: ${packName()}${packPrice ? ` (+${chf(packPrice)})` : ""}, ${wrapPrice ? t(`jede Cookie einzeln schön verpackt (+${chf(wrapPrice)})`, `every cookie packed beautifully (+${chf(wrapPrice)})`) : t("jede Cookie einzeln iipackt", "every cookie wrapped individually")}\n` +
-    `\nTotal: ${chf(total)}\n\n${t("Wunschtermin für d'Abholig", "Pickup day")}: ${state.pickupDate ? formatPickupDate(state.pickupDate) : t("es spöters Datum, gseh Bemerkig", "a later date, see note")}\n`;
-  updateBuhu();
-
-  if (spot >= 0) box.querySelectorAll("button, input, [tabindex]")[spot]?.focus({ preventScroll: true });
-}
-function renderSummary(bags, coffees, packPrice, wrapPrice) {
-  let html = "";
-  bags.forEach((b, i) => {
-    const g = cookieSizeOf(b.cookieSize);
-    html += `<li><strong>${boxTitle(b.size, b.cookieSize)}</strong><span>${chf(b.price)}</span></li><li class="sub">${sizeName(g)} (${g.gram} g)</li>` +
-      boxContentLines(b.items).map((t) => `<li class="sub">${t}</li>`).join("") +
-      `<li class="sub tools"><button type="button" class="quiet" data-edit="${b.current ? "now" : i}" aria-label="${t(`Tüte ${i + 1} ändere`, `Change bag ${i + 1}`)}">${t("Ändere", "Change")}</button>` +
-      (b.current ? "" : `<button type="button" class="quiet" data-drop="${i}" aria-label="${t(`Tüte ${i + 1} entferne`, `Remove bag ${i + 1}`)}">${t("Entferne", "Remove")}</button>`) + "</li>";
-  });
-  coffees.forEach((k) => { html += `<li><span>${state.coffees[k.id]}× ${k.name}</span><span>${chf(k.price * state.coffees[k.id])}</span></li>`; });
-  if (coffees.length) html += `<li class="sub">${state.ownCup ? t("Eigene Becher ♻️", "Own cup ♻️") : t("Im Einweg-Becher", "Disposable cup")}</li>`;
-  if (packPrice) html += `<li><span>${packName()}</span><span>${chf(packPrice)}</span></li>`;
-  if (wrapPrice) html += `<li><span>${t("Jede Cookie schön verpackt", "Every cookie packed beautifully")}</span><span>${chf(wrapPrice)}</span></li>`;
-  html += `<li><span>${t("Abhole", "Pickup")}</span><strong>${state.pickupDate ? formatPickupDate(state.pickupDate) : t("spöters Datum", "later date")}</strong></li>`;
-  $("summary-list").innerHTML = html;
-}
-
-/* --- Buhu: bliibt a de Siite und hilft bim Uswähle ------------------------- */
-function updateBuhu() {
-  const left = capacity() - totalCookies(), g = cookieSizeOf(state.cookieSize);
-  let tip, mix = false;
-  if (state.step === 0) {
-    mix = left > 0;
-    tip = !left ? (sizePicked ? `${sizeName(g)}: ${t(g.note, g.en[1])}` : t("D’Tüte isch voll. Mmh, das gseht guet us!", "The bag is full. Mmm, that looks good!"))
-      : totalCookies() ? t(`Es hät no Platz für ${left === 1 ? "ein Cookie" : left + " Cookies"}. Tipp une aa oder:`, `There’s room for ${left === 1 ? "one more cookie" : left + " more cookies"}. Tap below or:`)
-      : state.savedBoxes.length ? t("No e Tüte, sehr gern!", "Another bag, with pleasure!") : t("Hoi, ich bi de Buhu. Tipp une d’Cookies aa oder:", "Hi, I’m Buhu. Tap the cookies below or:");
-  } else if (state.step === 1) {
-    const day = state.pickupDate && formatPickupDate(state.pickupDate);
-    tip = state.otherDay ? t("Kei Problem. Schriib mer s’Datum im nächschte Schritt.", "No problem. Tell me the date in the next step.")
-      : !day ? t(`${leadText()} bruch ich zum Bache. Bi ☕ gits au Kafi.`, `I need ${leadText()} to bake. Days with ☕ have coffee too.`)
-      : isCoffeeDay() ? t(`${day}: da gits au Kafi. Wettsch eine?`, `${day}: there’s coffee too. Would you like one?`) : t(`${day} isch notiert.`, `${day} it is.`);
-  } else {
-    tip = isSent() ? (saved.id ? t(`Merci! Bstellig ${Number(saved.id)} isch gspeicheret. Schick no d’Mail ab, denn mäld ich mi.`, `Thank you! Order ${Number(saved.id)} is saved. Send the email too, and I’ll get back to you.`) : t("Merci! Schick d’Mail no ab, denn mäld ich mi.", "Thank you! Send the email and I’ll get back to you.")) : t("Alles parat! Zahle tuesch erscht nach de Bstätigung.", "All set! You only pay after the confirmation.");
-  }
-  if (nudge) tip = nudge;
-  const hint = $("buhu-hint");
-  if (hint.dataset.tip === tip + mix) return;
-  hint.dataset.tip = tip + mix;
-  hint.textContent = tip;
-  if (mix) {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "quiet"; b.textContent = t("Buhu, misch du!", "Buhu, you choose!");
-    b.addEventListener("click", buhuMix);
-    hint.appendChild(b);
-  }
-}
-
-/* --- Menü ufem Handy ----------------------------------------------------------- */
-function toggleMenu(open) {
-  $("site-nav").classList.toggle("open", open);
-  $("menu-btn").setAttribute("aria-expanded", String(open));
-}
-$("menu-btn").addEventListener("click", () => toggleMenu($("menu-btn").getAttribute("aria-expanded") !== "true"));
-document.addEventListener("click", (e) => { if (!e.target.closest("#menu-btn")) toggleMenu(false); });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && $("site-nav").classList.contains("open")) { toggleMenu(false); $("menu-btn").focus(); }
-});
-
-/* --- Sprach umschalte --------------------------------------------------------- */
-const PAGE_TITLE = [document.title, "BuhuBakery: handmade cookies and dessert near Zurich"];
-function setLang(next) {
-  lang = next; nudge = "";
-  try { localStorage.setItem("buhu_lang", lang); } catch (e) { /* egal */ }
-  document.documentElement.lang = t("de-CH", "en");
-  document.title = t(...PAGE_TITLE);
-  document.querySelectorAll("[data-en]").forEach((el) => {
-    el.dataset.gsw ??= el.innerHTML;
-    el.innerHTML = t(el.dataset.gsw, el.dataset.en);
-  });
-  [["enLabel", "aria-label", "gswLabel"], ["enAlt", "alt", "gswAlt"]].forEach(([en, attr, gsw]) => {
-    document.querySelectorAll(attr === "alt" ? "[data-en-alt]" : "[data-en-label]").forEach((el) => {
-      el.dataset[gsw] ??= el.getAttribute(attr);
-      el.setAttribute(attr, t(el.dataset[gsw], el.dataset[en]));
-    });
-  });
-  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  document.querySelectorAll(".progress button").forEach((b, i) => { b.textContent = t(STEPS[i][0], STEPS[i][2]); });
-  COOKIE_SIZES.forEach((g) => { document.querySelector(`[data-cookie-size="${g.id}"] strong`).textContent = sizeName(g); });
-  PACKAGING.forEach((p) => {
-    const b = document.querySelector(`[data-pack="${p.id}"]`);
-    b.querySelector("strong").textContent = t(p.label, p.en[0]);
-    b.querySelector("small").textContent = t(p.note, p.en[1]);
-  });
-  $("sortiment-allergy").textContent = ALLERGY_FULL();
-  $("faq-allergy").textContent = ALLERGY_FULL() + t(" Was suscht no drin isch, staht bi jedere Sorte – das chunt vo de zuegchaufte Guetzli und de Schoggi.",
-    " Anything else is listed with each cookie. It comes from the bought biscuits and the chocolate.");
-  renderPosters();
-  renderComingSoon();
-  render();
-}
-document.querySelector(".lang").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-lang]");
-  if (!b) return;
-  setLang(b.dataset.lang);
-  // Uf em schmale Handy verschwindet de aktiv Chnopf: de Fokus gaht zum andere.
-  if (!b.offsetParent) document.querySelector('.lang [aria-pressed="false"]').focus();
-});
-
-setLang(lang);
-
-loadSettings();
-</script>
-
+<script src="shop.js"></script>
 </body>
 </html>
