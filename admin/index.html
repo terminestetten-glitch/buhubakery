@@ -40,6 +40,7 @@
     <nav aria-label="Admin">
       <button type="button" data-tab="orders"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Bstellige</span><span class="badge" id="new-count"></span></button>
       <button type="button" data-tab="calendar"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/><rect width="18" height="18" x="3" y="4" rx="2"/></svg><span>Kaländer</span></button>
+      <button type="button" data-tab="recipes"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Rezept</span></button>
       <button type="button" data-tab="settings"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><span>Iistellige</span></button>
     </nav>
     <a class="shop" href="../" aria-label="Zum Shop"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4M2 7h20M4.4 3.6 2 7v3a2 2 0 0 0 2 2 2.7 2.7 0 0 0 1.6-.6.7.7 0 0 1 .8 0 2.7 2.7 0 0 0 3.2 0 .7.7 0 0 1 .8 0 2.7 2.7 0 0 0 3.2 0 .7.7 0 0 1 .8 0 2.7 2.7 0 0 0 3.2 0 .7.7 0 0 1 .8 0A2.7 2.7 0 0 0 20 12a2 2 0 0 0 2-2V7l-2.4-3.4A2 2 0 0 0 17.8 2H6.2a2 2 0 0 0-1.8 1.6"/></svg><span>Zum Shop</span></a>
@@ -75,6 +76,11 @@
         <p class="meta">Das gilt, wenn für en Tag nüt anders iigstellt isch.</p>
         <div id="week"></div>
       </div>
+    </section>
+
+    <section data-panel="recipes" hidden>
+      <div class="title"><h1 class="t-1">Rezept</h1><button type="button" class="btn small-btn" id="recipe-new" hidden>Neus Rezept</button></div>
+      <div id="recipes"></div>
     </section>
 
     <section data-panel="settings" hidden>
