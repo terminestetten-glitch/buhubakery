@@ -18,6 +18,14 @@
 - **Die gemalten Bilder** (Café, Laden, Teller am Fenster) gehören zum neuen Design. Die Regel «keine gemalten Ladenbilder» vom 23.12.2026 gilt dafür nicht mehr. Andere nicht ungefragt dazunehmen.
 - **Bei jeder neuen Gestaltung prüfen, dass keine Funktion verloren geht** (Marc, 24.12.2026).
 
+### Bestellen (Marc, 25.12.2026)
+- Tüte: Cookie-Grösse zuoberst, dann Anzahl, dann Sorten. Die Preisleiste nennt die Grösse.
+- Abhole: Tag und Kaffee links, Name und Kontakt rechts, alles auf einem Laptop-Bildschirm. Am Handy passt es ohne Kaffee-Tag ganz auf den Bildschirm; die Bemerkung geht dort erst auf Wunsch auf (`noteOpen`), die Zusammenfassung ist eine Zeile (`sumOpen`).
+- Pause: ein Schild hängt auf der Startseite (`pauseHome`), alle Knöpfe führen zu den Cookies statt zur Tüte. Der letzte Stand der Pause wird im Browser gemerkt, damit der offene Laden nicht kurz aufblitzt.
+- Die letzte Bestellung bleibt auf dem Gerät (`mine`, `buhu_last`): Tag und Inhalt, **nie Name, Kontakt oder Bemerkung**. Nach der Abholung «Nomal die gliich Tüte?».
+- Die gewählte Verpackung sieht man auf der Bestellung (`bagArt`): Tüte, Tüte mit Bändeli, oder offene Box. **Die Geschenkbox ist einfach eine weisse Cookie-Box**, ohne Schleife.
+- **Tüte und Verpackung sind gemalt, die Cookies bleiben realistisch.**
+
 ### Aufbau
 - `index.html`: Startseite und Über mich als fester Text. `shop.js` zeichnet alles beim Bestellen in `#flow`, `shop.css` gestaltet es. Kein Build.
 - **Eigene Seiten mit Adresse hinter dem #:** `#sorte-lotus` (eine Sorte), `#tuete`, `#chorb`, `#abhole`, `#merci`, `#ueber-mich`. Der Zurück-Knopf vom Browser funktioniert. `#sortiment`, `#bestellen` und `#froege` sind Stellen auf der Startseite, das alte `#cafe` führt zur Tüte. Neue Seite: `HASHES`, `PAGES` und `TITLES` in `shop.js`.
@@ -34,7 +42,7 @@ Website für das Cookie-Business «Buhu Bakery» (Schweiz). Die erste Idee vom U
 **Hosting:** GitHub Pages über `.github/workflows/deploy.yml`, jeder Push auf `main` ist sofort live. Darum zuerst Vorschau zeigen und auf ein klares Ja warten.
 
 ## Preise: Mengenrabatt (User, 04.09.2026)
-Prozentual, damit er bei allen Cookie-Grössen stimmt: 4 Cookies 5 % · 6 Cookies 8 % · 12 Cookies 12 % (`BAG_SIZES`).
+Prozentual, damit er bei allen Cookie-Grössen stimmt: ab 6 Cookies, bei 4 gibt es bewusst keinen (Marc, 25.12.2026): 6 Cookies 8 % · 12 Cookies 12 % (`BAG_SIZES`).
 Auf 5 Rappen gerundet (`round05`). Der Soft-Melt-Zuschlag (0.50) wird **nicht** rabattiert.
 
 ## «Ein Biss»-Bonus (User, 04.09.2026)
