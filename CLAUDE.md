@@ -167,3 +167,8 @@ kein Schweizerdeutsch". Alles ist auf **Züridütsch** vereinheitlicht. Beim Sch
 - **Tageslimit:** aus, bis Laura es einschaltet (`limitOn`, `dayLimit`, mindestens 18). Die Datenbank prüft es beim Abschicken, der Shop erfährt nur, welche Tage voll sind (`shop_full_days`).
 - **Rezeptrechner:** Jedes Rezept kann eine Grösse haben (`gram`), andere Grössen werden nach Gewicht umgerechnet. Ohne Grösse rechnet er wie früher.
 - **Live seit 25.12.2026** (Marcs Ja), die Datenbank ist nachgeführt. Bei künftigen Änderungen an den SQL-Dateien: zuerst die Datenbank, dann die Website.
+
+## Verwaltung unter /verwaltung/ (Marc, 25.12.2026)
+- Lauras Buchhaltung, Lager und Produktion laufen unter `/verwaltung/`. **Der Ordner wird erzeugt, nie hier ändern:**
+  Quelle ist das Repo `MarcHonegger/buhubakery-admin`, kopiert mit `veroeffentlichen.sh`. Texte dort sind Hochdeutsch.
+- Gleiche Datenbank und gleiche Anmeldung wie `/admin/`. Nicht verlinken und nicht in `sitemap.xml` eintragen.

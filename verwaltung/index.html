@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe79f">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BuhuBakery – Verwaltung</title>
+  <link rel="icon" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+
+  <!-- Nur eigener Code darf laufen, Daten gehen nur an die Datenbank. Barcodes schlägt Open Food Facts nach. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src https://emuscipoldoewlwlzgml.supabase.co https://world.openfoodfacts.org; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="app.css?v7">
+</head>
+<body>
+
+  <!-- Kurzer Startbildschirm, damit nie eine weisse Seite dasteht -->
+  <div id="start" class="anmeldung">
+    <div class="anmeldung__karte">
+      <img class="anmeldung__logo" src="assets/buhu-klein.webp" alt="">
+      <div class="laedt"><span class="laedt__punkt"></span>Einen Moment …</div>
+      <noscript>
+        <p style="color:var(--rot)">Für diese Seite muss JavaScript erlaubt sein.</p>
+      </noscript>
+    </div>
+  </div>
+
+  <!-- Anmeldung: wird ausgeblendet, sobald man eingeloggt ist -->
+  <div id="anmeldung" class="anmeldung" hidden>
+    <form class="anmeldung__karte" id="anmeldeformular">
+      <img class="anmeldung__logo" src="assets/buhu-klein.webp" alt="">
+      <h1>BuhuBakery Verwaltung</h1>
+      <p>Buchhaltung, Lager und Produktion an einem Ort.</p>
+      <button class="knopf knopf--haupt" type="button" id="anm_passkey">Mit Passkey anmelden</button>
+      <p class="anmeldung__oder">oder mit Passwort</p>
+      <input type="email" id="anm_mail" placeholder="E-Mail" aria-label="E-Mail" autocomplete="username" required>
+      <input type="password" id="anm_pass" placeholder="Passwort" aria-label="Passwort" autocomplete="current-password" required>
+      <button class="knopf" type="submit">Anmelden</button>
+      <p id="anm_meldung" role="alert"></p>
+      <p class="version" data-version>—</p>
+    </form>
+  </div>
+
+  <!-- Die eigentliche Anwendung -->
+  <div id="anwendung" hidden>
+    <header class="kopf">
+      <img class="kopf__bild" src="assets/buhu-klein.webp" alt="">
+      <h1 id="titel">Übersicht</h1>
+      <!-- Auf dem Handy liegt diese Leiste unten, auf dem Computer oben -->
+      <nav class="nav" id="navigation" aria-label="Bereiche">
+        <button class="nav__knopf" data-seite="uebersicht"><span data-symbol="haus"></span>Übersicht</button>
+        <button class="nav__knopf" data-seite="buchhaltung"><span data-symbol="geld"></span>Buchhaltung</button>
+        <button class="nav__knopf" data-seite="lager"><span data-symbol="kuehl"></span>Lager</button>
+        <button class="nav__knopf" data-seite="produktion"><span data-symbol="cookie"></span>Produktion</button>
+      </nav>
+      <button class="knopf knopf--rund" id="konto" aria-label="Konto" data-symbol="person"></button>
+    </header>
+
+    <main class="seite" id="inhalt"></main>
+  </div>
+
+  <div id="toasts" role="status"></div>
+
+  <script src="start.js?v7"></script>
+  <script type="module" src="js-v7/app.js"></script>
+</body>
+</html>
