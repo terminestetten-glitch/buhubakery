@@ -19,6 +19,9 @@ create table if not exists public.shop_recipes (
   updated_at  timestamptz not null default now()
 );
 
+-- Für welche Cookie-Grösse das Rezept geschrieben ist (Gramm). null = noch nicht gewählt
+alter table public.shop_recipes add column if not exists gram int check (gram in (15, 25, 64));
+
 alter table public.shop_recipes enable row level security;
 revoke all on public.shop_recipes from anon, authenticated;
 grant select, insert, update, delete on public.shop_recipes to authenticated;

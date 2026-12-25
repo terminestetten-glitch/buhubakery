@@ -186,6 +186,10 @@ body:is([data-page="cookie"], [data-page="thanks"], [data-page="about"]) .strip 
 @media (hover: hover) { .week button:not(:disabled):hover { background: var(--soft); } }
 .week [aria-pressed="true"] { background: var(--honey) !important; box-shadow: var(--stamp); }
 .week [aria-pressed="true"] small { color: var(--ink); }
+/* Grossi Bstellige (18, 24, 36) */
+.big { margin-top: 10px; }
+.big .meta { margin-top: 8px; }
+.big .link { min-height: 0; padding: 4px 0; }
 .cal .msg { min-height: 24px; margin-top: 14px; }
 p.msg:has(> .i) { display: block; }
 p.msg .i { display: inline-block; vertical-align: -3px; margin-right: 6px; }

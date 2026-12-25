@@ -22,7 +22,7 @@
 - `index.html`: Startseite und Über mich als fester Text. `shop.js` zeichnet alles beim Bestellen in `#flow`, `shop.css` gestaltet es. Kein Build.
 - **Eigene Seiten mit Adresse hinter dem #:** `#sorte-lotus` (eine Sorte), `#tuete`, `#chorb`, `#abhole`, `#merci`, `#ueber-mich`. Der Zurück-Knopf vom Browser funktioniert. `#sortiment`, `#bestellen` und `#froege` sind Stellen auf der Startseite, das alte `#cafe` führt zur Tüte. Neue Seite: `HASHES`, `PAGES` und `TITLES` in `shop.js`.
 - **Ablauf in 3 Schritten:** Tüte (Anzahl, Sorten, Cookie-Grösse, Soft Melt) → Chorb (mehrere Tüten, Verpackung) → Abhole (Tag, Kaffee an Kaffee-Tagen, Name, Kontakt).
-- Tüten mit 4, 6 oder 12 Cookies, eine Tüte muss voll sein. Sie wächst mit (`fitSize`), bis jemand die Anzahl selber wählt. Was beim Verkleinern keinen Platz hat, kommt zurück (`parked`). «Ein Biss» hat einen Platz mehr, den Buhu füllt und wieder leert (`bonus`). «Misch mer eini» füllt auf. Mehr als 12: vorbereitete Mail (`requestMail`).
+- Tüten mit 4, 6 oder 12 Cookies, eine Tüte muss voll sein. Sie wächst mit (`fitSize`), bis jemand die Anzahl selber wählt. Was beim Verkleinern keinen Platz hat, kommt zurück (`parked`). «Ein Biss» hat einen Platz mehr, den Buhu füllt und wieder leert (`bonus`). «Misch mer eini» füllt auf. «12+» öffnet 18, 24 und 36 (siehe «Ausbau Admin»), noch mehr: vorbereitete Mail (`requestMail`).
 - Tüte und Chorb überleben das Neuladen der Seite, Name und Kontakt werden nicht im Browser gespeichert.
 - **Verpackung:** Papiertüte inbegriffen, «Schöni Verpackig» 0.50 / ab 10 Cookies 1.00 / ab 30 Cookies 2.50, Geschenkbox 2.50, pro Bestellung (`PACKAGING`). «Jede Cookie einzeln schön verpackt» 0.50 pro Cookie (`WRAP_PRICE`).
 - Kaffee: Cappuccino, Espresso, Kaffee Crème, nur an Kaffee-Tagen. Einwegbecher ist Standard. Kalender: 3 Wochen, danach «Es spöters Datum».
@@ -150,3 +150,12 @@ kein Schweizerdeutsch". Alles ist auf **Züridütsch** vereinheitlicht. Beim Sch
 - Bereich «Rezept» in `/admin/`: Rezepte mit Anzahl Cookies eintragen, danach rechnet die Seite die Mengen für jede Anzahl um.
 - **Kundinnen dürfen die Rezepte nie sehen.** Sie stehen nur in der Tabelle `shop_recipes` (`datenbank/rezepte.sql`), lesbar nur für `shop_admins`. **Nie ein echtes Rezept in den Code, in diese Datei oder in einen Pull Request schreiben:** Repo und Website sind öffentlich.
 - Gerundet wird nur bei der Anzeige: Gramm ganz (unter 10 g auf 0.1), Löffel und Stück als Bruch, mit «ca.», wenn es nicht genau aufgeht.
+
+## Ausbau Admin (Marc, 25.12.2026)
+- **Back-Tisch pro Tag:** eine Zeile pro Sorte, eine Spalte pro Grösse, Haken wenn gebacken. Der Haken merkt sich die Mengen (`secret.baked`): kommt eine Bestellung dazu, geht er weg und «8 scho bache» steht da.
+- **Eine Zeile pro Bestellung mit dem einen nächsten Schritt** (`nextStep`): Bstätige → Isch zahlt → Isch abgholt (erst am Abholtag). Antippen zeigt alles andere. Nach «Bstätige» und «Absäge» ist die Nachricht in der Sprache der Kundin parat, Laura schickt sie selber.
+- **Adresse und TWINT-Nummer** stehen in `shop_private`, lesbar nur für `shop_admins`. Nie in `shop_settings`, nie in den Code.
+- **Grosse Bestellungen:** ab 18 Cookies in der ganzen Bestellung (`BIG` in `shop.js` und `admin/admin.js`, 18 in `shop.sql` und `bestell-mail.sql`) ist es eine Aafrag. Laura nimmt an oder sagt ab. Vorher zählt sie nicht beim Backen, aber beim Tageslimit. 18, 24 und 36 haben den Rabatt der 12er-Tüte.
+- **Tageslimit:** aus, bis Laura es einschaltet (`limitOn`, `dayLimit`, mindestens 18). Die Datenbank prüft es beim Abschicken, der Shop erfährt nur, welche Tage voll sind (`shop_full_days`).
+- **Rezeptrechner:** Jedes Rezept kann eine Grösse haben (`gram`), andere Grössen werden nach Gewicht umgerechnet. Ohne Grösse rechnet er wie früher.
+- **Vor dem Live-Schalten** zuerst die drei SQL-Dateien ausführen, siehe `datenbank/README.md`.
