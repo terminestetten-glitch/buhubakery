@@ -7,6 +7,8 @@
 .tog input:focus-visible + .sw { outline: 3px solid var(--link); outline-offset: 3px; }
 .badge:empty { display: none; }
 
+html { scroll-padding: 90px 0 24px; }
+
 /* --- Aamälde --- */
 #login { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 60px; align-items: center; width: min(960px, 100% - 64px); min-height: 100vh; min-height: 100svh; margin: 0 auto; padding: 24px 0; }
 #login[hidden] { display: none; }
@@ -175,6 +177,7 @@ select.field { font: inherit; color: inherit; }
 }
 /* Handy: d'Bereich ligged une, wo de Duume isch */
 @media (max-width: 760px) {
+  html { scroll-padding: 16px 0 100px; }
   #login { display: flex; flex-direction: column; justify-content: flex-end; gap: 0; width: calc(100% - 24px); padding: 12px 0; }
   #login > img { width: 250px; margin-bottom: -20px; }
   #login .card { position: relative; width: 100%; padding: 22px 20px 14px; border-radius: var(--r) var(--r) var(--r-end) var(--r-end); }
