@@ -5,7 +5,8 @@
 --
 -- Wer darf was?
 --   Kundinnen (ohne Anmeldung): Einstellungen lesen, eine Bestellung abschicken.
---   Laura (steht in shop_admins): Bestellungen sehen und ändern, Einstellungen speichern.
+--   Laura (steht in shop_admins): Bestellungen sehen und ändern, Einstellungen speichern,
+--     dazu shop_private (Adresse, TWINT-Nummer, was gebacken ist): das liest nur sie.
 --   Alle anderen: nichts. Auch wer sich irgendwie ein Konto anlegt, sieht nichts.
 -- ============================================================
 
@@ -34,10 +35,49 @@ create table if not exists public.shop_orders (
 );
 create index if not exists shop_orders_pickup_idx on public.shop_orders (pickup_date);
 
+-- Nur für den Admin: Adresse und TWINT-Nummer für die Bestätigung, Haken vom Back-Tisch
+create table if not exists public.shop_private (
+  id         int primary key default 1 check (id = 1),
+  data       jsonb not null default '{}'::jsonb check (jsonb_typeof(data) = 'object' and length(data::text) <= 50000),
+  updated_at timestamptz not null default now()
+);
+insert into public.shop_private (id) values (1) on conflict (id) do nothing;
+
 -- Steht die angemeldete Person in shop_admins?
 create or replace function public.shop_is_admin()
 returns boolean language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.shop_admins where user_id = (select auth.uid()));
+$$;
+
+-- Wie viele Cookies hat eine Bestellung?
+create or replace function public.shop_cookie_count(p_items jsonb)
+returns int language sql immutable set search_path = '' as $$
+  select coalesce(sum((l ->> 'n')::int), 0)::int
+  from jsonb_path_query(p_items, '$.bags[*].lines[*]') l
+  where l ->> 'n' ~ '^[0-9]{1,3}$';
+$$;
+
+-- Tageslimit in Cookies, null = ausgeschaltet. Nie unter 18: so passt jede normale Bestellung auf einen leeren Tag.
+create or replace function public.shop_day_limit()
+returns int language sql stable security definer set search_path = '' as $$
+  select case when (data ->> 'limitOn')::boolean then greatest(coalesce((data ->> 'dayLimit')::int, 40), 18) end
+  from public.shop_settings where id = 1;
+$$;
+
+-- Hat der Tag noch Platz? Ab 18 Cookies ist es eine Anfrage, die Laura selber annimmt oder absagt:
+-- die geht, solange der Tag nicht schon voll ist.
+create or replace function public.shop_day_fits(p_used bigint, p_cookies int, p_limit int)
+returns boolean language sql immutable set search_path = '' as $$
+  select p_limit is null or (p_used < p_limit and (p_cookies >= 18 or p_used + p_cookies <= p_limit));
+$$;
+
+-- Welche Tage sind für so viele Cookies voll? Der Shop erfährt nur die Daten, nie die Bestellungen.
+create or replace function public.shop_full_days(p_cookies int)
+returns setof date language sql stable security definer set search_path = '' as $$
+  select o.pickup_date from public.shop_orders o
+  where o.status <> 'cancelled' and o.pickup_date >= (now() at time zone 'Europe/Zurich')::date
+  group by o.pickup_date
+  having not public.shop_day_fits(sum(public.shop_cookie_count(o.items)), coalesce(p_cookies, 0), public.shop_day_limit());
 $$;
 
 -- Bestellung abschicken. Prüft alles, was eine Kundin schicken kann.
@@ -57,7 +97,8 @@ begin
   if p_items is null or jsonb_typeof(p_items) <> 'object'
      or jsonb_typeof(p_items -> 'bags') is distinct from 'array'
      or jsonb_array_length(p_items -> 'bags') not between 1 and 30
-     or length(p_items::text) > 20000 then
+     or length(p_items::text) > 20000
+     or public.shop_cookie_count(p_items) < 1 then
     raise exception 'bad_items';
   end if;
   if p_total is null or p_total < 0 or p_total > 5000 then
@@ -78,6 +119,12 @@ begin
   if (select count(*) from public.shop_orders where created_at > now() - interval '1 hour') >= 40 then
     raise exception 'too_many';
   end if;
+  -- Tageslimit. Erst nach der Sperre, sonst könnten zwei gleichzeitig den letzten Platz nehmen.
+  if p_pickup is not null and not public.shop_day_fits(
+    (select coalesce(sum(public.shop_cookie_count(items)), 0) from public.shop_orders where pickup_date = p_pickup and status <> 'cancelled'),
+    public.shop_cookie_count(p_items), public.shop_day_limit()) then
+    raise exception 'day_full';
+  end if;
 
   insert into public.shop_orders (name, contact, pickup_date, note, items, total)
   values (trim(p_name), trim(p_contact), p_pickup, coalesce(trim(p_note), ''), p_items, p_total)
@@ -89,10 +136,12 @@ end $$;
 alter table public.shop_admins   enable row level security;
 alter table public.shop_settings enable row level security;
 alter table public.shop_orders   enable row level security;
+alter table public.shop_private  enable row level security;
 
-revoke all on public.shop_admins, public.shop_settings, public.shop_orders from anon, authenticated;
+revoke all on public.shop_admins, public.shop_settings, public.shop_orders, public.shop_private from anon, authenticated;
 grant select on public.shop_settings to anon, authenticated;
 grant update (data, updated_at) on public.shop_settings to authenticated;
+grant select, update (data, updated_at) on public.shop_private to authenticated;
 grant select, delete on public.shop_orders to authenticated;
 grant update (status, paid) on public.shop_orders to authenticated;
 
@@ -100,6 +149,10 @@ drop policy if exists shop_settings_read on public.shop_settings;
 create policy shop_settings_read on public.shop_settings for select to anon, authenticated using (true);
 drop policy if exists shop_settings_write on public.shop_settings;
 create policy shop_settings_write on public.shop_settings for update to authenticated
+  using ((select public.shop_is_admin())) with check ((select public.shop_is_admin()));
+
+drop policy if exists shop_private_admin on public.shop_private;
+create policy shop_private_admin on public.shop_private for all to authenticated
   using ((select public.shop_is_admin())) with check ((select public.shop_is_admin()));
 
 drop policy if exists shop_orders_read on public.shop_orders;
@@ -114,3 +167,6 @@ revoke all on function public.shop_is_admin() from public, anon;
 grant execute on function public.shop_is_admin() to authenticated;
 revoke all on function public.shop_place_order(text, text, date, text, jsonb, numeric) from public;
 grant execute on function public.shop_place_order(text, text, date, text, jsonb, numeric) to anon, authenticated;
+revoke all on function public.shop_cookie_count(jsonb), public.shop_day_limit(), public.shop_day_fits(bigint, int, int) from public, anon, authenticated;
+revoke all on function public.shop_full_days(int) from public;
+grant execute on function public.shop_full_days(int) to anon, authenticated;
