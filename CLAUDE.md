@@ -166,4 +166,4 @@ kein Schweizerdeutsch". Alles ist auf **Züridütsch** vereinheitlicht. Beim Sch
 - **Grosse Bestellungen:** ab 18 Cookies in der ganzen Bestellung (`BIG` in `shop.js` und `admin/admin.js`, 18 in `shop.sql` und `bestell-mail.sql`) ist es eine Aafrag. Laura nimmt an oder sagt ab. Vorher zählt sie nicht beim Backen, aber beim Tageslimit. 18, 24 und 36 haben den Rabatt der 12er-Tüte.
 - **Tageslimit:** aus, bis Laura es einschaltet (`limitOn`, `dayLimit`, mindestens 18). Die Datenbank prüft es beim Abschicken, der Shop erfährt nur, welche Tage voll sind (`shop_full_days`).
 - **Rezeptrechner:** Jedes Rezept kann eine Grösse haben (`gram`), andere Grössen werden nach Gewicht umgerechnet. Ohne Grösse rechnet er wie früher.
-- **Vor dem Live-Schalten** zuerst die drei SQL-Dateien ausführen, siehe `datenbank/README.md`.
+- **Live seit 25.12.2026** (Marcs Ja), die Datenbank ist nachgeführt. Bei künftigen Änderungen an den SQL-Dateien: zuerst die Datenbank, dann die Website.
