@@ -15,7 +15,7 @@
 - **Schrift:** Baloo 2 für Titel, Nunito für Text (beide lokal in `assets/fonts/`). Nichts unter 12 px.
 - **Knöpfe** sehen aus wie gestempelt (dunkler Rand, Schatten rechts unten). Pro Bereich nur ein honiggelber Hauptknopf. Alles zum Antippen mindestens 44 px.
 - **Bewegung nur ruhig und kurz:** Seitenwechsel, Fenster, ein Cookie fällt in die Tüte. Mit «Bewegung reduzieren» bewegt sich nichts.
-- **Buhu fliegt auf der Startseite beim Scrollen mit** (Marc, 31.12.2026; vorher stand er still): Er schrumpft aus dem grossen Bild und fliegt von einem freien Platz zum nächsten (`beeSpots` in `shop.js`), nie auf einen Text. Er bewegt sich nur, wenn jemand scrollt. Beim Bestellen fliegt er nicht. Neuer Bereich auf der Startseite: dort auch einen Platz eintragen.
+- **Buhu fliegt auf der Startseite beim Scrollen mit** (Marc, 31.12.2026; vorher stand er still): Er schrumpft aus dem grossen Bild und gleitet **ohne Sprünge, direkt am Scrollen hängend** durch freie Plätze die Seite hinunter (`beeSpots`, `beeMeasure` in `shop.js`). Text und Knöpfe liegen über ihm. Beim Bestellen fliegt er nicht. Unterwegs tropft Honig auf einige Knöpfe (`beeHoney`), Lauras Bild ist zuerst verschwommen und wird durch den Honiglöffel scharf (`beeSharp`), zuunterst fliegt er ins grosse Logo und wird zum Logo (`.seal`). Neuer Bereich auf der Startseite: dort auch einen Platz eintragen.
 - **Die gemalten Bilder** (Café, Laden, Teller am Fenster) gehören zum neuen Design. Die Regel «keine gemalten Ladenbilder» vom 23.12.2026 gilt dafür nicht mehr. Andere nicht ungefragt dazunehmen.
 - **Bei jeder neuen Gestaltung prüfen, dass keine Funktion verloren geht** (Marc, 24.12.2026).
 
@@ -128,7 +128,10 @@ kein Schweizerdeutsch". Alles ist auf **Züridütsch** vereinheitlicht. Beim Sch
   Der Shop selber bleibt Züridütsch.
 - Zusatzseiten: `cookies-bestellen/` und `dessert-zuerich/`, Gestaltung in `seiten.css`.
   **Preise, Rabatte, Sorten und Allergene stehen dort nochmals als Text** – bei Änderungen in
-  `COOKIES`, `COOKIE_SIZES`, `BAG_SIZES` oder bei der Verpackung dort und im JSON-LD im `<head>` nachziehen.
+  `COOKIES`, `COOKIE_SIZES`, `BAG_SIZES` oder bei der Verpackung dort und beim `priceRange` im JSON-LD der Startseite nachziehen.
+- **Keine `Product`-Einträge im JSON-LD der Startseite** (31.12.2026): Google meldete sie als Fehler. Google will sie nur auf Seiten mit einem einzigen Produkt.
+- **`en/` ist die englische Google-Seite** (31.12.2026), das Gegenstück zu `cookies-bestellen/` (per `hreflang` verbunden). Preise, Sorten und Allergene stehen auch dort: immer beide nachziehen. Ihre Links öffnen den Shop auf Englisch.
+- Buhu auf der Startseite: Handys laden `buhu-baker-640.webp`. Wird Buhu neu gezeichnet, beide Dateien ersetzen.
 - Neue Seite → auch in `sitemap.xml` eintragen. Teilen-Bild: `assets/teilen.jpg`.
 - Keine Strasse in den strukturierten Daten (Adresse ist bewusst nicht öffentlich), keine erfundenen Bewertungen.
 

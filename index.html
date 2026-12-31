@@ -59,36 +59,7 @@
    "priceRange": "CHF 1.50–5.00",
    "currenciesAccepted": "CHF",
    "paymentAccepted": "TWINT",
-   "menu": "https://buhubakery.ch/cookies-bestellen/",
-   "makesOffer": [
-    {
-     "@type": "Offer",
-     "priceCurrency": "CHF",
-     "price": "5.00",
-     "itemOffered": {
-      "@type": "Product",
-      "name": "Cookie «Mocke» (64 g)"
-     }
-    },
-    {
-     "@type": "Offer",
-     "priceCurrency": "CHF",
-     "price": "2.00",
-     "itemOffered": {
-      "@type": "Product",
-      "name": "Cookie «Zwei Biss» (25 g)"
-     }
-    },
-    {
-     "@type": "Offer",
-     "priceCurrency": "CHF",
-     "price": "1.50",
-     "itemOffered": {
-      "@type": "Product",
-      "name": "Cookie «Ein Biss» (15 g)"
-     }
-    }
-   ]
+   "menu": "https://buhubakery.ch/cookies-bestellen/"
   },
   {
    "@type": "WebSite",
@@ -106,7 +77,7 @@
 </script>
 <script>
 /* De gross Buhu wird nur uf de Startsiite sofort glade, nöd wenn öpper direkt zur Tüte chunt */
-if (!/^#(tuete|cafe|chorb|abhole|merci|ueber-mich|sorte-)/.test(location.hash)) document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: "assets/buhu-baker.webp", fetchPriority: "high" }));
+if (!/^#(tuete|cafe|chorb|abhole|merci|ueber-mich|sorte-)/.test(location.hash)) document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: "assets/buhu-baker-640.webp", imageSrcset: "assets/buhu-baker-640.webp 640w, assets/buhu-baker.webp 1254w", imageSizes: "(max-width: 760px) 300px, 560px", fetchPriority: "high" }));
 </script>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/baloo-2.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunito.woff2" crossorigin>
@@ -138,7 +109,7 @@ if (!/^#(tuete|cafe|chorb|abhole|merci|ueber-mich|sorte-)/.test(location.hash)) 
       <p data-en="Handmade cookies from Dübendorf near Zurich">Handgmachti Cookies us Dübendorf bi Züri</p>
       <div class="sign" id="pause-sign" role="status" hidden><p class="t-1" data-en="We’re on a break">Mir mached Pause</p><p id="pause-text"></p></div>
       <a class="btn dark" href="#tuete" data-fill>Tüte fülle</a>
-      <img class="bee" src="assets/buhu-baker.webp" alt="De Buhu: e Biene im Geischterkostüm mit Chochmütze und Honiglöffel" data-en-alt="Buhu, a bee in a ghost costume with a chef’s hat and a honey dipper" width="1254" height="1254" loading="lazy">
+      <img class="bee" src="assets/buhu-baker-640.webp" srcset="assets/buhu-baker-640.webp 640w, assets/buhu-baker.webp 1254w" sizes="(max-width: 760px) 300px, 560px" alt="De Buhu: e Biene im Geischterkostüm mit Chochmütze und Honiglöffel" data-en-alt="Buhu, a bee in a ghost costume with a chef’s hat and a honey dipper" width="1254" height="1254" loading="lazy">
     </div>
   </section>
 
@@ -169,7 +140,7 @@ if (!/^#(tuete|cafe|chorb|abhole|merci|ueber-mich|sorte-)/.test(location.hash)) 
 
   <section class="band" aria-labelledby="h-laura">
     <div class="w about">
-      <img src="assets/laura-portrait.webp" alt="Laura vo de Buhu Bakery" data-en-alt="Laura from Buhu Bakery" loading="lazy" width="620" height="660">
+      <div class="shot"><img src="assets/laura-portrait.webp" alt="Laura vo de Buhu Bakery" data-en-alt="Laura from Buhu Bakery" loading="lazy" width="620" height="660"></div>
       <div>
         <h2 class="t-1" id="h-laura" data-en="Hi, I’m Laura.">Hoi, ich bi d’Laura.</h2>
         <p data-en="Buhu Bakery isn’t a big bakehouse or a factory. It’s my little bakery at home.">Buhu Bakery isch kei grossi Backstube und kei Fabrik. Es isch mini chlini Bakery vo dihei.</p>
@@ -236,7 +207,7 @@ if (!/^#(tuete|cafe|chorb|abhole|merci|ueber-mich|sorte-)/.test(location.hash)) 
 
 <footer class="foot" id="site-footer">
   <div class="w">
-    <img src="assets/logo.png" alt="" width="720" height="720" loading="lazy">
+    <span class="seal"><img src="assets/logo.png" alt="" width="720" height="720" loading="lazy"></span>
     <div>
       <b data-en="Legal notice">Impressum</b>
       <span>Buhu Bakery, Laura Blessing, Dübendorf</span>
@@ -247,6 +218,7 @@ if (!/^#(tuete|cafe|chorb|abhole|merci|ueber-mich|sorte-)/.test(location.hash)) 
       <span data-en="Dübendorf, at least &lt;span data-lead&gt;2 days&lt;/span&gt; ahead">Dübendorf, mindeschtens <span data-lead>2 Täg</span> im Vorus</span>
       <a class="link" href="/cookies-bestellen/" data-en="Flavours &amp;amp; prices (German)">Sorte &amp; Priis</a>
       <a class="link" href="/dessert-zuerich/" data-en="Dessert to pick up (German)">Dessert zum Abhole</a>
+      <a class="link" href="/en/" lang="en" hreflang="en">Cookies near Zurich (English)</a>
     </div>
     <div>
       <span data-en="© Buhu Bakery, baked with love in Dübendorf">© Buhu Bakery, mit Liebi bache z’Dübendorf</span>
