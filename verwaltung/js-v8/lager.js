@@ -4,7 +4,7 @@
 // was dort liegt, behält die Nummer aus der Serie, aus der es stammt.
 // ============================================================
 import {
-  db, $, el, esc, chf, menge, datum, heute, tageBis, frist, fristText, fristChip, symbol, dialogKopf,
+  db, $, el, einzeln, esc, chf, menge, datum, heute, tageBis, frist, fristText, fristChip, symbol, dialogKopf, fensterZeigen,
   ORTE, SERIEN, EINHEITEN, STATUS, ortNachOeffnen,
   toast, fehler, frage, formular,
   ladeLaeden, ladeProdukte, ladenMerken, produktMerken, naechsteNummer,
@@ -57,15 +57,16 @@ export async function zeigeLager(wurzel) {
   $('#f-ort').onchange = (e) => { filterOrt = e.target.value; filterFach = 'alle'; aktualisieren(); };
   $('#f-status').onchange = (e) => { filterStatus = e.target.value; aktualisieren(); };
   $('#f-suche').oninput = () => aktualisieren();
-  $('#neu-artikel').onclick = () => artikelErfassen().then((ok) => ok && aktualisieren());
+  $('#neu-artikel').onclick = einzeln(async () => { if (await artikelErfassen()) await aktualisieren(); });
 
   warnTage = await ladeWarntage();
-  await aktualisieren();
+  await aktualisieren(true);
 }
 
-async function aktualisieren() {
+async function aktualisieren(erstesMal = false) {
   try {
     const data = await ladeBestand();
+    if (!$('#regale')) return;
 
     lagerraumZeichnen(data);
     warnungenZeichnen(data);
@@ -90,7 +91,8 @@ async function aktualisieren() {
       if (artikel) artikel.innerHTML = leer('regal', 'Wartet auf die Erweiterung');
       return;
     }
-    fehler(e);
+    if (erstesMal) throw e;
+    if ($('#regale')) fehler(e);
   }
 }
 
@@ -337,6 +339,8 @@ export async function artikelErfassen(vorgabe = {}) {
     // Vorab scannen: füllt Produktname, Menge und – bei Lieferantenetiketten –
     // sogar MHD und Chargennummer schon aus.
     const g = vorgabe.gescannt || {};
+    const nummern = {};
+    let code = null;
 
     const werte = await formular({
       titel: 'Artikel einlagern',
@@ -360,7 +364,7 @@ export async function artikelErfassen(vorgabe = {}) {
           hinweis: 'Ergibt sich aus dem Lagerort.' },
 
         { art: 'ueberschrift', text: 'Menge und Haltbarkeit' },
-        { name: 'menge', label: 'Menge', art: 'zahl', schritt: 'any', min: '0', pflicht: true,
+        { name: 'menge', label: 'Menge', art: 'zahl', ueber0: true, pflicht: true,
           halb: true, wert: g.menge ?? '' },
         { name: 'einheit', label: 'Einheit', art: 'auswahl', optionen: EINHEITEN,
           wert: g.einheit || 'g', halb: true },
@@ -404,6 +408,38 @@ export async function artikelErfassen(vorgabe = {}) {
         fach.closest('.form__feld').hidden = !!kalt;
         if (kalt) fach.value = '';
       },
+
+      speichern: async (w) => {
+        // B hat keine eigene Serie: dann zählt die gewählte Serie, sonst der Ort selbst
+        const serie = w.ort === 'B' ? (w.serie || 'G') : w.ort;
+        // Beim zweiten Versuch die gleiche Nummer: so liegt nie etwas doppelt im Lager
+        code = nummern[serie] ??= await naechsteNummer(serie);
+
+        const produktId = await produktMerken(w.produkt, w.einheit || 'g');
+        const ladenId = await ladenMerken(w.laden) ?? vorgabe.laden_id ?? null;
+
+        const { error } = await db.from('bestand').upsert({
+          code, serie, ort: w.ort,
+          fach: w.fach || null,
+          produkt_id: produktId,
+          laden_id: ladenId,
+          ausgabe_id: w.ausgabe_id || null,
+          kaufdatum: w.kaufdatum,
+          menge: w.menge,
+          restmenge: w.menge,
+          einheit: w.einheit || 'g',
+          mhd: w.mhd,
+          chargen_nr: w.chargen_nr,
+          barcode: g.barcode || null,
+          notiz: w.notiz,
+        }, { onConflict: 'code' });
+        if (error) throw error;
+
+        // Barcode und Gewohnheiten beim Produkt merken – ab jetzt geht es von selbst
+        if (g.barcode) {
+          await barcodeMerken(produktId, g.barcode, { marke: g.marke, menge: w.menge, ladenId });
+        }
+      },
     });
     if (!werte) return false;
 
@@ -411,36 +447,6 @@ export async function artikelErfassen(vorgabe = {}) {
     // und das Formular gleich wieder aufmachen – ohne dass Getipptes verlorengeht.
     if (werte.__knopf === 'scannen') {
       return artikelErfassen(await barcodeEinlesen(vorgabe, werte));
-    }
-
-    // B hat keine eigene Serie: dann zählt die gewählte Serie, sonst der Ort selbst
-    const serie = werte.ort === 'B' ? (werte.serie || 'G') : werte.ort;
-    const code = await naechsteNummer(serie);
-
-    const produktId = await produktMerken(werte.produkt, werte.einheit || 'g');
-    const ladenId = await ladenMerken(werte.laden) ?? vorgabe.laden_id ?? null;
-
-    const { error } = await db.from('bestand').insert({
-      code, serie, ort: werte.ort,
-      fach: werte.fach || null,
-      produkt_id: produktId,
-      laden_id: ladenId,
-      ausgabe_id: werte.ausgabe_id || null,
-      kaufdatum: werte.kaufdatum,
-      menge: werte.menge,
-      einheit: werte.einheit || 'g',
-      mhd: werte.mhd,
-      chargen_nr: werte.chargen_nr,
-      barcode: g.barcode || null,
-      notiz: werte.notiz,
-    });
-    if (error) throw error;
-
-    // Barcode und Gewohnheiten beim Produkt merken – ab jetzt geht es von selbst
-    if (g.barcode) {
-      await barcodeMerken(produktId, g.barcode, {
-        marke: g.marke, menge: werte.menge, ladenId,
-      });
     }
 
     toast(`${code} eingelagert: ${werte.produkt}`);
@@ -573,9 +579,8 @@ export async function artikelDetail(b, danach = aktualisieren) {
       </div>
     </div>`);
 
-  const zu = () => d.remove();
+  const zu = () => weg();
   d.querySelector('.dialog__zue').onclick = zu;
-  d.onclick = (ev) => { if (ev.target === d) zu(); };
 
   const knopf = (name, tun) => {
     const k = d.querySelector(`[data-${name}]`);
@@ -595,6 +600,11 @@ export async function artikelDetail(b, danach = aktualisieren) {
     }
   });
   knopf('loeschen', async () => {
+    const { data: gebraucht, error: e1 } = await db.from('produktion_verbrauch').select('id').eq('bestand_id', b.id).limit(1);
+    if (e1) return fehler(e1);
+    if (gebraucht.length) {
+      return toast(`${b.code} steckt in einer Produktion und bleibt darum im Verlauf. Er stört im Lager nicht.`, 'fehler');
+    }
     if (await frage(`${b.code} endgültig löschen?`, 'Ja, löschen')) {
       const { error } = await db.from('bestand').delete().eq('id', b.id);
       if (error) return fehler(error);
@@ -602,7 +612,12 @@ export async function artikelDetail(b, danach = aktualisieren) {
     }
   });
 
-  document.body.appendChild(d);
+  const weg = fensterZeigen(d, zu);
+}
+
+async function aendern(b, neu) {
+  const { error } = await db.from('bestand').update(neu).eq('id', b.id);
+  if (error) throw error;
 }
 
 // ---------------- Öffnen ----------------
@@ -624,23 +639,23 @@ async function artikelOeffnen(b) {
       { name: 'verbrauchen_bis', label: 'Nach dem Öffnen verbrauchen bis', art: 'datum',
         wert: b.mhd || '',
         hinweis: 'Steht nichts auf der Packung, bleibt das MHD gültig.' },
-      { name: 'restmenge', label: 'Übrige Menge', art: 'zahl', schritt: 'any', min: '0',
+      { name: 'restmenge', label: 'Übrige Menge', art: 'zahl',
         wert: b.restmenge ?? b.menge, halb: true,
         hinweis: `in ${b.einheit}` },
       { name: 'restmenge_ca', label: 'Menge ist nur ungefähr (~)', art: 'schalter', wert: b.restmenge_ca },
     ],
+    speichern: (w) => aendern(b, {
+      status: 'geoeffnet',
+      ort: w.ort,
+      // Fach 3 in Regal G ist nicht Fach 3 in Regal B
+      fach: w.ort === b.ort ? b.fach : null,
+      geoeffnet_am: w.geoeffnet_am,
+      verbrauchen_bis: w.verbrauchen_bis || b.mhd,
+      restmenge: w.restmenge ?? b.menge,
+      restmenge_ca: w.restmenge_ca,
+    }),
   });
   if (!werte) return;
-
-  const { error } = await db.from('bestand').update({
-    status: 'geoeffnet',
-    ort: werte.ort,
-    geoeffnet_am: werte.geoeffnet_am,
-    verbrauchen_bis: werte.verbrauchen_bis || b.mhd,
-    restmenge: werte.restmenge ?? b.menge,
-    restmenge_ca: werte.restmenge_ca,
-  }).eq('id', b.id);
-  if (error) return fehler(error);
 
   toast(werte.ort === b.ort
     ? `${b.code} ist jetzt geöffnet`
@@ -652,17 +667,15 @@ async function restmengeSetzen(b) {
   const werte = await formular({
     titel: `Restmenge ${b.code}`,
     felder: [
-      { name: 'restmenge', label: `Übrige Menge in ${b.einheit}`, art: 'zahl',
-        schritt: 'any', min: '0', pflicht: true, wert: b.restmenge ?? b.menge },
+      { name: 'restmenge', label: `Übrige Menge in ${b.einheit}`, art: 'zahl', pflicht: true, wert: b.restmenge ?? b.menge },
       { name: 'restmenge_ca', label: 'Menge ist nur ungefähr (~)', art: 'schalter', wert: b.restmenge_ca },
     ],
+    speichern: (w) => aendern(b, {
+      restmenge: w.restmenge, restmenge_ca: w.restmenge_ca,
+      ...(w.restmenge <= 0 ? { status: 'aufgebraucht' } : {}),
+    }),
   });
   if (!werte) return;
-
-  const neu = { restmenge: werte.restmenge, restmenge_ca: werte.restmenge_ca };
-  if (werte.restmenge <= 0) neu.status = 'aufgebraucht';
-  const { error } = await db.from('bestand').update(neu).eq('id', b.id);
-  if (error) return fehler(error);
   toast(werte.restmenge <= 0 ? `${b.code} ist aufgebraucht` : 'Restmenge gespeichert');
 }
 
@@ -679,20 +692,35 @@ async function artikelVerschieben(b) {
         optionen: [1, 2, 3, 4, 5, 6].map((n) => ({ wert: n, text: 'Fach ' + n })),
         leerText: '— kein bestimmtes Fach —' },
     ],
+    // Ein Fach gehört zu seinem Regal, und kalte Plätze haben keine
+    beiAenderung: (feld, form) => {
+      const fach = form.querySelector('[name="fach"]');
+      const kalt = !!ORTE[form.querySelector('[name="ort"]').value]?.kalt;
+      if (feld === 'ort' || kalt) fach.value = '';
+      fach.closest('.form__feld').hidden = kalt;
+    },
+    speichern: (w) => aendern(b, { ort: w.ort, fach: w.fach || null }),
   });
   if (!werte) return;
-  const { error } = await db.from('bestand')
-    .update({ ort: werte.ort, fach: werte.fach || null }).eq('id', b.id);
-  if (error) return fehler(error);
   toast(`${b.code} liegt jetzt in ${ORTE[werte.ort].name}${werte.fach ? ', Fach ' + werte.fach : ''}`);
 }
 
 // ---------------- Bearbeiten ----------------
+const FAKTOR = { g: 1, kg: 1000, ml: 1, l: 1000 };
+/** Wird die gekaufte Menge korrigiert, stimmt der Rest sonst nicht mehr. */
+function restNachKorrektur(b, neu) {
+  if (b.status === 'aufgebraucht' || (Number(neu.menge) === Number(b.menge) && neu.einheit === b.einheit)) return {};
+  if (b.status === 'versiegelt') return { restmenge: neu.menge };
+  const verwandt = [['g', 'kg'], ['ml', 'l']].some((p) => p.includes(b.einheit) && p.includes(neu.einheit));
+  const rest = Number(b.restmenge ?? b.menge) * (verwandt ? FAKTOR[b.einheit] / FAKTOR[neu.einheit] : 1);
+  return { restmenge: Math.min(rest, neu.menge) };
+}
+
 async function artikelBearbeiten(b) {
   const werte = await formular({
     titel: `${b.code} bearbeiten`,
     felder: [
-      { name: 'menge', label: 'Gekaufte Menge', art: 'zahl', schritt: 'any', min: '0',
+      { name: 'menge', label: 'Gekaufte Menge', art: 'zahl', ueber0: true,
         pflicht: true, wert: b.menge, halb: true },
       { name: 'einheit', label: 'Einheit', art: 'auswahl', optionen: EINHEITEN, wert: b.einheit, halb: true },
       { name: 'mhd', label: 'Haltbar bis (MHD)', art: 'datum', wert: b.mhd || '', halb: true },
@@ -700,10 +728,9 @@ async function artikelBearbeiten(b) {
       { name: 'kaufdatum', label: 'Kaufdatum', art: 'datum', wert: b.kaufdatum, pflicht: true },
       { name: 'notiz', label: 'Notiz', art: 'notiz', wert: b.notiz || '' },
     ],
+    speichern: (w) => aendern(b, { ...w, ...restNachKorrektur(b, w) }),
   });
   if (!werte) return;
-  const { error } = await db.from('bestand').update(werte).eq('id', b.id);
-  if (error) return fehler(error);
   toast('Gespeichert');
 }
 

@@ -3,8 +3,8 @@
 // Auf einen Monat klicken öffnet die genaue Ansicht mit allen Buchungen.
 // ============================================================
 import {
-  db, $, el, esc, chf, datum, monatsGrenzen, monatsName, summe, symbol, dialogKopf,
-  fehler, laedt, leer,
+  db, $, el, esc, chf, datum, monatsGrenzen, monatsName, summe, symbol, dialogKopf, fensterZeigen,
+  fehler, fehlerText, laedt, leer,
 } from './core.js';
 import { umschalter } from './buchhaltung.js';
 
@@ -12,6 +12,10 @@ const KURZ = ['Jan', 'Feb', 'März', 'April', 'Mai', 'Juni',
               'Juli', 'Aug', 'Sept', 'Okt', 'Nov', 'Dez'];
 
 let jahr = new Date().getFullYear();
+
+/** Welches Jahr beim nächsten Öffnen erscheint. */
+export const jahrWaehlen = (j) => { jahr = j; };
+let lauf = 0;
 
 export async function zeigeJahr(wurzel, geheZu) {
   wurzel.innerHTML = `
@@ -28,10 +32,12 @@ export async function zeigeJahr(wurzel, geheZu) {
   $('#j-zurueck').onclick = () => { jahr--; neuLaden(); };
   $('#j-vor').onclick = () => { jahr++; neuLaden(); };
 
-  await neuLaden();
+  await neuLaden(true);
 }
 
-async function neuLaden() {
+async function neuLaden(erstesMal = false) {
+  const dieser = ++lauf;
+  const gewaehlt = jahr;
   $('#j-zahl').textContent = jahr;
   $('#j-vor').disabled = jahr >= new Date().getFullYear();
 
@@ -44,6 +50,8 @@ async function neuLaden() {
     ]);
     if (aus.error) throw aus.error;
     if (ein.error) throw ein.error;
+    // Inzwischen weitergeblättert oder auf einer anderen Seite?
+    if (dieser !== lauf || gewaehlt !== jahr || !$('#j-summen')) return;
 
     // Pro Monat aufsummieren
     const monate = Array.from({ length: 12 }, () => ({ ein: 0, aus: 0, anzahl: 0 }));
@@ -118,7 +126,8 @@ async function neuLaden() {
     behaelter.innerHTML = '';
     behaelter.appendChild(raster);
   } catch (e) {
-    fehler(e);
+    if (erstesMal) throw e;
+    if (dieser === lauf && $('#j-summen')) fehler(e);
   }
 }
 
@@ -134,9 +143,8 @@ async function monatOeffnen(monatIndex) {
       </div>
     </div>`);
 
-  d.querySelector('.dialog__zue').onclick = () => d.remove();
-  d.onclick = (ev) => { if (ev.target === d) d.remove(); };
-  document.body.appendChild(d);
+  const weg = fensterZeigen(d, () => weg());
+  d.querySelector('.dialog__zue').onclick = weg;
 
   const koerper = d.querySelector('.dialog__form');
 
@@ -236,6 +244,6 @@ async function monatOeffnen(monatIndex) {
         </div>`;
     }).join('');
   } catch (e) {
-    koerper.innerHTML = `<p style="color:var(--rot)">${esc(e.message)}</p>`;
+    koerper.innerHTML = `<p style="color:var(--rot)">${esc(fehlerText(e))}</p>`;
   }
 }

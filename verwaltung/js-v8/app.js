@@ -1,7 +1,7 @@
 // ============================================================
 // Zusammenbau: Anmeldung und Umschalten zwischen den Seiten
 // ============================================================
-import { db, $, $$, esc, fehler, VERSION, symbol, dialogKopf, el } from './core.js';
+import { db, $, $$, esc, fehlerText, mitZeitlimit, fensterZeigen, VERSION, symbol, dialogKopf, el } from './core.js';
 import { zeigeUebersicht } from './uebersicht.js';
 import { zeigeBuchhaltung } from './buchhaltung.js';
 import { zeigeLager } from './lager.js';
@@ -18,10 +18,12 @@ const SEITEN = {
 };
 
 let aktuelleSeite = null;
+let navigation = 0;
 
 export async function geheZu(name) {
   if (!SEITEN[name]) name = 'uebersicht';
   aktuelleSeite = name;
+  const lauf = ++navigation;
   location.hash = name;
 
   const { titel, zeige, reiter = name } = SEITEN[name];
@@ -37,12 +39,13 @@ export async function geheZu(name) {
   try {
     await zeige(inhalt, geheZu);
   } catch (e) {
-    fehler(e);
+    console.error(e);
+    if (lauf !== navigation) return;   // inzwischen auf einer anderen Seite
     // Nicht einfach leer lassen – sichtbar sagen, was schiefging
     inhalt.innerHTML = `
       <div class="karte karte--achtung">
         <div class="karte__kopf"><h2>Diese Seite konnte nicht geladen werden</h2></div>
-        <p>${esc(e.message || e)}</p>
+        <p>${esc(fehlerText(e))}</p>
         <button class="knopf knopf--haupt" style="margin-top:12px" data-neu-laden>Nochmal versuchen</button>
       </div>`;
   }
@@ -58,6 +61,7 @@ let angemeldetAls = '';
 
 function zeigeAnmeldung() {
   startWeg();
+  $$('.overlay').forEach((d) => d.remove());
   $('#anmeldung').hidden = false;
   $('#anwendung').hidden = true;
 }
@@ -95,12 +99,12 @@ $('#anmeldeformular').onsubmit = async (ev) => {
       meldung.textContent =
         error.message.includes('Invalid login') ? 'E-Mail oder Passwort stimmt nicht.'
         : error.message.includes('Email not confirmed') ? 'Der Zugang ist noch nicht bestätigt.'
-        : error.message;
+        : fehlerText(error);
       return;
     }
     await zeigeAnwendung(data.user);
   } catch (e) {
-    meldung.textContent = e.message;
+    meldung.textContent = fehlerText(e);
     console.error(e);
   } finally {
     knopf.disabled = false;
@@ -142,22 +146,20 @@ $('#konto').onclick = () => {
           <button class="knopf" data-ab>Abmelden</button></div>
       </div>
     </div>`);
-  const zu = () => d.remove();
+  const zu = () => weg();
   d.querySelector('.dialog__zue').onclick = zu;
-  d.onclick = (ev) => { if (ev.target === d) zu(); };
   d.querySelector('[data-ab]').onclick = async () => {
     zu();
     await db.auth.signOut({ scope: 'local' });   // nur dieses Gerät
     zeigeAnmeldung();
   };
-  document.body.appendChild(d);
+  const weg = fensterZeigen(d, zu);
 };
 
 // Escape schliesst das oberste Fenster
 document.addEventListener('keydown', (ev) => {
   if (ev.key !== 'Escape') return;
-  const oben = $$('.overlay').at(-1);
-  oben?.querySelector('.dialog__zue, [data-nei]')?.click();
+  $$('.overlay').at(-1)?.schliessen();
 });
 
 // Symbole in die festen Knöpfe einsetzen
@@ -169,14 +171,6 @@ window.addEventListener('hashchange', () => {
   const name = location.hash.slice(1) || 'uebersicht';
   if (name !== aktuelleSeite) geheZu(name);
 });
-
-/** Wartet höchstens so lange – sonst gibt es eine klare Meldung statt endloser Stille. */
-function mitZeitlimit(versprechen, ms, text) {
-  return Promise.race([
-    versprechen,
-    new Promise((_, ablehnen) => setTimeout(() => ablehnen(new Error(text)), ms)),
-  ]);
-}
 
 /** Statt einer weissen Seite: sagen, was los ist. */
 function startfehlerZeigen(text, rat) {
@@ -210,6 +204,6 @@ function startfehlerZeigen(text, rat) {
     });
   } catch (e) {
     console.error(e);
-    startfehlerZeigen(e.message, 'Internetverbindung prüfen und nochmal versuchen.');
+    startfehlerZeigen(esc(fehlerText(e)), 'Internetverbindung prüfen und nochmal versuchen.');
   }
 })();

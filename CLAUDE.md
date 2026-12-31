@@ -169,6 +169,15 @@ kein Schweizerdeutsch". Alles ist auf **Züridütsch** vereinheitlicht. Beim Sch
 - **Rezeptrechner:** Jedes Rezept kann eine Grösse haben (`gram`), andere Grössen werden nach Gewicht umgerechnet. Ohne Grösse rechnet er wie früher.
 - **Live seit 25.12.2026** (Marcs Ja), die Datenbank ist nachgeführt. Bei künftigen Änderungen an den SQL-Dateien: zuerst die Datenbank, dann die Website.
 
+## Website-Check (Marc, 31.12.2026)
+- **Keine doppelten Bestellungen:** `orderKey()` gibt der gleichen Bestellung immer den gleichen Schlüssel (`p_items.key`), die Datenbank gibt dann die alte Nummer zurück. Sie lehnt auch kaputte Bestellungen, Ausverkauftes (`sold_out`) und mehr als 6 pro Stunde vom gleichen Kontakt ab.
+- Klappt das Speichern nicht, steht auf der letzten Seite «No nöd abgschickt», nie «Merci».
+- **Die Preise stehen auch in `PRICES` in `admin/admin.js`.** Der Admin warnt, wenn das Total einer Bestellung nicht stimmt.
+- Einstellungen speichert der Admin immer auf dem frisch gelesenen Stand (`save`), damit zwei Geräte sich nicht überschreiben.
+- Pausentext auf Englisch: `pausedTextEn`. Die Abholzeit wird nach der Bestellung per Nachricht abgemacht.
+- `404.html` für falsche Adressen. `deploy.yml` lässt `CLAUDE.md`, `docs/` und `datenbank/` beim Veröffentlichen weg.
+- Der Browser behält Dateien 10 Minuten: ein neues `shop.js` muss mit einem alten `index.html` laufen.
+
 ## Verwaltung unter /verwaltung/ (Marc, 25.12.2026)
 - Lauras Buchhaltung, Lager und Produktion laufen unter `/verwaltung/`. **Der Ordner wird erzeugt, nie hier ändern:**
   Quelle ist das Repo `MarcHonegger/buhubakery-admin`, kopiert mit `veroeffentlichen.sh`. Texte dort sind Hochdeutsch.
