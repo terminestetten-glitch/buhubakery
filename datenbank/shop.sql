@@ -88,7 +88,18 @@ declare
   v_today date := (now() at time zone 'Europe/Zurich')::date;
   v_set   jsonb;
   v_id    bigint;
+  v_key   text := p_items ->> 'key';
 begin
+  -- Eine nach der anderen, sonst könnten zwei gleichzeitig den letzten Platz nehmen oder doppelt entstehen
+  perform pg_advisory_xact_lock(hashtext('shop_place_order'));
+
+  -- Dieselbe Bestellung nochmals (schlechtes Netz)? Dann die schon vergebene Nummer zurückgeben.
+  if v_key ~ '^[0-9a-f]{32}$' then
+    select id into v_id from public.shop_orders
+      where items ->> 'key' = v_key and created_at > now() - interval '2 days' limit 1;
+    if v_id is not null then return v_id; end if;
+  end if;
+
   select data into v_set from public.shop_settings where id = 1;
 
   if coalesce((v_set ->> 'paused')::boolean, false) then
@@ -98,8 +109,27 @@ begin
      or jsonb_typeof(p_items -> 'bags') is distinct from 'array'
      or jsonb_array_length(p_items -> 'bags') not between 1 and 30
      or length(p_items::text) > 20000
+     or jsonb_typeof(coalesce(p_items -> 'extras', '[]'::jsonb)) <> 'array' then
+    raise exception 'bad_items';
+  end if;
+  -- Jede Tüte, jede Zeile und jeder Zusatz muss so aussehen, wie der Shop sie schickt.
+  -- Zwei Schritte: die Zeilen lassen sich erst lesen, wenn die Tüten stimmen.
+  if exists (select 1 from jsonb_array_elements(p_items -> 'bags') b
+       where jsonb_typeof(b) <> 'object' or jsonb_typeof(b -> 'lines') is distinct from 'array')
+     or exists (select 1 from jsonb_array_elements(coalesce(p_items -> 'extras', '[]'::jsonb)) x
+       where jsonb_typeof(x) <> 'object' or jsonb_typeof(x -> 'text') is distinct from 'string') then
+    raise exception 'bad_items';
+  end if;
+  if exists (select 1 from jsonb_array_elements(p_items -> 'bags') b, jsonb_array_elements(b -> 'lines') l
+       where jsonb_typeof(l) <> 'object' or jsonb_typeof(l -> 'name') is distinct from 'string'
+         or coalesce(l ->> 'n', '') !~ '^[1-9][0-9]{0,2}$')
      or public.shop_cookie_count(p_items) < 1 then
     raise exception 'bad_items';
+  end if;
+  -- Grad ausverkauft? (Der Shop schickt seit dem 31.12.2026 zu jeder Zeile die id der Sorte.)
+  if exists (select 1 from jsonb_array_elements(p_items -> 'bags') b, jsonb_array_elements(b -> 'lines') l
+       where coalesce(v_set -> 'soldOut', '[]'::jsonb) ? (l ->> 'id')) then
+    raise exception 'sold_out';
   end if;
   if p_total is null or p_total < 0 or p_total > 5000 then
     raise exception 'bad_total';
@@ -114,12 +144,15 @@ begin
       raise exception 'day_closed';
     end if;
   end if;
-  -- Bremse gegen Unfug: höchstens 40 Bestellungen pro Stunde
-  perform pg_advisory_xact_lock(hashtext('shop_place_order'));
+  -- Bremse gegen Unfug: höchstens 40 Bestellungen pro Stunde, davon höchstens 6 mit demselben Kontakt
+  if (select count(*) from public.shop_orders where created_at > now() - interval '1 hour'
+        and lower(regexp_replace(contact, '\s', '', 'g')) = lower(regexp_replace(coalesce(p_contact, ''), '\s', '', 'g'))) >= 6 then
+    raise exception 'too_many';
+  end if;
   if (select count(*) from public.shop_orders where created_at > now() - interval '1 hour') >= 40 then
     raise exception 'too_many';
   end if;
-  -- Tageslimit. Erst nach der Sperre, sonst könnten zwei gleichzeitig den letzten Platz nehmen.
+  -- Tageslimit
   if p_pickup is not null and not public.shop_day_fits(
     (select coalesce(sum(public.shop_cookie_count(items)), 0) from public.shop_orders where pickup_date = p_pickup and status <> 'cancelled'),
     public.shop_cookie_count(p_items), public.shop_day_limit()) then

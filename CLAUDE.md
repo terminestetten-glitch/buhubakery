@@ -15,7 +15,7 @@
 - **Schrift:** Baloo 2 für Titel, Nunito für Text (beide lokal in `assets/fonts/`). Nichts unter 12 px.
 - **Knöpfe** sehen aus wie gestempelt (dunkler Rand, Schatten rechts unten). Pro Bereich nur ein honiggelber Hauptknopf. Alles zum Antippen mindestens 44 px.
 - **Bewegung nur ruhig und kurz:** Seitenwechsel, Fenster, ein Cookie fällt in die Tüte. Mit «Bewegung reduzieren» bewegt sich nichts.
-- **Buhu fliegt auf der Startseite beim Scrollen mit** (Marc, 31.12.2026; vorher stand er still): Er schrumpft aus dem grossen Bild und gleitet **ohne Sprünge, direkt am Scrollen hängend** durch freie Plätze die Seite hinunter (`beeSpots`, `beeMeasure` in `shop.js`). Text und Knöpfe liegen über ihm. Beim Bestellen fliegt er nicht. Unterwegs tropft Honig auf einige Knöpfe (`beeHoney`), Lauras Bild ist zuerst verschwommen und wird durch den Honiglöffel scharf (`beeSharp`), zuunterst fliegt er ins grosse Logo und wird zum Logo (`.seal`). Neuer Bereich auf der Startseite: dort auch einen Platz eintragen.
+- **Buhu fliegt auf der Startseite beim Scrollen mit** (Marc, 31.12.2026; vorher stand er still): Er schrumpft aus dem grossen Bild und gleitet **ohne Sprünge, direkt am Scrollen hängend** durch freie Plätze die Seite hinunter (`beeSpots`, `beeMeasure` in `shop.js`). Text und Knöpfe liegen über ihm. Beim Bestellen fliegt er nicht. Unterwegs tropft Honig auf einige Knöpfe (`beeHoney`), Lauras Bild ist zuerst verschwommen und wird durch den Honiglöffel scharf (`beeSharp`), links neben den Fragen fliegt er ins Logo und wird zum Logo (`.seal`; Marc, 31.12.2026: dort, nicht zuunterst). Neuer Bereich auf der Startseite: dort auch einen Platz eintragen.
 - **Die gemalten Bilder** (Café, Laden, Teller am Fenster) gehören zum neuen Design. Die Regel «keine gemalten Ladenbilder» vom 23.12.2026 gilt dafür nicht mehr. Andere nicht ungefragt dazunehmen.
 - **Bei jeder neuen Gestaltung prüfen, dass keine Funktion verloren geht** (Marc, 24.12.2026).
 
@@ -171,6 +171,15 @@ kein Schweizerdeutsch". Alles ist auf **Züridütsch** vereinheitlicht. Beim Sch
 - **Tageslimit:** aus, bis Laura es einschaltet (`limitOn`, `dayLimit`, mindestens 18). Die Datenbank prüft es beim Abschicken, der Shop erfährt nur, welche Tage voll sind (`shop_full_days`).
 - **Rezeptrechner:** Jedes Rezept kann eine Grösse haben (`gram`), andere Grössen werden nach Gewicht umgerechnet. Ohne Grösse rechnet er wie früher.
 - **Live seit 25.12.2026** (Marcs Ja), die Datenbank ist nachgeführt. Bei künftigen Änderungen an den SQL-Dateien: zuerst die Datenbank, dann die Website.
+
+## Website-Check (Marc, 31.12.2026)
+- **Keine doppelten Bestellungen:** `orderKey()` gibt der gleichen Bestellung immer den gleichen Schlüssel (`p_items.key`), die Datenbank gibt dann die alte Nummer zurück. Sie lehnt auch kaputte Bestellungen, Ausverkauftes (`sold_out`) und mehr als 6 pro Stunde vom gleichen Kontakt ab.
+- Klappt das Speichern nicht, steht auf der letzten Seite «No nöd abgschickt», nie «Merci».
+- **Die Preise stehen auch in `PRICES` in `admin/admin.js`.** Der Admin warnt, wenn das Total einer Bestellung nicht stimmt.
+- Einstellungen speichert der Admin immer auf dem frisch gelesenen Stand (`save`), damit zwei Geräte sich nicht überschreiben.
+- Pausentext auf Englisch: `pausedTextEn`. Die Abholzeit wird nach der Bestellung per Nachricht abgemacht.
+- `404.html` für falsche Adressen. `deploy.yml` lässt `CLAUDE.md`, `docs/` und `datenbank/` beim Veröffentlichen weg.
+- Der Browser behält Dateien 10 Minuten: ein neues `shop.js` muss mit einem alten `index.html` laufen.
 
 ## Verwaltung unter /verwaltung/ (Marc, 25.12.2026)
 - Lauras Buchhaltung, Lager und Produktion laufen unter `/verwaltung/`. **Der Ordner wird erzeugt, nie hier ändern:**

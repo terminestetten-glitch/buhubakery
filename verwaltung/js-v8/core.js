@@ -6,7 +6,7 @@ import { createClient } from './supabase.js';
 // Sichtbar in der Kopfzeile und auf dem Anmeldebildschirm.
 // Bei jeder Änderung hochzählen – so sieht man auf einen Blick, ob der
 // Browser die neue Fassung hat oder noch eine alte im Zwischenspeicher.
-export const VERSION = 'v7';
+export const VERSION = 'v8';
 
 // Zugang zur Datenbank. Beides findest du im Supabase-Dashboard unter
 // Project Settings → API Keys. Der Schlüssel ist der *öffentliche*
@@ -138,6 +138,16 @@ export const fristChip = (t) =>
 export const frist = (b) => b.verbrauchen_bis || b.mhd || null;
 
 // ---------- kleine DOM-Helfer ----------
+/** Macht aus tun() einen Knopf, der ein zweites Antippen überhört, bis tun() fertig ist. */
+export const einzeln = (tun) => {
+  let laeuft = false;
+  return async () => {
+    if (laeuft) return;
+    laeuft = true;
+    try { await tun(); } catch (e) { fehler(e); } finally { laeuft = false; }
+  };
+};
+
 export const $ = (sel, wurzel = document) => wurzel.querySelector(sel);
 export const $$ = (sel, wurzel = document) => [...wurzel.querySelectorAll(sel)];
 
@@ -162,7 +172,81 @@ export function toast(text, art = 'ok') {
 
 export function fehler(e) {
   console.error(e);
-  toast(e?.message || 'Etwas ist schiefgelaufen', 'fehler');
+  toast(fehlerText(e), 'fehler');
+}
+
+/** Aus einer Meldung der Datenbank einen Satz machen, mit dem man etwas anfangen kann. */
+export function fehlerText(e) {
+  const text = e?.message || '';
+  const code = e?.code || '';
+  if (/failed to fetch|load failed|networkerror|network request failed|fetch failed/i.test(text)) {
+    return 'Keine Verbindung. Internet prüfen und nochmal versuchen.';
+  }
+  if (code === 'PGRST301' || code === 'PGRST303' || /jwt/i.test(text)) return 'Die Anmeldung ist abgelaufen. Bitte neu anmelden.';
+  if (code === 'PGRST202') return 'Der Datenbank fehlt noch eine Erweiterung (04_produktion.sql). Es wurde nichts gespeichert.';
+  if (code === '23503') return 'Das geht nicht: Ein anderer Eintrag braucht diese Angabe noch.';
+  if (code === '23505') return 'Das gibt es schon.';
+  if (code === '23514' || code === '22003') return 'Eine Zahl passt nicht. Bitte die Mengen und Beträge prüfen.';
+  // P0001 und Meldungen ohne Code sind unsere eigenen, auf Deutsch
+  if (text && (!code || code === 'P0001') && !(e instanceof TypeError)) return text;
+  return 'Das hat nicht geklappt. Bitte nochmal versuchen.';
+}
+
+// ---------- Fenster ----------
+// Zurück auf dem Handy schliesst zuerst das offene Fenster. Dafür liegt beim Öffnen
+// ein Merkpunkt im Verlauf; ist beim Zurück kein Fenster offen, wird er übersprungen.
+let merkpunkt = null;
+function merkpunktSetzen() {
+  if (merkpunkt === location.hash) return;
+  try { history.pushState({ fenster: true }, ''); merkpunkt = location.hash; }
+  catch { /* in einer Vorschau nicht erlaubt */ }
+}
+window.addEventListener('popstate', () => {
+  if (history.state?.fenster) { merkpunkt = location.hash; return; }
+  const war = merkpunkt;
+  merkpunkt = null;
+  if (war === null || war !== location.hash) return;
+  const oben = $$('.overlay').at(-1);
+  if (!oben) { history.back(); return; }
+  oben.schliessen();
+  if ($('.overlay')) merkpunktSetzen();
+});
+
+/**
+ * Zeigt ein Fenster an und hält die Tastatur darin. zu() ist, was beim Antippen
+ * daneben, bei Escape und beim Zurück passiert. Gibt die Funktion zurück, die es entfernt.
+ */
+export function fensterZeigen(d, zu) {
+  const vorher = document.activeElement;
+  const dialog = d.querySelector('.dialog');
+  const titel = d.querySelector('h2, .dialog__frage');
+  dialog.setAttribute('role', 'dialog');
+  dialog.setAttribute('aria-modal', 'true');
+  dialog.tabIndex = -1;
+  if (titel) { titel.id ||= 'fenster_' + Math.random().toString(36).slice(2); dialog.setAttribute('aria-labelledby', titel.id); }
+
+  // Nur schliessen, wenn auch der Druck daneben begann, nicht beim Markieren von Text
+  let daneben = false;
+  d.addEventListener('pointerdown', (ev) => { daneben = ev.target === d; });
+  d.addEventListener('click', (ev) => { if (daneben && ev.target === d) zu(); });
+  d.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Tab') return;
+    const ziele = $$('button, input, select, textarea, a[href]', d).filter((k) => !k.disabled && k.offsetParent);
+    const [erstes, letztes] = [ziele[0], ziele.at(-1)];
+    if (!erstes) return;
+    if (ev.shiftKey && (document.activeElement === erstes || document.activeElement === dialog)) { ev.preventDefault(); letztes.focus(); }
+    else if (!ev.shiftKey && document.activeElement === letztes) { ev.preventDefault(); erstes.focus(); }
+  });
+
+  d.schliessen = zu;
+  merkpunktSetzen();
+  document.body.appendChild(d);
+  dialog.focus();
+  return () => {
+    if (!d.isConnected) return;
+    d.remove();
+    if (vorher?.isConnected) vorher.focus({ preventScroll: true });
+  };
 }
 
 /** Ja/Nei-Frage. Gibt ein Versprechen auf true/false zurueck. */
@@ -178,11 +262,10 @@ export function frage(text, jaText = 'Ja, machen') {
           </div>
         </div>
       </div>`);
-    const schliess = (antwort) => { d.remove(); fertig(antwort); };
+    const schliess = (antwort) => { weg(); fertig(antwort); };
     d.querySelector('[data-nei]').onclick = () => schliess(false);
     d.querySelector('[data-ja]').onclick = () => schliess(true);
-    d.onclick = (ev) => { if (ev.target === d) schliess(false); };
-    document.body.appendChild(d);
+    const weg = fensterZeigen(d, () => schliess(false));
   });
 }
 
@@ -194,17 +277,24 @@ export function frage(text, jaText = 'Ja, machen') {
  * @param beiAenderung  optionaler Rückruf (feldName, form) – läuft einmal beim
  *   Öffnen und danach bei jeder Eingabe. Damit können sich Felder gegenseitig
  *   beeinflussen, z.B. "Nummernserie ergibt sich aus dem Lagerort".
+ * @param speichern  async (werte): das Fenster bleibt offen, bis es fertig ist. Geht etwas
+ *   schief, steht der Fehler im Fenster und alles Getippte ist noch da. Darum muss
+ *   speichern mehrmals laufen dürfen, ohne doppelt zu buchen.
+ * @param loeschen  optional { text, frage, tun }: roter Knopf unten links.
  */
 export function formular({ titel, felder, absenden = 'Speichern', breit = false,
-                           kopfKnopf = null, beiAenderung = null }) {
+                           kopfKnopf = null, beiAenderung = null,
+                           speichern = null, loeschen = null }) {
   return new Promise((fertig) => {
     const d = el(`
       <div class="overlay">
         <div class="dialog${breit ? ' dialog--breit' : ''}">
           ${dialogKopf(esc(titel), kopfKnopf
             ? `<button type="button" class="knopf knopf--klein" data-kopfknopf>${kopfKnopf.symbol ? symbol(kopfKnopf.symbol, 20) : ''}${esc(kopfKnopf.text)}</button>` : '')}
-          <form class="dialog__form"></form>
+          <form class="dialog__form" novalidate></form>
+          <p class="dialog__fehler" role="alert" hidden></p>
           <div class="dialog__knoepfe">
+            ${loeschen ? `<button type="button" class="knopf knopf--gfahr dialog__links" data-weg>${esc(loeschen.text)}</button>` : ''}
             <button type="button" class="knopf knopf--still" data-nei>Abbrechen</button>
             <button type="submit" class="knopf knopf--haupt" data-ja>${esc(absenden)}</button>
           </div>
@@ -214,7 +304,8 @@ export function formular({ titel, felder, absenden = 'Speichern', breit = false,
     const form = d.querySelector('.dialog__form');
     for (const f of felder) form.appendChild(feldBauen(f));
 
-    const schliess = (werte) => { d.remove(); fertig(werte); };
+    let amSpeichern = false;
+    const schliess = (werte) => { if (amSpeichern) return; weg(); fertig(werte); };
 
     /** Liest den aktuellen Stand aller Felder aus. */
     const werteLesen = () => {
@@ -225,16 +316,53 @@ export function formular({ titel, felder, absenden = 'Speichern', breit = false,
         if (!knoten) continue;
         if (f.art === 'schalter') werte[f.name] = knoten.checked;
         else if (f.art === 'datei') werte[f.name] = knoten.files[0] || null;
-        else if (f.art === 'zahl') werte[f.name] = knoten.value === '' ? null : Number(knoten.value);
+        else if (f.art === 'zahl') werte[f.name] = zahlLesen(knoten.value);
         else werte[f.name] = knoten.value.trim() === '' ? null : knoten.value.trim();
       }
       return werte;
     };
 
-    const absendenTun = () => {
-      if (!form.reportValidity()) return;
-      schliess(werteLesen());
+    const meldung = d.querySelector('.dialog__fehler');
+    /** Führt tun() aus und schliesst erst danach. Bei einem Fehler bleibt alles stehen. */
+    const ausfuehren = async (tun, ergebnis, knopf, warteText) => {
+      if (amSpeichern) return;
+      amSpeichern = true;
+      meldung.hidden = true;
+      const knoepfe = $$('button', d);
+      const text = knopf.textContent;
+      knoepfe.forEach((k) => { k.disabled = true; });
+      knopf.textContent = warteText;
+      try {
+        // Ein Foto braucht auf schlechtem Netz länger
+        await mitZeitlimit(tun(), form.querySelector('[type="file"]')?.files.length ? 120000 : 30000,
+          'Die Datenbank antwortet nicht. Internet prüfen und nochmal versuchen.');
+        amSpeichern = false;
+        schliess(ergebnis);
+      } catch (e) {
+        console.error(e);
+        amSpeichern = false;
+        knoepfe.forEach((k) => { k.disabled = false; });
+        knopf.textContent = text;
+        meldung.textContent = fehlerText(e);
+        meldung.hidden = false;
+        knopf.focus();
+      }
     };
+
+    const absendenTun = () => {
+      zahlenPruefen(form);
+      if (!form.reportValidity()) return;
+      const werte = werteLesen();
+      if (speichern) ausfuehren(() => speichern(werte), werte, d.querySelector('[data-ja]'), 'Speichert …');
+      else schliess(werte);
+    };
+
+    if (loeschen) {
+      d.querySelector('[data-weg]').onclick = async (ev) => {
+        const knopf = ev.currentTarget;
+        if (await frage(loeschen.frage, 'Ja, löschen')) ausfuehren(loeschen.tun, { geloescht: true }, knopf, 'Löscht …');
+      };
+    }
 
     // Zusatzknopf oben (z.B. "Barcode scannen"): schliesst das Fenster und
     // meldet dem Aufrufer, was gedrückt wurde – samt allem schon Getippten.
@@ -247,7 +375,6 @@ export function formular({ titel, felder, absenden = 'Speichern', breit = false,
     form.onsubmit = (ev) => { ev.preventDefault(); absendenTun(); };
     d.querySelector('[data-nei]').onclick = () => schliess(null);
     d.querySelector('.dialog__zue').onclick = () => schliess(null);
-    d.onclick = (ev) => { if (ev.target === d) schliess(null); };
 
     // Felder, die sich gegenseitig beeinflussen
     if (beiAenderung) {
@@ -260,10 +387,40 @@ export function formular({ titel, felder, absenden = 'Speichern', breit = false,
       reagieren();   // einmal beim Öffnen, damit der Anfangszustand stimmt
     }
 
-    document.body.appendChild(d);
+    const weg = fensterZeigen(d, () => schliess(null));
     const erstes = form.querySelector('input, select, textarea');
     if (erstes) setTimeout(() => erstes.focus(), 50);
   });
+}
+
+/** Wartet höchstens so lange, sonst gibt es eine klare Meldung statt endloser Stille. */
+export function mitZeitlimit(versprechen, ms, text) {
+  let uhr;
+  return Promise.race([
+    versprechen,
+    new Promise((_, ablehnen) => { uhr = setTimeout(() => ablehnen(new Error(text)), ms); }),
+  ]).finally(() => clearTimeout(uhr));
+}
+
+/** Liest «12.50», «12,50» und «1'200». Leer gibt null, Unsinn gibt NaN. */
+export const zahlLesen = (text) => {
+  const t = String(text).trim().replace(/['’\s]/g, '').replace(',', '.');
+  if (t === '') return null;
+  return /^\d*\.?\d+$|^\d+\.$/.test(t) ? Number(t) : NaN;
+};
+
+/** Prüft alle Zahlenfelder und legt die Meldung am Feld ab (für reportValidity). */
+export function zahlenPruefen(form) {
+  for (const f of $$('[data-zahl]', form)) {
+    const n = zahlLesen(f.value);
+    f.setCustomValidity(
+      f.disabled || n === null ? ''
+      : Number.isNaN(n) ? 'Bitte eine Zahl eingeben, zum Beispiel 12.50'
+      : f.dataset.zahl === 'ganz' && !Number.isInteger(n) ? 'Bitte eine ganze Zahl eingeben'
+      : f.dataset.ueber0 !== undefined && n <= 0 ? 'Bitte mehr als 0 eingeben'
+      : n > 99999999 ? 'Diese Zahl ist zu gross' : '');
+    f.oninput = () => f.setCustomValidity('');
+  }
 }
 
 function feldBauen(f) {
@@ -300,8 +457,8 @@ function feldBauen(f) {
       break;
     }
     case 'zahl':
-      eingabe = `<input id="${id}" name="${f.name}" type="number" inputmode="decimal"
-                   step="${f.schritt || 'any'}" min="${f.min ?? ''}" value="${esc(wert)}"
+      eingabe = `<input id="${id}" name="${f.name}" type="text" inputmode="decimal"
+                   data-zahl autocomplete="off" ${f.ueber0 ? 'data-ueber0' : ''} value="${esc(wert)}"
                    placeholder="${esc(f.platzhalter || '')}" ${pflicht}>`;
       break;
     case 'datum':

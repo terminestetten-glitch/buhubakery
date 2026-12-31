@@ -9,7 +9,7 @@
 // Aus einer Lieferantenetikette (GS1-128) kommen zusätzlich MHD und
 // Chargennummer – die stehen dort wirklich im Strichcode drin.
 // ============================================================
-import { db, el, esc, toast, fehler, dialogKopf, EINHEITEN } from './core.js';
+import { db, el, dialogKopf, fensterZeigen, EINHEITEN } from './core.js';
 
 const NUTZLICHE_FORMATE = [
   'ean_13', 'ean_8', 'upc_a', 'upc_e',
@@ -45,6 +45,8 @@ export function gs1Zerlegen(roh) {
   if (!roh) return {};
   // Manche Leser stellen ']C1' oder ']d2' voran
   let s = String(roh).replace(/^\][A-Za-z]\d/, '');
+  // 8, 12, 13 oder 14 Ziffern sind ein gewöhnlicher Strichcode, auch wenn er mit 10 oder 17 beginnt
+  if (/^(\d{8}|\d{12,14})$/.test(s)) return {};
   // Ohne Datenfeld-Kennungen lohnt sich das Zerlegen nicht
   if (!/^\d{2}/.test(s)) return {};
 
@@ -208,8 +210,9 @@ export function barcodeScannen() {
       laeuft = false;
       try { steuerung?.stop(); } catch {}
       try { stream?.getTracks().forEach((s) => s.stop()); } catch {}
-      d.remove();
+      weg();
     };
+    const abbrechen = () => { aufraeumen(); fertig(null); };
 
     const gefunden = (roh) => {
       if (!laeuft) return;
@@ -219,16 +222,15 @@ export function barcodeScannen() {
       fertig({ code, mhd: zerlegt.mhd || null, charge: zerlegt.charge || null, roh });
     };
 
-    d.querySelector('.dialog__zue').onclick = () => { aufraeumen(); fertig(null); };
-    d.querySelector('[data-nei]').onclick = () => { aufraeumen(); fertig(null); };
-    d.onclick = (ev) => { if (ev.target === d) { aufraeumen(); fertig(null); } };
+    d.querySelector('.dialog__zue').onclick = abbrechen;
+    d.querySelector('[data-nei]').onclick = abbrechen;
 
     d.querySelector('[data-tippen]').onclick = () => {
       const eingabe = prompt('Barcode eintippen (die Ziffern unter den Strichen):');
       if (eingabe && eingabe.trim()) gefunden(eingabe.trim());
     };
 
-    document.body.appendChild(d);
+    const weg = fensterZeigen(d, abbrechen);
 
     (async () => {
       try {

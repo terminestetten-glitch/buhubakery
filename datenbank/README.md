@@ -46,3 +46,9 @@ Schritt 2 anlegen und wie in Schritt 3 freischalten. Diese Person sieht dann den
 **Zuerst die Datenbank, dann die Website:** `shop.sql`, `rezepte.sql` und `bestell-mail.sql` nochmals im SQL Editor
 ausführen, in dieser Reihenfolge. Bestehende Bestellungen, Rezepte und Einstellungen bleiben. Der alte Shop und der
 alte Admin laufen damit normal weiter.
+
+## Ausbau vom 31.12.2026 (keine doppelten und keine kaputten Bestellungen)
+
+**Zuerst die Datenbank, dann die Website.** Im SQL Editor nacheinander ausführen:
+`shop.sql` von hier, dann `03_bestellungen_buchen.sql` und `04_produktion.sql` aus dem Repo `buhubakery-admin`.
+Alles Bestehende bleibt, und die alte Website läuft damit normal weiter.

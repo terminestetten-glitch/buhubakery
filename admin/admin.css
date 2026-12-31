@@ -113,7 +113,7 @@ html { scroll-padding: 90px 0 24px; }
 .month { display: flex; align-items: center; justify-content: space-between; margin: -6px -8px 6px; }
 #month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
 #month .small { font-weight: 700; }
-.cal-day { position: relative; display: grid; justify-items: center; align-content: center; min-height: 62px; border-radius: var(--r); box-shadow: inset 0 0 0 2.5px var(--edge); }
+.cal-day { position: relative; display: grid; justify-items: center; align-content: center; min-height: 62px; border-radius: var(--r); box-shadow: inset 0 0 0 2px var(--rim); }
 .cal-day.coffee, .legend .coffee { background: var(--soft); }
 .cal-day.closed, .legend .closed { background: var(--sunken); }
 .cal-day.closed { color: var(--quiet); }
@@ -193,6 +193,7 @@ select.field { font: inherit; color: inherit; }
   .shop { position: absolute; z-index: 5; right: 16px; top: 16px; justify-content: center; width: 44px; padding: 0; border-radius: var(--r); background: var(--card); box-shadow: var(--stamp); }
   .shop .i { display: block; }
   .shop span { display: none; }
+  .tip p { padding-right: 58px; }
   .title { margin: 0 0 16px; }
   .title h1 { padding-right: 60px; font-size: 1.9375rem; line-height: 1.55; }
   .title .seg { flex: 1 1 100%; min-width: 0; }
@@ -222,3 +223,10 @@ select.field { font: inherit; color: inherit; }
   .toast { bottom: 98px; }
 }
 @media (max-width: 370px) { .bake th img { display: none; } }
+@media (max-width: 400px) {
+  .cal-grid > .card, .card:has(> #week) { padding-inline: 7px; }
+  .card:has(> #week) > :is(h2, p) { padding-inline: 7px; }
+  #month, .tiles { gap: 5px 2px; }
+}
+#stale { margin-bottom: 16px; }
+.order > .msg { align-items: flex-start; margin: -4px 0 12px; }

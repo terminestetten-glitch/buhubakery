@@ -12,6 +12,7 @@ main a:not(.btn), footer a { color: var(--link); font-weight: 700; }
 .karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 34px 26px; margin-top: 30px; }
 .karten img { width: 190px; height: auto; margin: 0 0 12px -8px; }
 .karten p { margin-top: 6px; }
+.karten li { hyphens: auto; overflow-wrap: anywhere; }
 .tabelle { max-width: 42rem; margin-top: 18px; padding: 6px 20px; overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: 13px 0 13px 14px; text-align: right; }
@@ -34,3 +35,10 @@ footer a { color: var(--ink); }
   .karten li { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 16px; align-content: center; }
   .karten img { grid-row: 1 / 4; align-self: center; width: 128px; margin: 0 0 0 -8px; }
 }
+@media (max-width: 21.6rem) {
+  .nav nav a { padding: 0 4px; font-size: .875rem; }
+  .nav .btn { padding-inline: 12px; }
+}
+/* 404.html */
+.leer { display: grid; justify-items: center; align-content: center; min-height: 100vh; min-height: 100svh; padding: 24px 0; text-align: center; }
+.leer img { width: min(280px, 70vw); height: auto; }

@@ -2,13 +2,14 @@
 // Buchhaltung: Ausgaben (mit Kassenzettel) und Einnahmen
 // ============================================================
 import {
-  db, $, el, esc, chf, datum, heute, isoTag, monatsGrenzen, monatsName, summe, toast, fehler, frage, formular,
+  db, $, el, einzeln, esc, chf, datum, heute, isoTag, monatsGrenzen, monatsName, summe, toast, fehler, frage, formular,
   ladeLaeden, ladenMerken, naechsteNummer, laedt, leer,
 } from './core.js';
 import { lagerAusAusgabe } from './lager.js';
 
 let filterMonat = heute().slice(0, 7);   // 'JJJJ-MM', leer = ganzes Jahr
 let filterArt = 'alle';
+let lauf = 0;
 
 /** Umschalter oben: die Buchungen eines Monats oder das ganze Jahr auf einen Blick. */
 export function umschalter(aktiv, geheZu) {
@@ -52,10 +53,10 @@ export async function zeigeBuchhaltung(wurzel, geheZu) {
   $('#f-monat').onchange = (e) => { filterMonat = e.target.value; aktualisieren(); };
   $('#f-art').onchange = (e) => { filterArt = e.target.value; aktualisieren(); };
   $('#f-suche').oninput = () => aktualisieren();
-  $('#neu-ausgabe').onclick = () => neueAusgabe().then(aktualisieren);
-  $('#neu-einnahme').onclick = () => neueEinnahme().then(aktualisieren);
+  $('#neu-ausgabe').onclick = einzeln(async () => { if (await neueAusgabe()) await aktualisieren(); });
+  $('#neu-einnahme').onclick = einzeln(async () => { if (await neueEinnahme()) await aktualisieren(); });
 
-  await aktualisieren();
+  await aktualisieren(true);
 }
 
 function monatsAuswahlFuellen(auswahl) {
@@ -79,7 +80,8 @@ function zeitraum() {
   return [`${j}-01-01`, `${j}-12-31`];
 }
 
-async function aktualisieren() {
+async function aktualisieren(erstesMal = false) {
+  const dieser = ++lauf;
   const [von, bis] = zeitraum();
   const suche = ($('#f-suche')?.value || '').toLowerCase().trim();
 
@@ -96,6 +98,8 @@ async function aktualisieren() {
     ]);
     if (ausgabenErg.error) throw ausgabenErg.error;
     if (einnahmenErg.error) throw einnahmenErg.error;
+    // Inzwischen anders gefiltert oder auf einer anderen Seite?
+    if (dieser !== lauf || !$('#bewegungen')) return;
 
     const ausgaben = ausgabenErg.data;
     const einnahmen = einnahmenErg.data;
@@ -135,7 +139,8 @@ async function aktualisieren() {
 
     const behaelter = $('#bewegungen');
     if (!bewegungen.length) {
-      behaelter.innerHTML = leer('beleg', 'Noch nichts gebucht in diesem Zeitraum',
+      behaelter.innerHTML = suche ? leer('beleg', `Nichts gefunden zu «${suche}»`, 'Gesucht wird nur im gewählten Zeitraum.')
+        : leer('beleg', 'Noch nichts gebucht in diesem Zeitraum',
         'Mit «+ Ausgabe» erfasst du einen Kassenzettel.');
       return;
     }
@@ -143,7 +148,8 @@ async function aktualisieren() {
     behaelter.innerHTML = '';
     for (const b of bewegungen) behaelter.appendChild(bewegungsZeile(b));
   } catch (e) {
-    fehler(e);
+    if (erstesMal) throw e;
+    if (dieser === lauf && $('#bewegungen')) fehler(e);
   }
 }
 
@@ -162,7 +168,7 @@ function bewegungsZeile(b) {
   const zeile = el(`
     <div class="zeile zeile--klickbar">
       <div class="zeile__haupt">
-        <div class="zeile__titel">${esc(titel)}</div>
+        <button type="button" class="zeile__titel">${esc(titel)}</button>
         <div class="zeile__unter">${teile.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
       </div>
       ${b.beleg_datei ? '<button class="knopf knopf--still knopf--klein" data-beleg>Beleg</button>' : ''}
@@ -175,7 +181,7 @@ function bewegungsZeile(b) {
   if (belegKnopf) {
     belegKnopf.onclick = (ev) => { ev.stopPropagation(); belegOeffnen(b.beleg_datei); };
   }
-  zeile.onclick = () => bewegungBearbeiten(b);
+  zeile.onclick = einzeln(() => bewegungBearbeiten(b));
   return zeile;
 }
 
@@ -191,6 +197,16 @@ async function belegOeffnen(pfad) {
   } catch (e) { fenster?.close(); fehler(e); }
 }
 
+/** Legt den Kassenzettel ab und gibt seinen Platz zurück. */
+async function belegHochladen(datei, datum, belegNr) {
+  if (datei.size > 10 * 1024 * 1024) throw new Error('Diese Datei ist zu gross (höchstens 10 MB). Am besten ein Foto davon machen.');
+  const endung = (datei.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const pfad = `${datum.slice(0, 7)}/${belegNr}.${endung}`;
+  const { error } = await db.storage.from('belege').upload(pfad, datei, { upsert: true, contentType: datei.type });
+  if (error) throw error;
+  return pfad;
+}
+
 // ---------------- Ausgabe erfassen ----------------
 export async function neueAusgabe() {
   try {
@@ -201,11 +217,12 @@ export async function neueAusgabe() {
     if (gruendeErg.error) throw gruendeErg.error;
     const gruende = gruendeErg.data;
 
+    let belegNr = null, ausgabe = null;
     const werte = await formular({
       titel: 'Neue Ausgabe',
       absenden: 'Buchen',
       felder: [
-        { name: 'betrag_chf', label: 'Betrag in CHF', art: 'zahl', schritt: '0.05', min: '0',
+        { name: 'betrag_chf', label: 'Betrag in CHF', art: 'zahl',
           pflicht: true, halb: true, platzhalter: '0.00' },
         { name: 'datum', label: 'Datum', art: 'datum', wert: heute(), pflicht: true, halb: true },
         { name: 'grund', label: 'Grund', art: 'auswahl', pflicht: true,
@@ -217,32 +234,25 @@ export async function neueAusgabe() {
           hinweis: 'Foto oder PDF – bekommt automatisch eine Beleg-Nummer.' },
         { name: 'notiz', label: 'Notiz', art: 'notiz' },
       ],
+      speichern: async (w) => {
+        // Beim zweiten Versuch die gleiche Nummer: so entsteht nie eine doppelte Buchung
+        belegNr ??= await naechsteNummer('KB');
+        const ladenId = await ladenMerken(w.laden);
+        const belegPfad = w.beleg ? await belegHochladen(w.beleg, w.datum, belegNr) : null;
+        const { data, error } = await db.from('ausgaben').upsert({
+          beleg_nr: belegNr,
+          datum: w.datum,
+          betrag_chf: w.betrag_chf,
+          grund: w.grund,
+          laden_id: ladenId,
+          beleg_datei: belegPfad,
+          notiz: w.notiz,
+        }, { onConflict: 'beleg_nr' }).select('*').single();
+        if (error) throw error;
+        ausgabe = data;
+      },
     });
     if (!werte) return false;
-
-    const belegNr = await naechsteNummer('KB');
-    const ladenId = await ladenMerken(werte.laden);
-
-    // Kassenzettel hochladen, falls vorhanden
-    let belegPfad = null;
-    if (werte.beleg) {
-      const endung = (werte.beleg.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
-      belegPfad = `${werte.datum.slice(0, 7)}/${belegNr}.${endung}`;
-      const { error } = await db.storage.from('belege')
-        .upload(belegPfad, werte.beleg, { upsert: true, contentType: werte.beleg.type });
-      if (error) throw error;
-    }
-
-    const { data: ausgabe, error } = await db.from('ausgaben').insert({
-      beleg_nr: belegNr,
-      datum: werte.datum,
-      betrag_chf: werte.betrag_chf,
-      grund: werte.grund,
-      laden_id: ladenId,
-      beleg_datei: belegPfad,
-      notiz: werte.notiz,
-    }).select('*').single();
-    if (error) throw error;
 
     toast(`${belegNr} gebucht – CHF ${chf(werte.betrag_chf)}`);
 
@@ -263,67 +273,93 @@ export async function neueAusgabe() {
 }
 
 // ---------------- Einnahme erfassen ----------------
-export async function neueEinnahme(vorgabe = {}) {
-  try {
-    const werte = await formular({
-      titel: 'Neue Einnahme',
-      absenden: 'Buchen',
-      felder: [
-        { name: 'betrag_chf', label: 'Betrag in CHF', art: 'zahl', schritt: '0.05', min: '0',
-          pflicht: true, halb: true, wert: vorgabe.betrag_chf ?? '' },
-        { name: 'datum', label: 'Datum', art: 'datum', wert: vorgabe.datum || heute(), pflicht: true, halb: true },
-        { name: 'kunde', label: 'Von wem', art: 'text', wert: vorgabe.kunde || '',
-          platzhalter: 'Name oder Anlass' },
-        { name: 'notiz', label: 'Notiz', art: 'notiz' },
-      ],
-    });
-    if (!werte) return false;
-
-    const { error } = await db.from('einnahmen').insert({
-      datum: werte.datum,
-      betrag_chf: werte.betrag_chf,
-      kunde: werte.kunde,
-      notiz: werte.notiz,
-      produktion_id: vorgabe.produktion_id || null,
-    });
-    if (error) throw error;
-    toast(`Einnahme von CHF ${chf(werte.betrag_chf)} gebucht`);
-    return true;
-  } catch (e) {
-    fehler(e);
-    return false;
-  }
+export async function neueEinnahme() {
+  const id = crypto.randomUUID();   // beim zweiten Versuch dieselbe Buchung, nicht eine neue
+  const werte = await formular({
+    titel: 'Neue Einnahme',
+    absenden: 'Buchen',
+    felder: [
+      { name: 'betrag_chf', label: 'Betrag in CHF', art: 'zahl', pflicht: true, halb: true, platzhalter: '0.00' },
+      { name: 'datum', label: 'Datum', art: 'datum', wert: heute(), pflicht: true, halb: true },
+      { name: 'kunde', label: 'Von wem', art: 'text', platzhalter: 'Name oder Anlass' },
+      { name: 'notiz', label: 'Notiz', art: 'notiz' },
+    ],
+    speichern: async (w) => {
+      const { error } = await db.from('einnahmen').upsert({ id, ...w }, { onConflict: 'id' });
+      if (error) throw error;
+    },
+  });
+  if (!werte) return false;
+  toast(`Einnahme von CHF ${chf(werte.betrag_chf)} gebucht`);
+  return true;
 }
 
 // ---------------- Bearbeiten / Löschen ----------------
 async function bewegungBearbeiten(b) {
   const istAus = b.typ === 'aus';
   const tabelle = istAus ? 'ausgaben' : 'einnahmen';
-
-  const felder = [
-    { name: 'betrag_chf', label: 'Betrag in CHF', art: 'zahl', schritt: '0.05', min: '0',
-      pflicht: true, halb: true, wert: b.betrag_chf },
-    { name: 'datum', label: 'Datum', art: 'datum', wert: b.datum, pflicht: true, halb: true },
-  ];
-  if (istAus) {
-    const { data: gruende } = await db.from('ausgabe_gruende').select('name').order('sortierung');
-    felder.push({ name: 'grund', label: 'Grund', art: 'auswahl', pflicht: true,
-      optionen: (gruende || []).map((g) => g.name), wert: b.grund });
-  } else {
-    felder.push({ name: 'kunde', label: 'Von wem', art: 'text', wert: b.kunde || '' });
-  }
-  felder.push({ name: 'notiz', label: 'Notiz', art: 'notiz', wert: b.notiz || '' });
-
-  const werte = await formular({
-    titel: istAus ? `Beleg ${b.beleg_nr}` : 'Einnahme',
-    felder,
-  });
-  if (!werte) return;
-
   try {
-    const { error } = await db.from(tabelle).update(werte).eq('id', b.id);
-    if (error) throw error;
-    toast('Gespeichert');
+    const felder = [
+      { name: 'betrag_chf', label: 'Betrag in CHF', art: 'zahl', pflicht: true, halb: true, wert: b.betrag_chf },
+      { name: 'datum', label: 'Datum', art: 'datum', wert: b.datum, pflicht: true, halb: true },
+    ];
+    if (istAus) {
+      const [laeden, gruende] = await Promise.all([
+        ladeLaeden(), db.from('ausgabe_gruende').select('name').order('sortierung'),
+      ]);
+      if (gruende.error) throw gruende.error;
+      felder.push(
+        { name: 'grund', label: 'Grund', art: 'auswahl', pflicht: true,
+          optionen: gruende.data.map((g) => g.name), wert: b.grund },
+        { name: 'laden', label: 'In welchem Laden gekauft', art: 'lernliste',
+          optionen: laeden.map((l) => l.name), wert: b.laeden?.name || '' },
+        { name: 'beleg', label: b.beleg_datei ? 'Anderen Kassenzettel anhängen' : 'Kassenzettel anhängen', art: 'datei',
+          hinweis: b.beleg_datei ? 'Es ist schon einer angehängt. Ein neuer ersetzt ihn.' : 'Foto oder PDF' });
+    } else {
+      felder.push({ name: 'kunde', label: 'Von wem', art: 'text', wert: b.kunde || '' });
+    }
+    felder.push({ name: 'notiz', label: 'Notiz', art: 'notiz', wert: b.notiz || '' });
+
+    // Steht der Betrag auch bei einer Produktion, bleibt er dort gleich
+    const produktionMitziehen = async (betrag) => {
+      if (!b.produktion_id) return;
+      const { error } = await db.from('produktionen').update({ einnahme_chf: betrag || null }).eq('id', b.produktion_id);
+      if (error) throw error;
+    };
+
+    const werte = await formular({
+      titel: istAus ? `Beleg ${b.beleg_nr}` : 'Einnahme',
+      felder,
+      speichern: async ({ laden, beleg, ...neu }) => {
+        if (istAus) {
+          neu.laden_id = await ladenMerken(laden);
+          if (beleg) neu.beleg_datei = await belegHochladen(beleg, neu.datum, b.beleg_nr);
+        } else if (Number(neu.betrag_chf) !== Number(b.betrag_chf)) await produktionMitziehen(neu.betrag_chf);
+        const { error } = await db.from(tabelle).update(neu).eq('id', b.id);
+        if (error) throw error;
+        if (beleg && b.beleg_datei && b.beleg_datei !== neu.beleg_datei) await belegWegraeumen(b.beleg_datei);
+      },
+      loeschen: {
+        text: 'Löschen',
+        frage: istAus
+          ? `${b.beleg_nr} über CHF ${chf(b.betrag_chf)} endgültig löschen?${b.beleg_datei ? ' Der Kassenzettel wird auch gelöscht.' : ''} Artikel im Lager bleiben.`
+          : `Einnahme von CHF ${chf(b.betrag_chf)} endgültig löschen?${b.bestell_nr ? ` Bestellung ${b.bestell_nr} bleibt im Bestell-Admin auf «Zahlt».` : ''}`,
+        tun: async () => {
+          if (!istAus) await produktionMitziehen(null);
+          const { error } = await db.from(tabelle).delete().eq('id', b.id);
+          if (error) throw error;
+          if (b.beleg_datei) await belegWegraeumen(b.beleg_datei);
+        },
+      },
+    });
+    if (!werte) return;
+    toast(werte.geloescht ? 'Gelöscht' : 'Gespeichert');
     aktualisieren();
   } catch (e) { fehler(e); }
+}
+
+/** Die Buchung stimmt schon. Bleibt eine alte Datei liegen, stört das niemanden. */
+async function belegWegraeumen(pfad) {
+  const { error } = await db.storage.from('belege').remove([pfad]);
+  if (error) console.warn('Alter Kassenzettel nicht gelöscht:', error.message);
 }

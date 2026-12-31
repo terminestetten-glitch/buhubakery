@@ -3,12 +3,13 @@
 // Was muss zuerst weg? Was fehlt? Wie steht der Monat?
 // ============================================================
 import {
-  db, $, $$, el, esc, chf, menge, datum, heute, isoTag, monatsGrenzen, monatsName, summe,
+  db, $, $$, el, einzeln, esc, chf, menge, datum, heute, isoTag, monatsGrenzen, monatsName, summe,
   ORTE, frist, fristChip, tageBis, symbol,
   toast, fehler, laedt, leer,
 } from './core.js';
 import { artikelDetail, artikelErfassen, ladeBestand, ladeWarntage } from './lager.js';
 import { neueAusgabe, neueEinnahme } from './buchhaltung.js';
+import { jahrWaehlen } from './jahr.js';
 
 const TATEN = [
   { name: 'ausgabe',    text: 'Ausgabe',    symbol: 'beleg',  tun: neueAusgabe },
@@ -58,14 +59,14 @@ export async function zeigeUebersicht(wurzel, geheZu) {
   $$('[data-zu]', wurzel).forEach((k) => { k.onclick = () => geheZu(k.dataset.zu); });
   $$('[data-tun]', wurzel).forEach((k) => {
     const { tun } = TATEN.find((t) => t.name === k.dataset.tun);
-    k.onclick = tun ? async () => { if (await tun()) laden(geheZu); } : () => geheZu('produktion');
+    k.onclick = tun ? einzeln(async () => { if (await tun()) await laden(geheZu); }) : () => geheZu('produktion');
   });
 
-  await laden(geheZu);
+  await laden(geheZu, true);
 }
 
 // ---------------- Daten holen und zeichnen ----------------
-async function laden(geheZu) {
+async function laden(geheZu, erstesMal = false) {
   const jetzt = new Date();
   // Sechs Monate zurück, damit der Verlauf etwas zeigt
   const [von] = monatsGrenzen(jetzt.getFullYear(), jetzt.getMonth() - 5);
@@ -88,7 +89,7 @@ async function laden(geheZu) {
       const d = new Date(jetzt.getFullYear(), jetzt.getMonth() - i, 1);
       const imMonat = (b) => b.datum.startsWith(isoTag(d).slice(0, 7));
       const e = ein.data.filter(imMonat), a = aus.data.filter(imMonat);
-      monate.push({ name: monatsName(d.getMonth()), ein: summe(e), aus: summe(a), anzahl: e.length + a.length });
+      monate.push({ jahr: d.getFullYear(), name: monatsName(d.getMonth()), ein: summe(e), aus: summe(a), anzahl: e.length + a.length });
     }
 
     const neu = () => laden(geheZu);
@@ -99,7 +100,8 @@ async function laden(geheZu) {
     verlaufZeigen(monate, geheZu);
     buchungenZeigen(aus.data, ein.data, heute().slice(0, 7));
   } catch (e) {
-    fehler(e);
+    if (erstesMal) throw e;
+    if ($('#u-monat')) fehler(e);
   }
 }
 
@@ -319,5 +321,7 @@ function verlaufZeigen(monate, geheZu) {
       <span><i class="punkt punkt--aus"></i> Ausgaben</span>
     </div>`;
 
-  box.querySelectorAll('.verlauf__monat').forEach((k) => { k.onclick = () => geheZu('jahr'); });
+  box.querySelectorAll('.verlauf__monat').forEach((k, i) => {
+    k.onclick = () => { jahrWaehlen(monate[i].jahr); geheZu('jahr'); };
+  });
 }

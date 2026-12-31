@@ -68,7 +68,7 @@ body.bee-on .hero .bee { position: fixed; inset: 0 auto auto 0; will-change: tra
 .ticket .stub::before, .ticket .stub::after { content: ""; position: absolute; left: 190px; width: 22px; height: 13px; translate: -13px; background: var(--notch, var(--paper)); box-shadow: inset 0 0 0 2.5px var(--edge); }
 .ticket .stub::before { top: -3px; border-radius: 0 0 13px 13px; clip-path: inset(2.5px 0 0); }
 .ticket .stub::after { bottom: -7px; height: 17px; border-radius: 13px 13px 0 0; clip-path: inset(0 0 2px); }
-.ticket .info { padding: 20px 26px; }
+.ticket .info { min-width: 0; padding: 20px 26px; overflow-wrap: anywhere; }
 .ticket .do { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 8px; }
 #mine:not(:empty) { padding-top: 40px; }
 #mine .ticket { max-width: 720px; padding-top: 0; }
@@ -102,6 +102,10 @@ body.bee-on .hero .bee { position: fixed; inset: 0 auto auto 0; will-change: tra
 .about blockquote { margin: 26px 0 28px; }
 
 .faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: start; }
+/* S'Logo näbed de Frage: dete flügt de Buhu ine und wird sälber zum Logo */
+.faq-side { display: grid; gap: 28px; justify-items: start; }
+.seal { display: block; width: min(280px, 100%); aspect-ratio: 1; border-radius: 50%; background: #d0c1a9; box-shadow: var(--shadow); }
+.seal img { display: block; width: 100%; height: 100%; border-radius: 50%; opacity: var(--logo, 1); }
 .faq .card { padding: 6px 24px; }
 .faq details + details { border-top: 1px solid var(--line); }
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; font-family: var(--title); font-weight: 700; cursor: pointer; list-style: none; }
@@ -121,11 +125,7 @@ body.bee-on .hero .bee { position: fixed; inset: 0 auto auto 0; will-change: tra
 .foot { padding: 32px 0 40px; font-size: .9375rem; }
 .flow:not([hidden]) ~ .foot, main:has(> .flow:not([hidden])) + .foot { border-top: 1px solid var(--line); }
 .foot .w { display: grid; grid-template-columns: 72px repeat(3, auto); justify-content: space-between; gap: 18px 40px; align-items: start; }
-.seal { display: block; width: 72px; height: 72px; border-radius: 50%; background: #d0c1a9; }
-.seal img { display: block; width: 100%; height: 100%; border-radius: 50%; opacity: var(--logo, 1); }
-/* Uf de Startsiite isch s'Logo gross: dete flügt de Buhu ine */
-[data-page="home"] .foot .w { grid-template-columns: 220px repeat(3, auto); align-items: center; }
-[data-page="home"] .seal { width: 220px; height: 220px; box-shadow: var(--shadow); }
+.foot img { width: 72px; height: 72px; border-radius: 50%; }
 .foot div div { display: grid; justify-items: start; }
 
 /* Ufem Handy zeigt die Ziile une, wie voll d'Tüte isch */
@@ -180,12 +180,18 @@ body.bee-on .hero .bee { position: fixed; inset: 0 auto auto 0; will-change: tra
 .name { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 46px; border-radius: var(--r); text-align: left; line-height: 1.2; }
 .name img { flex: none; width: 46px; height: 46px; transition: transform .3s; }
 @media (hover: hover) { .name:not(:disabled):hover img { transform: scale(1.08); } }
-.options .tog { padding-top: 10px; }
+.seg + .tog { margin-top: 8px; }
+.build .tog + .shelf { margin-top: 2px; border-top: 1px solid var(--line); }
+/* Vier nebedenand, oder zwei und zwei, wenn d’Schrift gross isch */
+.sizes { flex-wrap: wrap; }
+.sizes > * { flex-basis: clamp(24%, (17rem - 100%) * 999, 49%); }
+.big .sizes > * { flex-basis: 30%; }
+.pause a { color: var(--link); }
 .pay { position: sticky; z-index: 6; bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px; margin-top: 16px; padding: 10px 12px 10px 20px; border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); }
 .pay .num { font-size: 1.625rem; line-height: 1.3; white-space: nowrap; }
 
 .picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 8px; }
-.pick { display: grid; justify-items: center; align-content: end; gap: 1px; padding: 12px 6px 10px; border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 2.5px var(--edge); font-size: .9375rem; line-height: 1.25; text-align: center; transition: background .2s; }
+.pick { display: grid; justify-items: center; align-content: end; gap: 1px; padding: 12px 6px 10px; border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 2px var(--rim); font-size: .9375rem; line-height: 1.25; text-align: center; transition: background .2s; }
 .pick img { height: auto; margin-bottom: 6px; }
 .pick.pack img { width: 66px; height: 66px; object-fit: contain; }
 .pick span { font-size: .8125rem; color: var(--quiet); }
@@ -226,7 +232,7 @@ body.bee-on .hero .bee { position: fixed; inset: 0 auto auto 0; will-change: tra
 .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .week + .week { margin-top: 6px; }
 .dow span { font-size: .8125rem; font-weight: 700; text-align: center; color: var(--quiet); }
-.week button { display: grid; justify-items: center; align-content: center; min-height: 58px; border-radius: var(--r); box-shadow: inset 0 0 0 2.5px var(--edge); transition: background .2s; }
+.week button { display: grid; justify-items: center; align-content: center; min-height: 58px; border-radius: var(--r); box-shadow: inset 0 0 0 2px var(--rim); transition: background .2s; }
 .week b { font-size: 1.125rem; line-height: 1.2; }
 .week small { min-height: 16px; font-size: .75rem; line-height: 16px; color: var(--quiet); }
 .week button:disabled { box-shadow: none; opacity: .45; }
@@ -236,14 +242,13 @@ body.bee-on .hero .bee { position: fixed; inset: 0 auto auto 0; will-change: tra
 /* Grossi Bstellige (18, 24, 36) */
 .big { margin-top: 10px; }
 .big .meta { margin-top: 8px; }
-.big .link { min-height: 0; padding: 4px 0; }
 .cal .msg { min-height: 24px; margin-top: 14px; }
 p.msg:has(> .i) { display: block; }
 p.msg .i { display: inline-block; vertical-align: -3px; margin-right: 6px; }
 .cal .tog { margin-top: 4px; }
 .coffee { animation: up .3s var(--calm); }
 .coffee .head img { width: 40px; height: auto; margin: -6px 0; }
-.cofs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.cofs { display: grid; grid-template-columns: repeat(auto-fit, minmax(134px, 1fr)); gap: 10px; margin-top: 10px; }
 .cof { display: grid; justify-items: center; padding: 8px 6px; border-radius: var(--r); box-shadow: inset 0 0 0 2.5px var(--edge); font-size: .9375rem; line-height: 1.3; text-align: center; }
 .cof .stepper { width: 100%; max-width: 126px; margin-top: 6px; }
 .cof .stepper button { flex: 1 1 0; width: auto; min-width: 0; }
@@ -318,9 +323,7 @@ p.msg .i { display: inline-block; vertical-align: -3px; margin-right: 6px; }
   .right .picks { gap: 6px; }
   .pay .btn { padding-inline: 18px; }
   .foot .w { grid-template-columns: repeat(3, auto); gap: 18px 24px; }
-  .foot .seal { display: none; }
-  [data-page="home"] .foot .w { grid-template-columns: repeat(3, auto); align-items: start; }
-  [data-page="home"] .seal { display: block; grid-column: 1 / -1; justify-self: center; margin-bottom: 12px; }
+  .foot .w > img { display: none; }
 }
 /* iPad ufrächt: d'Tüte obe, zwei Spalte drunder */
 @media (min-width: 761px) and (max-width: 1000px) and (min-height: 960px) {
@@ -352,7 +355,7 @@ p.msg .i { display: inline-block; vertical-align: -3px; margin-right: 6px; }
   .p-order .left { display: grid; grid-template-columns: 1fr auto; align-items: center; }
   .p-order .left > * { grid-column: 1 / -1; min-width: 0; }
   .p-order .way { grid-column: 2; grid-row: 1; margin: 0 -8px 0 0; }
-  .p-order h1 { grid-column: 1; grid-row: 1; margin: 6px 0 10px; font-size: 1.75rem; }
+  .p-order .left > h1 { grid-column: 1; grid-row: 1; margin: 6px 0 10px; font-size: 1.75rem; }
   .p-order .way li > * { padding: 0 6px; }
   .p-order .way li + li { padding-left: 14px; }
   .p-order .right { padding-top: 46px; }
@@ -373,7 +376,7 @@ p.msg .i { display: inline-block; vertical-align: -3px; margin-right: 6px; }
   .flow > .build.w { padding-top: 84px; }
   .stage { top: 84px; height: max(500px, 100vh - 104px); }
   .side .seg > * { min-height: 46px; padding-block: 2px; }
-  .side .tog { min-height: 48px; padding-top: 6px; }
+  .side .tog { min-height: 48px; margin-top: 4px; }
   .shelf { margin-top: 4px; }
   .side .pay { bottom: 8px; }
 }
@@ -420,12 +423,14 @@ p.msg .i { display: inline-block; vertical-align: -3px; margin-right: 6px; }
   .about, .faq { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .shot { aspect-ratio: 1.1; }
   .about .t-2 { font-size: 1.75rem; }
+  .faq-side { grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: center; }
+  .faq-side .seal { order: -1; }
   .faq .card { padding: 4px 18px; }
   .faq details p { padding-right: 0; }
   .last .w { flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 48px; }
   .last img { align-self: center; width: 300px; margin-bottom: -96px; }
   .foot { padding-bottom: 28px; }
-  .foot .w, [data-page="home"] .foot .w { grid-template-columns: minmax(0, 1fr); }
+  .foot .w { grid-template-columns: minmax(0, 1fr); }
   .has-dock .foot, body:is([data-page="bag"], [data-page="cart"], [data-page="order"], [data-page="cookie"]) .foot { padding-bottom: calc(40px + 6.5rem); }  /* rem: d’Liischte wachst mit de Schriftgrössi */
 
   .dock { position: fixed; z-index: 18; inset: auto 12px 12px; display: flex; align-items: center; gap: 12px; min-height: 74px; padding: 0 12px 0 18px; border-radius: var(--r) var(--r) var(--r-end) var(--r-end); background: var(--card); box-shadow: var(--shadow); text-decoration: none; animation: up .34s var(--calm); }
@@ -442,6 +447,7 @@ p.msg .i { display: inline-block; vertical-align: -3px; margin-right: 6px; }
   /* Über em Bild isch d'Ziile dursichtig, und d'Chnöpf hend en eigete Grund */
   :is(.p-bag, .p-cookie, #about) .fbar { margin-bottom: -64px; }
   :is(.p-bag, .p-cookie, #about) .fbar::before, :is(.p-bag, #about) .fbar > b { display: none; }
+  .past-art .p-bag .fbar::before { display: block; }
   :is(.p-bag, .p-cookie, #about) .fbar .end { gap: 10px; }
   .p-bag .fbar .end { padding: 0 14px 0 2px; border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); }
   :is(.p-cookie, #about) .fbar .lang { background: var(--card); box-shadow: var(--stamp); width: 44px; border-radius: var(--r); }
@@ -500,8 +506,12 @@ p.msg .i { display: inline-block; vertical-align: -3px; margin-right: 6px; }
   .p-order .who > .small { margin-top: 2px; }
   .note-btn { display: inline-flex; }
   .note.shut { display: none; }
-  .cofs { gap: 6px; }
-  .cof { padding: 8px 4px; font-size: .875rem; }
+  .cofs { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cof { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 7px 0; box-shadow: none; text-align: left; }
+  .cof + .cof { border-top: 1px solid var(--line); border-radius: 0; }
+  .cof b { flex: 1 1 5rem; }
+  .cof .stepper { width: auto; margin: 0; }
+  .cof .stepper button { flex: none; width: 44px; }
   .cal { padding: 14px 12px; }
   .week { gap: 4px; }
   .week button { min-height: 54px; }
@@ -511,6 +521,7 @@ p.msg .i { display: inline-block; vertical-align: -3px; margin-right: 6px; }
 
   .front { height: 268px; }
   .front .room { object-position: 50% 0; height: 420px; }
+  .thanks .t-2 { font-size: 1.75rem; }
   .thanks .in { width: calc(100% - 28px); margin-top: -44px; padding-bottom: 28px; }
   .when .num { font-size: 1.375rem; }
   .next { margin-top: 22px; padding-inline: 4px; }
@@ -526,3 +537,22 @@ p.msg .i { display: inline-block; vertical-align: -3px; margin-right: 6px; }
 @media (min-width: 761px) and (max-height: 560px) {
   .two .right { position: static; }
 }
+/* Schmali Handys: s'ganz Datum-Fäld söll guet z'träffe sii */
+@media (max-width: 400px) {
+  .p-order .cal { padding-inline: 7px; }
+  .cal .week { gap: 6px 2px; }
+}
+/* Abhole uf Tablet und chliinem Laptop: nur d'Nummere vo de Schritt, susch chunt de Titel drunder */
+@media (min-width: 761px) and (max-width: 1160px) and (max-height: 880px) {
+  .p-order .way li > :is(a, .off) { font-size: 0; gap: 0; padding: 0 8px; }
+}
+/* Handy quer: d'Tüte mitsamt de Cookies muess i s'Bild passe */
+@media (min-width: 761px) and (max-height: 560px) {
+  .stage { height: max(230px, 100vh - 104px); }
+  .stage .bag { width: min(74%, 58vh); }
+  .stage .says { padding-block: 2px; font-size: .9375rem; }
+}
+/* «Bald neu»: meh als ein Name i de gliiche Ziile */
+@media (min-width: 1081px) { .soon .t-3 + .t-3::before { content: "·"; margin-right: 14px; } }
+@media (max-width: 21.6rem) { .brand { font-size: 1.0625rem; } .thanks .t-2 { font-size: 1.5rem; } }
+@media (max-width: 16rem) { .brand { font-size: 0; } }

@@ -22,6 +22,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # Notizen, Datenbank-Dateien und Skizzen gehören nicht auf die Website
+      - run: rm -rf CLAUDE.md README.md datenbank docs .gitignore .github
       - uses: actions/configure-pages@v5
         with:
           enablement: true

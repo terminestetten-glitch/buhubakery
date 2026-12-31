@@ -9,6 +9,7 @@
   --honey: #ffb71b; --ink: #3a2612; --quiet: #6e5636; --link: #855000;
   --good: #2f6b4a; --warn: #864510; --bad: #a42d2d;
   --edge: color-mix(in srgb, #d98e00 34%, #fff);
+  --rim: #b87a10;   /* Rand vo Fälder und Chnöpf: 3.6:1 uf Wiiss */
   --line: color-mix(in srgb, var(--ink) 13%, transparent);
   --shadow: 0 0 0 2.5px var(--edge), 0 4px 0 2.5px var(--edge);
   --stamp: inset 0 0 0 2.5px var(--ink), 3px 3px 0 var(--ink);
@@ -71,12 +72,12 @@ p { text-wrap: pretty; }
 .msg.bad { color: var(--bad); font-weight: 700; }
 
 /* --- Fälder, Schalter, Uuswahl --- */
-.field { display: block; width: 100%; min-width: 0; min-height: 52px; padding: 13px 16px; border: 0; border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 2.5px var(--edge); line-height: 1.4; }
+.field { display: block; width: 100%; min-width: 0; min-height: 52px; padding: 13px 16px; border: 0; border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 2px var(--rim); line-height: 1.4; }
 .field::placeholder { color: var(--quiet); opacity: 1; }
 .field:focus { outline: none; box-shadow: inset 0 0 0 3px var(--ink); }
 .field[aria-invalid="true"] { box-shadow: inset 0 0 0 3px var(--bad); }
 textarea.field { resize: vertical; }
-.seg { display: flex; padding: 4px; border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 2.5px var(--edge); }
+.seg { display: flex; padding: 4px; border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 2px var(--rim); }
 .seg > * { flex: 1 1 0; display: grid; place-items: center; min-width: 0; min-height: 44px; padding: 4px 6px; border-radius: 5px; color: var(--ink); font-size: .9375rem; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
 .seg > [aria-pressed="true"] { background: var(--honey); font-weight: 700; }
 @media (hover: hover) { .seg > :not([aria-pressed="true"]):hover { background: var(--soft); } }
@@ -86,7 +87,7 @@ textarea.field { resize: vertical; }
 .sw::after { content: ""; position: absolute; left: 5px; top: 5px; width: 22px; height: 22px; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 2.5px var(--ink); transition: left .25s cubic-bezier(.3, 1.4, .5, 1); }
 [aria-checked="true"] > .sw, input:checked + .sw { background: var(--honey); }
 [aria-checked="true"] > .sw::after, input:checked + .sw::after { left: 27px; }
-.stepper { display: inline-flex; flex: none; align-items: center; border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 2.5px var(--edge); }
+.stepper { display: inline-flex; flex: none; align-items: center; border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 2px var(--rim); }
 .stepper button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r); }
 .stepper button:disabled { opacity: .3; }
 .stepper b { min-width: 22px; text-align: center; font-variant-numeric: tabular-nums; }
@@ -101,6 +102,10 @@ textarea.field { resize: vertical; }
 .nav nav [aria-current] { background: var(--soft); color: var(--link); font-weight: 700; }
 @media (hover: hover) { .nav nav :is(a, button):hover { background: var(--soft); } }
 .badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 7px; background: var(--ink); color: #fff; font-size: .8125rem; font-weight: 800; line-height: 1; }
+
+/* Chliini Handys und grossi Schrift: rem wachst mit de Schriftgrössi vom Browser */
+@media (max-width: 21.6rem) { .brand { gap: 6px; font-size: 1.0625rem; } }
+@media (max-width: 16rem) { .brand { font-size: 0; } }
 
 .toast { position: fixed; z-index: 60; left: 50%; bottom: 20px; translate: -50%; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100% - 28px); min-height: 52px; padding: 8px 18px; border-radius: var(--r); background: var(--ink); color: #fff; font-weight: 700; font-size: .9375rem; animation: up .3s var(--calm); }
 .toast button { min-height: 44px; margin-right: -8px; padding: 0 12px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }

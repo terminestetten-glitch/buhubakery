@@ -75,7 +75,10 @@
  ]
 }
 </script>
-<link rel="preload" as="image" href="assets/buhu-baker-640.webp" imagesrcset="assets/buhu-baker-640.webp 640w, assets/buhu-baker.webp 1254w" imagesizes="(max-width: 760px) 300px, 560px" fetchpriority="high">
+<script>
+/* De gross Buhu wird nur uf de Startsiite sofort glade, nöd wenn öpper direkt zur Tüte chunt */
+if (!/^#(tuete|cafe|chorb|abhole|merci|ueber-mich|sorte-)/.test(location.hash)) document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: "assets/buhu-baker-640.webp", imageSrcset: "assets/buhu-baker-640.webp 640w, assets/buhu-baker.webp 1254w", imageSizes: "(max-width: 760px) 300px, 560px", fetchPriority: "high" }));
+</script>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/baloo-2.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunito.woff2" crossorigin>
 <link rel="stylesheet" href="design.css">
@@ -106,7 +109,7 @@
       <p data-en="Handmade cookies from Dübendorf near Zurich">Handgmachti Cookies us Dübendorf bi Züri</p>
       <div class="sign" id="pause-sign" role="status" hidden><p class="t-1" data-en="We’re on a break">Mir mached Pause</p><p id="pause-text"></p></div>
       <a class="btn dark" href="#tuete" data-fill>Tüte fülle</a>
-      <img class="bee" src="assets/buhu-baker-640.webp" srcset="assets/buhu-baker-640.webp 640w, assets/buhu-baker.webp 1254w" sizes="(max-width: 760px) 300px, 560px" alt="De Buhu: e Biene im Geischterkostüm mit Chochmütze und Honiglöffel" data-en-alt="Buhu, a bee in a ghost costume with a chef’s hat and a honey dipper" width="1254" height="1254">
+      <img class="bee" src="assets/buhu-baker-640.webp" srcset="assets/buhu-baker-640.webp 640w, assets/buhu-baker.webp 1254w" sizes="(max-width: 760px) 300px, 560px" alt="De Buhu: e Biene im Geischterkostüm mit Chochmütze und Honiglöffel" data-en-alt="Buhu, a bee in a ghost costume with a chef’s hat and a honey dipper" width="1254" height="1254" loading="lazy">
     </div>
   </section>
 
@@ -116,7 +119,7 @@
     <div class="w">
       <div class="top-line">
         <h2 class="t-1" id="h-pick" data-en="Pick your cookies">Wähl dini Cookies</h2>
-        <p class="lead" data-en="A bag holds 4, 6 or 12 cookies. Three sizes, from CHF 1.50 per cookie.">I e Tüte passed 4, 6 oder 12 Cookies. Drei Grössine, ab CHF 1.50 pro Cookie.</p>
+        <p class="lead" data-en="A bag holds 4, 6 or 12 cookies. Three sizes, from CHF 1.50 per cookie. If you like, with a liquid Soft Melt centre.">I e Tüte passed 4, 6 oder 12 Cookies. Drei Grössine, ab CHF 1.50 pro Cookie. Uf Wunsch mit flüssigem Soft Melt Chärn.</p>
       </div>
       <ul class="five" id="sorten"></ul>
       <p class="meta allergy" data-allergy></p>
@@ -128,7 +131,7 @@
       <h2 class="t-1" id="h-how" data-en="How it works">So gaht’s</h2>
       <ol class="steps">
         <li><span class="num n" aria-hidden="true">1</span><div><h3 class="t-3" data-en="Order">Bstelle</h3><p data-en="Build your bag and send me the request. At least &lt;span data-lead&gt;2 days&lt;/span&gt; ahead, so everything is freshly baked.">Stell dini Tüte zäme und schick mer d’Aafrag. Mindeschtens <span data-lead>2 Täg</span> im Vorus, so isch alles frisch bache.</p></div></li>
-        <li><span class="num n" aria-hidden="true">2</span><div><h3 class="t-3" data-en="Confirmation">Bstätigung</h3><p data-en="I’ll write back. The email has the exact address and the TWINT number.">Ich schriib der zrugg. I de Mail staht di genau Adress und d’Nummere für TWINT.</p></div></li>
+        <li><span class="num n" aria-hidden="true">2</span><div><h3 class="t-3" data-en="Confirmation">Bstätigung</h3><p data-en="I’ll write back. The email has the exact address and the TWINT number, and we’ll agree on a time.">Ich schriib der zrugg. I de Mail staht di genau Adress und d’Nummere für TWINT, und mir mached d’Ziit ab.</p></div></li>
         <li><span class="num n" aria-hidden="true">3</span><div><h3 class="t-3" data-en="Pay">Zahle</h3><p data-en="By TWINT, before pickup.">Per TWINT, vor de Abholig.</p></div></li>
         <li><span class="num n" aria-hidden="true">4</span><div><h3 class="t-3" data-en="Pick up">Abhole</h3><p data-en="At my place in Dübendorf, any day. On Sundays there’s coffee to go.">Bi mir z’Dübendorf, a jedem Tag. Am Sunntig gits Kafi zum Mitnäh.</p></div></li>
       </ol>
@@ -149,7 +152,10 @@
 
   <section id="froege" aria-labelledby="h-faq">
     <div class="w faq">
-      <h2 class="t-1" id="h-faq" data-en="Common questions">Hüfigi Fröge</h2>
+      <div class="faq-side">
+        <h2 class="t-1" id="h-faq" data-en="Common questions">Hüfigi Fröge</h2>
+        <span class="seal"><img src="assets/logo.png" alt="" width="720" height="720" loading="lazy"></span>
+      </div>
       <div class="card">
         <details name="faq" open>
           <summary class="t-4" data-en="How long do the cookies keep?">Wie lang halted d’Cookies?</summary>
@@ -204,7 +210,7 @@
 
 <footer class="foot" id="site-footer">
   <div class="w">
-    <span class="seal"><img src="assets/logo.png" alt="" width="720" height="720" loading="lazy"></span>
+    <img src="assets/logo.png" alt="" width="720" height="720" loading="lazy">
     <div>
       <b data-en="Legal notice">Impressum</b>
       <span>Buhu Bakery, Laura Blessing, Dübendorf</span>
@@ -218,7 +224,7 @@
       <a class="link" href="/en/" lang="en" hreflang="en">Cookies near Zurich (English)</a>
     </div>
     <div>
-      <span data-en="© 2026 Buhu Bakery, baked with love in Dübendorf">© 2026 Buhu Bakery, mit Liebi bache z’Dübendorf</span>
+      <span data-en="© Buhu Bakery, baked with love in Dübendorf">© Buhu Bakery, mit Liebi bache z’Dübendorf</span>
       <a class="link" href="/admin/" rel="nofollow">Admin</a>
       <a class="link" href="#top" data-en="Back to top">Nach obe</a>
     </div>
