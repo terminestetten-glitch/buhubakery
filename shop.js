@@ -820,11 +820,6 @@ function beeSpots() {
   put(side, shot.t + shot.h * .02); spots.at(-1).magic = 0;
   put(side, shot.t + shot.h * .55); spots.at(-1).magic = 1;
   beside(home.querySelector(".about .btn"), edge, phone ? S : 100, phone ? 0 : -16);
-  const faq = box($("h-faq")), card = box(home.querySelector(".faq .card"));
-  if (card.l > faq.r) put(faq.l + Math.min(faq.w / 2, 170), Math.min(faq.b + 150, card.b - 100), Math.min(210, faq.w * .8)); else beside($("h-faq"));
-  if (phone && !shop.paused) put(card.r - S * .5, card.b + S * .42);
-  const last = home.querySelector(".last .btn");
-  if (last.offsetWidth) beside(last, edge, phone ? 90 : 120, phone ? 0 : -14);
   return spots.sort((a, b) => a.y - b.y);
 }
 function beeMeasure() {
@@ -842,10 +837,10 @@ function beeMeasure() {
   /* De Wäg: bi welem Scroll-Stand (s) isch er wo (x, y uf de Siite) und wie gross (w) */
   const path = [{ s: top, x: bee.el.offsetLeft + w / 2, y: top + bee.el.offsetTop + w / 2, w }, { s: bee.rest, x: right - small * .55, y: bee.edge - small * .6, w: small }];
   const look = (s) => s + view * (.42 + .44 * Math.min(1, s / end) ** 3);
+  const when = (y) => { let a = 0, b = end; for (let i = 0; i < 20; i++) { const m = (a + b) / 2; if (look(m) < y) a = m; else b = m; } return a; };
   bee.spots = beeSpots();
   for (const spot of bee.spots) {
-    let a = 0, b = end;
-    for (let i = 0; i < 20; i++) { const m = (a + b) / 2; if (look(m) < spot.y) a = m; else b = m; }
+    const a = when(spot.y);
     const last = path.at(-1);
     /* Z'nöch binenand gäb en Gump: denn laht er das Plätzli us. S'Bild zum Zaubere laht er nie us. */
     const near = (p) => a - p.s < Math.max(110, Math.abs(spot.x - p.x) * .6);
@@ -854,12 +849,13 @@ function beeMeasure() {
   }
   const magic = path.filter((p) => p.magic !== undefined);
   bee.magic = { from: magic[0].s, to: magic[1].s };
-  /* Z'underscht flügt er is Logo und wird sälber zum Logo. Chli vor em Endi, will s'iPhone d'Adrässziile ii- und usblendet. */
-  const seal = document.querySelector(".seal").getBoundingClientRect(), home = { s: end - (matchMedia("(pointer: coarse)").matches || innerWidth <= 760 ? 110 : 6), x: seal.left + seal.width * .54, y: seal.top + scrollY + seal.height * .49, w: seal.width * .66 };
+  /* Näbed de Frage flügt er is Logo und wird sälber zum Logo. Spötischtens chli vor em Endi, will s'iPhone d'Adrässziile ii- und usblendet. */
+  const seal = document.querySelector(".seal").getBoundingClientRect(), home = { x: seal.left + seal.width * .54, y: seal.top + scrollY + seal.height * .49, w: seal.width * .66 };
+  home.s = Math.min(when(home.y), end - 110);
   while (path.length > 2 && path.at(-1).magic === undefined && home.s - path.at(-1).s < Math.max(200, Math.abs(home.x - path.at(-1).x) * .6)) path.pop();
   path.push(home, { ...home, s: end });
   bee.seal = home.s;
-  bee.buttons = [...document.querySelectorAll("#sorten li:nth-child(odd) .btn, .about .btn, .last .btn")].filter((b) => b.offsetWidth).map((el) => { const r = el.getBoundingClientRect(); return { el, l: r.left, r: r.right, t: r.top + scrollY, b: r.bottom + scrollY }; });
+  bee.buttons = [...document.querySelectorAll("#sorten li:nth-child(odd) .btn, .about .btn")].filter((b) => b.offsetWidth).map((el) => { const r = el.getBoundingClientRect(); return { el, l: r.left, r: r.right, t: r.top + scrollY, b: r.bottom + scrollY }; });
   bee.buttons.forEach((b) => b.el.classList.toggle("honey", bee.honey.has(b.el)));
   /* Weichi Kurve dur alli Pünkt, ohni drüber use z'schüüsse */
   for (const k of ["x", "y", "w"]) {
