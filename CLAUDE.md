@@ -14,7 +14,8 @@
 - **Farben:** Seite #FFE79F, Honig #FFB71B, Karten weiss mit dickem Honigrand, Text #3A2612, Links #855000. Honig nie als Schrift auf Weiss. Kein Dunkelmodus.
 - **Schrift:** Baloo 2 für Titel, Nunito für Text (beide lokal in `assets/fonts/`). Nichts unter 12 px.
 - **Knöpfe** sehen aus wie gestempelt (dunkler Rand, Schatten rechts unten). Pro Bereich nur ein honiggelber Hauptknopf. Alles zum Antippen mindestens 44 px.
-- **Bewegung nur ruhig und kurz:** Seitenwechsel, Fenster, ein Cookie fällt in die Tüte. Buhu steht still. Mit «Bewegung reduzieren» bewegt sich nichts.
+- **Bewegung nur ruhig und kurz:** Seitenwechsel, Fenster, ein Cookie fällt in die Tüte. Mit «Bewegung reduzieren» bewegt sich nichts.
+- **Buhu fliegt auf der Startseite beim Scrollen mit** (Marc, 31.12.2026; vorher stand er still): Er schrumpft aus dem grossen Bild und fliegt von einem freien Platz zum nächsten (`beeSpots` in `shop.js`), nie auf einen Text. Er bewegt sich nur, wenn jemand scrollt. Beim Bestellen fliegt er nicht. Neuer Bereich auf der Startseite: dort auch einen Platz eintragen.
 - **Die gemalten Bilder** (Café, Laden, Teller am Fenster) gehören zum neuen Design. Die Regel «keine gemalten Ladenbilder» vom 23.12.2026 gilt dafür nicht mehr. Andere nicht ungefragt dazunehmen.
 - **Bei jeder neuen Gestaltung prüfen, dass keine Funktion verloren geht** (Marc, 24.12.2026).
 

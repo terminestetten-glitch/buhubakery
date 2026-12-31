@@ -576,6 +576,7 @@ function render() {
   draw($("dock"), `<span class="minis" aria-hidden="true">${b.items.slice(-4).map((i) => photo(i.id)).join("")}</span><span class="grow"><b>${t("Dini Tüte", "Your bag")}</b><span class="small tnum">${n} ${t("vo", "of")} ${capOf(b)}, ${chf(bagPrice(b))}</span></span><span class="arrow">${icon("right", 22)}</span>`);
   document.title = page === "home" ? t(...TITLES.home) : `${page === "cookie" ? cookieOf(route.id).name : t(...TITLES[page])} – BuhuBakery`;
   keep();
+  beeMeasure();
 }
 /* Die feschte Texte vo de Startsiite und vo Über mich */
 function setLang(next) {
@@ -725,6 +726,101 @@ document.addEventListener("input", (e) => {
   if (state.errors[k]) { delete state.errors[k]; render(); }
 });
 document.addEventListener("submit", (e) => { if (e.target.matches("[data-form]")) { e.preventDefault(); sendOrder(); } });
+
+/* --- De Buhu flügt bim Scrolle mit ------------------------------------------------------------------
+   Er schrumpft us em grosse Bild use und flügt vo eim freie Plätzli zum nächschte (`beeSpots`), nie uf en Text.
+   Er bewegt sich nur, wenn öpper scrollt. Bi «Bewegung reduziere» und ohni JavaScript bliibt er stah. */
+const bee = { el: document.querySelector(".hero .bee"), spots: [], now: null, spot: null, free: false, clip: 0, soft: false, frame: 0, last: 0 };
+const mid = (a, b, p) => a + (b - a) * p;
+function beeSpots() {
+  const phone = innerWidth <= 760, S = phone ? 82 : 150, spots = [], home = $("home");
+  const box = (el) => { const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, w: r.width, t: r.top + scrollY, b: r.bottom + scrollY, h: r.height }; };
+  const text = (el) => { const range = document.createRange(); range.selectNodeContents(el); return box(range); };
+  const put = (x, y, w = S) => spots.push({ x, y, w });
+  const edge = box(home.querySelector("#sortiment .w")).r;
+  /* Rechts näbed öppisem, aber nur wenn's dete Platz het */
+  const beside = (el, right = edge, w = S, up = 0) => { const r = text(el), room = right - r.r - 16; if (room < w * .55) return false; put(r.r + 16 + Math.min(room / 2, w), (r.t + r.b) / 2 - up, Math.min(w, room)); return true; };
+  const lead = box(home.querySelector("#sortiment .lead")), pick = box($("h-pick"));
+  if (lead.t < pick.b) beside($("h-pick"), lead.l - 16); else beside($("h-pick"), edge, 84, 12);
+  const pics = [...home.querySelectorAll("#sorten .pic")].map(box);
+  if (phone) pics.forEach((r) => put(r.l + r.w * .2, r.t + r.h * .12, 68));
+  else if (pics.length) { const r = pics.at(-1); put(r.r - r.w * .14, r.t + r.h * .06, 110); }
+  const soon = home.querySelector("#sorten .soon");
+  if (phone && soon) beside(soon.firstElementChild); else if (!beside(home.querySelector(".allergy")) && soon) beside(soon.querySelector("p:last-child"), edge, 100);
+  beside($("h-how"), edge, phone ? S : 124, phone ? 0 : 18);
+  const photo = box(home.querySelector(".about > img"));
+  put(photo.r - S * .3, photo.t + S * .02);
+  if (phone) beside(home.querySelector(".about .btn")); else beside(home.querySelector(".about blockquote"), edge, S, -40);
+  const faq = box($("h-faq")), card = box(home.querySelector(".faq .card"));
+  if (card.l > faq.r) put(faq.l + Math.min(faq.w / 2, 170), Math.min(faq.b + 150, card.b - 100), Math.min(210, faq.w * .8)); else beside($("h-faq"));
+  const cookie = home.querySelector(".last img");
+  if (cookie.offsetWidth) { const r = box(cookie); put(r.l + r.w * (phone ? .84 : .16), r.t + r.h * .1, phone ? 100 : 170); if (phone) put(card.r - S * .5, card.b + S * .42); }
+  if (phone) beside($("site-footer").querySelector(".w").lastElementChild.lastElementChild);
+  return spots.sort((a, b) => a.y - b.y);
+}
+function beeMeasure() {
+  const on = route.page === "home" && !calm();
+  document.body.classList.toggle("bee-on", on);
+  if (!on) { bee.el.style.cssText = ""; bee.el.classList.remove("away"); bee.now = null; return; }
+  const hero = document.querySelector(".hero"), top = hero.getBoundingClientRect().top + scrollY, w = bee.el.offsetWidth, phone = innerWidth <= 760;
+  const small = phone ? 150 : 250, right = hero.querySelector(".w").getBoundingClientRect().right;
+  bee.edge = top + hero.offsetHeight;
+  bee.top = top;
+  bee.base = { x: bee.el.offsetLeft + w / 2, y: top + bee.el.offsetTop + w / 2, w };
+  bee.rest = { x: right - small * .55, y: bee.edge - small * .6, w: small };
+  bee.spots = beeSpots();
+  bee.spot = null;
+  beeWake();
+}
+function beeGoal() {
+  const tall = bee.edge - bee.top, y = scrollY - bee.top;
+  if (y < tall * .5 || !bee.spots.length) {
+    const p = Math.min(1, Math.max(0, y / (tall * .42)));
+    bee.spot = null;
+    return { x: mid(bee.base.x, bee.rest.x, p), y: mid(bee.base.y, bee.rest.y, p), w: mid(bee.base.w, bee.rest.w, p), hero: true };
+  }
+  const end = document.documentElement.scrollHeight - innerHeight, look = scrollY + innerHeight * (.42 + .4 * Math.min(1, scrollY / end) ** 3);
+  const far = (s) => Math.abs(s.y - look), best = bee.spots.reduce((a, b) => far(b) < far(a) ? b : a);
+  if (!bee.spot || far(best) < far(bee.spot) - 40) bee.spot = best;  /* 40: nöd hin und her zapple */
+  return bee.spot;
+}
+function beeStep(time) {
+  bee.frame = 0;
+  if (!document.body.classList.contains("bee-on")) return;
+  const goal = beeGoal(), dt = Math.min(.034, (time - bee.last) / 1000 || .016);
+  bee.last = time;
+  if (!bee.now) { bee.now = { x: goal.x, y: goal.y, w: goal.w, vx: 0, vy: 0, vw: 0 }; bee.free = !goal.hero; }
+  const n = bee.now, far = innerHeight * .7;
+  /* Nach emene grosse Sprung chunt er vom Rand, nöd vo wiit ewäg */
+  n.y = Math.min(scrollY + innerHeight + far, Math.max(Math.min(goal.y, scrollY - far), n.y));
+  let still = true;
+  for (const k of ["x", "y", "w"]) {
+    const v = "v" + k, pull = goal.hero && !bee.free ? 16 : 6.5;
+    n[v] += (pull * pull * (goal[k] - n[k]) - 2 * pull * n[v]) * dt;
+    n[k] += n[v] * dt;
+    if (Math.abs(goal[k] - n[k]) > .3 || Math.abs(n[v]) > 4) still = false;
+  }
+  if (still) Object.assign(n, { x: goal.x, y: goal.y, w: goal.w, vx: 0, vy: 0, vw: 0 });
+  /* Im grosse Bild luegt er hinder em Rand füre. Isch er ganz dobe, dörf er übere flüge. */
+  const over = Math.max(0, n.y + n.w / 2 - bee.edge);
+  if (goal.hero) {
+    if (bee.free && n.y < bee.edge) { bee.free = false; bee.soft = true; }
+    bee.clip = bee.free ? 0 : bee.soft ? mid(over, bee.clip, Math.exp(-12 * dt)) : over;
+    if (bee.soft && Math.abs(over - bee.clip) < 1) bee.soft = false;
+    if (bee.soft) still = false;
+  }
+  else { bee.free = true; bee.clip = bee.clip > 1 ? bee.clip * Math.exp(-12 * dt) : 0; }
+  const k = n.w / bee.base.w, lean = Math.max(-14, Math.min(14, n.vx * .025));
+  bee.el.classList.toggle("away", bee.free);
+  bee.el.style.transform = `translate(${n.x - bee.base.x}px, ${n.y - bee.base.y}px) rotate(${bee.free ? lean : 0}deg) scale(${k})`;
+  bee.el.style.clipPath = bee.clip ? `inset(0 0 ${bee.clip / k}px)` : "";
+  if (!still) bee.frame = requestAnimationFrame(beeStep);
+}
+function beeWake() { if (!bee.frame && document.body.classList.contains("bee-on")) { bee.last = 0; bee.frame = requestAnimationFrame(beeStep); } }
+addEventListener("scroll", beeWake, { passive: true });
+addEventListener("resize", beeMeasure);
+new ResizeObserver(beeMeasure).observe($("home"));
+matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", beeMeasure);
 
 document.querySelector(".menu-btn").innerHTML = icon("menu", 23);
 setLang(lang);
