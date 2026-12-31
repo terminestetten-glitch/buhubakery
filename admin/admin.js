@@ -5,9 +5,12 @@ const DAYS = ["Sunntig", "Mäntig", "Ziischtig", "Mittwuch", "Dunschtig", "Friit
 const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "Auguscht", "Septämber", "Oktober", "Novämber", "Dezämber"];
 const STATES = [["open", "Abhole"], ["coffee", "Mit Kafi"], ["closed", "Zue"]];
 const STATUS = { new: "Neu", confirmed: "Bstätigt", done: "Abgholt", cancelled: "Abgseit" };
-const DEFAULTS = { week: ["coffee", "open", "open", "open", "open", "open", "open"], days: {}, leadDays: 2, paused: false, pausedText: "", soldOut: [], comingSoon: ["Toblerone Brownie"], limitOn: false, dayLimit: 40 };
+const DEFAULTS = { week: ["coffee", "open", "open", "open", "open", "open", "open"], days: {}, leadDays: 2, paused: false, pausedText: "", pausedTextEn: "", soldOut: [], comingSoon: ["Toblerone Brownie"], limitOn: false, dayLimit: 40 };
 const SIZES = [[64, "Mocke"], [25, "Zwei Biss"], [15, "Ein Biss"]];   // gliich wie COOKIE_SIZES in shop.js
 const BIG = 18;         // ab so vill Cookies mues d'Laura d'Bstellig zerscht aanäh. Gliich wie in shop.js und shop.sql
+/* Priis zum Nahrächne, gliich wie zoberscht i shop.js: bi neue Priis au da ändere. */
+const PRICES = { size: { Mocke: 5, "Zwei Biss": 2, "Ein Biss": 1.5 }, discount: { 4: 0, 6: .08, 12: .12, 18: .12, 24: .12, 36: .12 }, melt: .5, wrap: .5,
+  extra: { Cappuccino: 4.8, Espresso: 3.5, "Kaffee Crème": 4 }, pack: { "Papiertüte": () => 0, "Schöni Verpackig": (n) => (n >= 30 ? 2.5 : n > 9 ? 1 : .5), "Gschänk-Box": () => 2.5 } };
 const LIMIT_MIN = 18;   // gliich wie shop_day_limit() in shop.sql
 
 let settings = DEFAULTS, secret = {}, open = [], past = null, view = "open", month = null, picked = null;
@@ -56,21 +59,29 @@ async function run(job, done) {
   try { await job(); if (done) toast(done); return true; }
   catch (e) { console.error(e); toast("Das het nöd klappt. Probier’s nomal.", true); return false; }
 }
-// Eis nach em andere, susch überschriibt e langsami Änderig die nächscht.
+/* Zeichnet öppis neu und git de Fokus em gliiche Fäld oder Chnopf zrugg */
+function keepFocus(box, draw) {
+  const all = () => [...box.querySelectorAll("button, input, textarea, select, a")], was = document.activeElement, i = all().indexOf(was);
+  const name = (n) => n.dataset.key || n.id || n.getAttribute("aria-label") || n.textContent;
+  draw();
+  if (i < 0 || document.activeElement === was) return;
+  (all().find((n) => name(n) === name(was) && !n.disabled) || all().slice(0, i + 1).reverse().find((n) => !n.disabled))?.focus({ preventScroll: true });
+}
+/* Eis nach em andere, und immer uf em neuschte Stand us de Datebank: susch überschriibt en schnälle Tipp oder es zweits Grät öppis.
+   `patch` isch es Objekt oder e Funktion, wo us em aktuelle Stand d'Änderig macht. */
 let saving = Promise.resolve();
 function save(patch) {
-  return (saving = saving.then(async () => {
-    const next = { ...settings, ...patch };
-    const ok = await run(() => daten.saveSettings(next), "Gspeicheret");
-    if (ok) settings = next;
-    return ok;
-  }));
+  return (saving = saving.then(() => run(async () => {
+    const now = { ...DEFAULTS, ...await daten.settings() }, next = { ...now, ...(typeof patch === "function" ? patch(now) : patch) };
+    await daten.saveSettings(next);
+    settings = next;
+  }, "Gspeicheret")));
 }
 const seg = (label, options, value, pick) => el("div", { className: "seg", role: "group", "aria-label": label },
   ...options.map(([id, text]) => el("button", { type: "button", "aria-pressed": String(id === value), onclick: () => pick(id) }, text)));
 
-const toggle = (text, checked, set, pic) => el("label", { className: "tog" }, pic ? el("img", { src: `../assets/cookies/${pic}.webp`, alt: "", width: 396, height: 396 }) : null, el("b", { className: "grow" }, text),
-  el("input", { type: "checkbox", role: "switch", checked, onchange: (e) => set(e.target.checked) }), el("span", { className: "sw", "aria-hidden": "true" }));
+const toggle = (text, checked, set, pic, key = text) => el("label", { className: "tog" }, pic ? el("img", { src: `../assets/cookies/${pic}.webp`, alt: "", width: 396, height: 396 }) : null, el("b", { className: "grow" }, text),
+  el("input", { type: "checkbox", role: "switch", checked, "data-key": `sw-${key}`, onchange: (e) => set(e.target.checked) }), el("span", { className: "sw", "aria-hidden": "true" }));
 
 /* --- Nur für de Admin: Adrässe, TWINT-Nummere, Haken vom Back-Tisch --- */
 let telling = Promise.resolve();
@@ -83,6 +94,31 @@ function tell(change) {   // `change` macht us em alte Stand de neu. Vor em Spic
 }
 
 /* --- Bstellige --- */
+/* E kaputti Bstellig dörf nie de ganz Admin blockiere */
+const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+const objects = (v) => list(v).filter((x) => x && typeof x === "object" && !Array.isArray(x));
+const clean = (orders) => orders.map((o) => { const it = obj(o.items); return { ...o, name: String(o.name || "?"), contact: String(o.contact || ""), note: String(o.note || ""), items: { ...it, bags: objects(it.bags).map((b) => ({ ...b, size: String(b.size ?? ""), lines: objects(b.lines) })), extras: objects(it.extras) } }; });
+/* Was söll d'Bstellig choschte? NaN, wenn öppis Unbekannts drin isch. De Priis i de Bstellig chunt vom Grät vo de Chundin. */
+function rightPrice(o) {
+  const n = cookies(o), round = (v) => Math.round(v * 20 + 1e-6) / 20;
+  const bags = o.items.bags.reduce((sum, b) => {
+    const c = count(b), size = PRICES.size[b.size], melt = b.lines.reduce((m, l) => m + (l.melt ? Number(l.n) || 0 : 0), 0);
+    return sum + round(c * size * (1 - (PRICES.discount[c - (b.size === "Ein Biss" ? 1 : 0)] ?? NaN))) + melt * PRICES.melt;
+  }, 0);
+  return o.items.extras.reduce((sum, x) => {
+    const text = String(x.text), cup = text.match(/^(\d+)× (.+)$/);
+    if (cup) return sum + cup[1] * PRICES.extra[cup[2]];
+    if (text in PRICES.pack) return sum + PRICES.pack[text](n);
+    if (text === "Jede Cookie einzeln schön verpackt") return sum + n * PRICES.wrap;
+    return /Becher$/.test(text) ? sum : NaN;
+  }, bags);
+}
+function priceNote(o) {
+  if (o.paid || (o.status !== "new" && o.status !== "confirmed")) return null;
+  const should = rightPrice(o);
+  if (Math.abs(should - o.total) < .011) return null;
+  return el("p", { className: "msg bad" }, icon("alert"), Number.isNaN(should) ? "Bitte lueg de Priis nah, bevor d’bstätigsch." : `De Priis stimmt nöd: Es sött ${chf(should)} sii.`);
+}
 const count = (b) => list(b.lines).reduce((n, l) => n + (Number(l.n) || 0), 0);
 const cookies = (o) => list(o.items.bags).reduce((n, b) => n + count(b), 0);
 const isAsk = (o) => o.status === "new" && cookies(o) >= BIG;
@@ -148,8 +184,8 @@ function message(o, kind) {
   const day = o.pickup_date && (en ? toDate(o.pickup_date).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) : nice(o.pickup_date));
   if (kind === "no") return en ? `Hi ${name}, thank you for your order ${o.id}. I’m sorry, I can’t manage it${day ? ` for ${day}` : ""}. Would another day work for you? Best wishes, Laura`
     : `Hoi ${name}, merci für dini Bstellig ${o.id}. Leider schaff ich si${day ? ` am ${day}` : ""} nöd. Gieng’s der au amene andere Tag? Liebi Grüess, Laura`;
-  return en ? [`Hi ${name}, thank you for your order ${o.id}!`, day ? `Your ${n} cookies will be ready on ${day}.` : `Your ${n} cookies will be ready on the date you asked for.`, o.paid ? "" : `Please pay ${sum} by TWINT to ${twint} beforehand.`, `The pickup address is ${place}.`, "Best wishes, Laura"].filter(Boolean).join(" ")
-    : [`Hoi ${name}, merci für dini Bstellig ${o.id}!`, day ? `Dini ${n} Cookies sind am ${day} parat.` : `Dini ${n} Cookies sind a dem Datum parat, wo du gschribe hesch.`, o.paid ? "" : `Bitte zahl ${sum} im Vorus per TWINT a ${twint}.`, `Abhole chasch si da: ${place}.`, "Liebi Grüess, Laura"].filter(Boolean).join(" ");
+  return en ? [`Hi ${name}, thank you for your order ${o.id}!`, day ? `Your ${n} cookies will be ready on ${day}.` : `Your ${n} cookies will be ready on the date you asked for.`, o.paid ? "" : `Please pay ${sum} by TWINT to ${twint} beforehand.`, `The pickup address is ${place}.`, "What time suits you?", "Best wishes, Laura"].filter(Boolean).join(" ")
+    : [`Hoi ${name}, merci für dini Bstellig ${o.id}!`, day ? `Dini ${n} Cookies sind am ${day} parat.` : `Dini ${n} Cookies sind a dem Datum parat, wo du gschribe hesch.`, o.paid ? "" : `Bitte zahl ${sum} im Vorus per TWINT a ${twint}.`, `Abhole chasch si da: ${place}.`, "Wänn chunsch öppe verbii?", "Liebi Grüess, Laura"].filter(Boolean).join(" ");
 }
 function openMessage(o, kind) {
   const box = $("sheet"), text = el("textarea", { className: "field", id: "message", rows: 7, value: message(o, kind), "aria-label": "Nachricht" });
@@ -176,7 +212,17 @@ function openMessage(o, kind) {
 $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) $("sheet").close(); });
 
 async function change(o, patch, text) {
-  if (!await run(() => daten.updateOrder(o.id, patch), text)) return false;
+  try { await daten.updateOrder(o.id, patch, o); }
+  catch (e) {
+    console.error(e);
+    if (e.message !== "nothing_changed") { toast("Das het nöd klappt. Probier’s nomal.", true); return false; }
+    await refresh();
+    if (past) past = clean(await daten.pastOrders().catch(() => []));
+    renderOrders();
+    toast("Die Bstellig isch uf eme andere Grät gänderet worde. Jetzt gsehsch de neu Stand.", true);
+    return false;
+  }
+  if (text) toast(text);
   Object.assign(o, patch);
   const all = [...open.filter((x) => x.id !== o.id), o, ...(past || []).filter((x) => x.id !== o.id)];
   open = all.filter((x) => x.status === "new" || x.status === "confirmed");
@@ -188,10 +234,12 @@ const confirmOrder = async (o) => { if (await change(o, { status: "confirmed" })
 const cancelOrder = async (o) => { if (await change(o, { status: "cancelled" })) { shown.delete(o.id); openMessage(o, "no"); } };
 /* Zweimal tippe statt es Fänschter: z'erscht fragt de Chnopf nah. */
 function sure(text, ask, job) {
-  let armed = false;
+  let armed = 0;
   return el("button", { type: "button", className: "btn", onclick: (e) => {
-    if (armed) { job(); return; }
-    armed = true; e.currentTarget.textContent = ask; e.currentTarget.classList.add("hot");
+    if (armed) { if (Date.now() - armed > 700) job(); return; }   // en Doppeltipp isch kei Bestätigung
+    const b = e.currentTarget;
+    armed = Date.now(); b.textContent = ask; b.classList.add("hot");
+    setTimeout(() => { armed = 0; b.textContent = text; b.classList.remove("hot"); }, 8000);
   } }, text);
 }
 const step = (o, text, job) => el("button", { type: "button", className: "btn main", "data-key": `step-${o.id}`, "aria-label": `${text}: ${o.name}`, onclick: job }, text);
@@ -229,6 +277,7 @@ function row(o) {
         el("span", { className: "meta tnum" }, chf(o.total), view === "past" && o.pickup_date ? `, ${nice(o.pickup_date)}` : ""),
         o.note && !more ? el("b", { className: "wish" }, o.note) : null),
       next ? el("div", { className: "do" }, isAsk(o) ? sure("Absäge", "Sicher?", () => cancelOrder(o)) : null, next) : null),
+    priceNote(o),
     more ? el("div", { className: "details" },
       contactLink(o), el("p", { className: "small" }, `Nr. ${o.id}, bstellt am ${new Date(o.created_at).toLocaleString("de-CH", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })}${it.lang === "en" ? ", uf Änglisch" : ""}`),
       el("ul", {}, ...lines),
@@ -257,7 +306,7 @@ function renderOrders() {
 }
 function drawOrders(box) {
   if (view === "past") {
-    box.replaceChildren(past === null ? el("p", {}, "Lade …") : past.length ? rows(past) : el("p", { className: "card empty" }, "No nüt erledigt."));
+    box.replaceChildren(pastFailed ? el("div", { className: "card empty" }, el("p", {}, "Die erledigte Bstellige chönd grad nöd glade werde."), el("button", { type: "button", className: "link", onclick: loadPast }, "Nomal probiere")) : past === null ? el("p", {}, "Lade …") : past.length ? rows(past) : el("p", { className: "card empty" }, "No nüt erledigt."));
     return;
   }
   if (!open.length) { box.replaceChildren(el("p", { className: "card empty" }, "Kei offni Bstellige. Neui erschiined da vo sälber.")); return; }
@@ -272,14 +321,21 @@ function drawOrders(box) {
       el("div", { className: "desk" }, bakeTable(k, orders), rows(orders)));
   }));
 }
-document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", async () => {
-  view = b.dataset.view; renderOrders();
-  if (view === "past") { await run(async () => { past = await daten.pastOrders(); }); renderOrders(); }
+let pastFailed = false;
+async function loadPast() {
+  pastFailed = false; renderOrders();
+  const ok = await run(async () => { past = clean(await daten.pastOrders()); });
+  pastFailed = !ok && !past; renderOrders();
+}
+document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
+  view = b.dataset.view;
+  if (view === "past") loadPast(); else renderOrders();
 }));
 
 /* --- Kaländer --- */
 let weekday = 1;
-function renderCalendar() {
+function renderCalendar() { keepFocus(document.querySelector('[data-panel="calendar"]'), drawCalendar); }
+function drawCalendar() {
   const now = today(), first = new Date(month.getFullYear(), month.getMonth(), 1);
   const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
   $("month-title").textContent = `${MONTHS[month.getMonth()]} ${month.getFullYear()}`;
@@ -297,13 +353,18 @@ function renderCalendar() {
   const n = onDay(picked).length, st = dayState(picked);
   $("day").replaceChildren(el("h2", { className: "t-3" }, nice(picked)),
     seg("Was gilt a dem Tag?", STATES, st, async (id) => {
-      const days = Object.fromEntries(Object.entries(settings.days).filter(([k]) => k >= today()));   // alti Täg ufruume
-      if (id === settings.week[toDate(picked).getDay()]) delete days[picked]; else days[picked] = id;
-      await save({ days }); renderCalendar();
+      const k = picked;
+      await save((s) => {
+        const days = Object.fromEntries(Object.entries(s.days).filter(([d]) => d >= today()));   // alti Täg ufruume
+        if (id === s.week[toDate(k).getDay()]) delete days[k]; else days[k] = id;
+        return { days };
+      });
+      renderCalendar();
     }),
     el("p", { className: "meta" }, st === "closed" ? "A dem Tag chan niemer abhole." : st === "coffee" ? "Chunde chönd Cookies abhole und Kafi bstelle." : "Chunde chönd Cookies abhole, ohni Kafi."),
     n ? el("p", { className: st === "closed" ? "msg bad" : "meta" }, st === "closed" && icon("alert"), st === "closed" ? `Achtung: ${n} ${n === 1 ? "Bstellig isch" : "Bstellige sind"} scho für dä Tag. Mäld dich bi dene Chunde.` : `${many(n)} für dä Tag${settings.limitOn ? `: ${load(picked)} vo ${settings.dayLimit} Cookies` : ""}.`) : "");
 
+  const hit = open.filter((o) => o.pickup_date >= now && toDate(o.pickup_date).getDay() === weekday && dayState(o.pickup_date) === "closed");
   $("week").replaceChildren(
     el("div", { className: "tiles", role: "group", "aria-label": "Wuchetag" }, ...[1, 2, 3, 4, 5, 6, 0].map((d) => {
       const state = settings.week[d];
@@ -312,18 +373,20 @@ function renderCalendar() {
     })),
     el("p", { className: "t-4" }, `Jede ${DAYS[weekday]}`),
     seg(`Jede ${DAYS[weekday]}`, STATES, settings.week[weekday], async (id) => {
-      const week = [...settings.week]; week[weekday] = id;
-      await save({ week }); renderCalendar();
-    }));
+      const d = weekday;
+      await save((s) => ({ week: s.week.map((x, i) => (i === d ? id : x)) })); renderCalendar();
+    }), hit.length ? el("p", { className: "msg bad" }, icon("alert"), `Achtung: ${many(hit.length)} für en ${DAYS[weekday]}, wo jetzt zue isch (${[...new Set(hit.map((o) => nice(o.pickup_date).split(", ")[1]))].join(", ")}). Mäld dich bi dene Chunde.`) : "");
 }
 $("month-back").addEventListener("click", () => { month = new Date(month.getFullYear(), month.getMonth() - 1, 1); renderCalendar(); });
 $("month-next").addEventListener("click", () => { month = new Date(month.getFullYear(), month.getMonth() + 1, 1); renderCalendar(); });
 
 /* --- Iistellige --- */
 let keys = [];
-function renderSettings() {
-  const store = (key) => async (value) => { await save({ [key]: value }); renderSettings(); renderOrders(); renderCalendar(); };
-  const pausedText = el("textarea", { className: "field", rows: 2, id: "paused-text", value: settings.pausedText, onchange: (e) => save({ pausedText: e.target.value.trim() }), placeholder: "z. B. Ich bin i de Ferie. Ab em 10. Januar bach ich wieder." });
+function renderSettings() { keepFocus($("settings"), drawSettings); }
+function drawSettings() {
+  const store = (key) => async (value) => { await save(typeof value === "function" ? (s) => ({ [key]: value(s[key]) }) : { [key]: value }); renderSettings(); renderOrders(); renderCalendar(); };
+  const pausedText = el("textarea", { className: "field", rows: 2, id: "paused-text", maxLength: 200, value: settings.pausedText, onchange: (e) => save({ pausedText: e.target.value.trim() }), placeholder: "z. B. Ich bin i de Ferie. Ab em 10. Januar bach ich wieder." });
+  const pausedEn = el("textarea", { className: "field", rows: 2, id: "paused-text-en", maxLength: 200, value: settings.pausedTextEn, onchange: (e) => save({ pausedTextEn: e.target.value.trim() }), placeholder: "z. B. Back on 10 January." });
   const soon = el("textarea", { className: "field", rows: 3, id: "soon", value: settings.comingSoon.join("\n"), onchange: (e) => save({ comingSoon: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean) }) });
   const lead = settings.leadDays, setLead = store("leadDays"), setOut = store("soldOut");
   const box = (title, ...kids) => el("div", { className: "card" }, el("h2", { className: "t-3" }, title), ...kids);
@@ -332,19 +395,20 @@ function renderSettings() {
     onchange: async (e) => { const value = e.target.value.trim(); if (await tell((d) => ({ ...d, [id]: value }))) toast("Gspeicheret"); } }));
   $("settings").replaceChildren(
     box("Bstellige aanäh",
-      toggle(settings.paused ? "De Shop macht Pause" : "De Shop isch offe", !settings.paused, (on) => store("paused")(!on)),
+      toggle(settings.paused ? "De Shop macht Pause" : "De Shop isch offe", !settings.paused, (on) => store("paused")(!on), null, "paused"),
       settings.paused ? el("label", {}, el("b", {}, "Was sölled d’Chunde läse?"), pausedText) : null,
+      settings.paused ? el("label", {}, el("b", {}, "S’Gliich uf Änglisch"), el("span", { className: "small" }, " Freiwillig. Susch gsehnd alli dä Text obe."), pausedEn) : null,
       el("div", { className: "row" }, el("div", { className: "grow" }, el("b", {}, "Vorlaufziit"), el("p", { className: "small" }, "So vill Täg im Vorus mues mer mindeschtens bstelle.")),
-        el("div", { className: "stepper" }, el("button", { type: "button", "aria-label": "En Tag weniger", disabled: lead <= 1, onclick: () => setLead(lead - 1) }, icon("minus", 20)),
-          el("b", { "aria-live": "polite" }, String(lead)), el("button", { type: "button", "aria-label": "En Tag meh", disabled: lead >= 14, onclick: () => setLead(lead + 1) }, icon("plus", 20)))),
+        el("div", { className: "stepper" }, el("button", { type: "button", "aria-label": "En Tag weniger", disabled: lead <= 1, onclick: () => setLead((n) => Math.max(1, n - 1)) }, icon("minus", 20)),
+          el("b", { "aria-live": "polite" }, String(lead)), el("button", { type: "button", "aria-label": "En Tag meh", disabled: lead >= 14, onclick: () => setLead((n) => Math.min(14, n + 1)) }, icon("plus", 20)))),
       toggle("Limit pro Tag", settings.limitOn, store("limitOn")),
       settings.limitOn ? el("div", { className: "row" }, el("div", { className: "grow" }, el("b", {}, "Höchschtens"), el("p", { className: "small" }, "Isch de Tag voll, staht im Shop «Voll».")),
-        el("div", { className: "stepper" }, el("button", { type: "button", "aria-label": "Zwei Cookies weniger", disabled: limit <= LIMIT_MIN, onclick: () => setLimit(Math.max(LIMIT_MIN, limit - 2)) }, icon("minus", 20)),
-          el("b", { "aria-live": "polite" }, `${limit} Cookies`), el("button", { type: "button", "aria-label": "Zwei Cookies meh", disabled: limit >= 300, onclick: () => setLimit(limit + 2) }, icon("plus", 20)))) : null),
+        el("div", { className: "stepper" }, el("button", { type: "button", "aria-label": "Zwei Cookies weniger", disabled: limit <= LIMIT_MIN, onclick: () => setLimit((n) => Math.max(LIMIT_MIN, n - 2)) }, icon("minus", 20)),
+          el("b", { "aria-live": "polite" }, `${limit} Cookies`), el("button", { type: "button", "aria-label": "Zwei Cookies meh", disabled: limit >= 300, onclick: () => setLimit((n) => Math.min(300, n + 2)) }, icon("plus", 20)))) : null),
     box("Für d’Bstätigung", el("p", { className: "meta" }, "Staht i de Nachricht, wo du nach em Bstätige schicksch. Im Shop gseht’s niemer."),
       own("twint", "TWINT-Nummere", "079 …", { type: "tel" }), own("address", "Adrässe zum Abhole", "Strass, Nummere, Ort")),
     box("Sorte", el("p", { className: "meta" }, "Schalt us, was grad uusverchauft isch."),
-      ...COOKIES.map(([id, name, pic]) => toggle(name, !settings.soldOut.includes(id), (on) => setOut(on ? settings.soldOut.filter((x) => x !== id) : [...settings.soldOut, id]), pic))),
+      ...COOKIES.map(([id, name, pic]) => toggle(name, !settings.soldOut.includes(id), (on) => setOut((out) => [...out.filter((x) => x !== id), ...(on ? [] : [id])]), pic))),
     box("Bald neu", el("label", {}, el("span", { className: "meta" }, "Pro Ziile ei Sorte. Läär heisst: Im Shop staht nüt."), soon)),
     box("Aamäldig",
       ...(keys.length ? keys.map((k) => el("div", { className: "row" }, el("span", { className: "grow" }, `${k.friendly_name || "Passkey"}, sit ${new Date(k.created_at).toLocaleDateString("de-CH")}`),
@@ -381,7 +445,10 @@ function readNumber(text) {
 }
 /* "250 g Mehl", "2 Eier" oder "Mehl 250 g" */
 function readLine(line) {
-  const text = line.replace(/^[\s•*–-]+/, "").trim();
+  // "3 x 50 g" isch 150 g, "1.000 g" sind tuusig Gramm (bi kg und dl isch de Punkt es Komma)
+  const text = line.replace(/^[\s•*–-]+/, "").trim()
+    .replace(/^(\d+)\s*[x×*]\s*(\d+(?:[.,]\d+)?)(?=\s*[a-zäöü])/i, (_, a, b) => String(Number((a * b.replace(",", ".")).toFixed(3))))
+    .replace(/\b([1-9]\d{0,2})\.(\d{3})(?=\s*(?:g|gr|gramm|ml|milliliter)\b)/i, "$1$2");
   const front = text.match(new RegExp(`^(${NUM})\\s*(.+)$`)), back = text.match(new RegExp(`^(.*?\\D)\\s*(${NUM})\\s*([a-zäöü]*)\\.?$`, "i"));
   if (front && !/^[-–/.,\d]/.test(front[2])) {
     const amount = readNumber(front[1]), [, word, rest] = front[2].match(/^([a-zäöü]+)\.?\s+(.+)$/i) || [];
@@ -555,28 +622,37 @@ async function start() {
     if (!await daten.session()) { showLogin(); return; }
     if (!await daten.isAdmin()) { await daten.logout(); showLogin("Das Konto het kei Zuegriff uf de Admin."); return; }
     settings = { ...DEFAULTS, ...await daten.settings() };
-    open = await daten.openOrders();
+    open = clean(await daten.openOrders());
     await daten.private().then((d) => { secret = d; }, (e) => console.error(e));   // ohni das gaht de Räscht trotzdem
   } catch (e) { console.error(e); showLogin("Kei Verbindig. Lueg, ob s’Internet gaht, und lad d’Siite neu."); return; }
   month = toDate(today()); picked = today();
   $("login").hidden = true; $("app").hidden = false;
   tab("orders"); renderOrders(); renderCalendar(); renderSettings();
   loadKeys(); loadRecipes();
-  // Neui Bstellige vo sälber hole. Nöd grad denn, wenn öppis aatippt isch.
-  setInterval(async () => {
-    if (document.hidden || $("orders").contains(document.activeElement)) return;
-    try {
-      const next = await daten.openOrders();
-      if (JSON.stringify(next) !== JSON.stringify(open)) { open = next; renderOrders(); renderCalendar(); }
-    } catch (e) { console.error(e); }
-  }, 60000);
+  setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(true); });
 }
+/* Neui Bstellige vo sälber hole, und bim Zruggcho au d'Iistellige. Nöd grad denn, wenn e «Sicher?»-Frag offe isch oder öpper schriibt. */
+async function refresh(all) {
+  try {
+    const next = clean(await daten.openOrders());
+    if (all && !$("settings").contains(document.activeElement)) {
+      const fresh = { ...DEFAULTS, ...await daten.settings() };
+      if (JSON.stringify(fresh) !== JSON.stringify(settings)) { settings = fresh; renderSettings(); renderCalendar(); }
+    }
+    $("stale").hidden = true;
+    if (document.querySelector("#orders .btn.hot") || JSON.stringify(next) === JSON.stringify(open)) return;
+    open = next; renderOrders(); renderCalendar();
+  } catch (e) { console.error(e); $("stale").hidden = false; }
+}
+/* Kei Netz isch nöd s'Gliich wie es falsches Passwort */
+const offline = (e) => !navigator.onLine || e.name === "AuthRetryableFetchError" || e instanceof TypeError;
 async function login(job, wrong) {
   const buttons = document.querySelectorAll("#login button");
   buttons.forEach((b) => { b.disabled = true; });
   $("login-msg").textContent = "";
   try { await job(); await start(); }
-  catch (e) { console.error(e); $("login-msg").textContent = wrong; }
+  catch (e) { console.error(e); $("login-msg").textContent = offline(e) ? "Kei Verbindig. Lueg, ob s’Internet gaht, und probier’s nomal." : wrong; }
   buttons.forEach((b) => { b.disabled = false; });
 }
 $("passkey-login").addEventListener("click", () => login(() => daten.passkeyLogin(), "Mit em Passkey het’s nöd klappt. Probier’s nomal oder nimm s’Passwort."));
