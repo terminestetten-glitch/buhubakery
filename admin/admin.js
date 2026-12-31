@@ -284,6 +284,7 @@ function row(o) {
       o.note ? el("p", { className: "note" }, o.note) : null,
       el("p", { className: "line sum t-4" }, "Total", el("span", { className: "tnum" }, chf(o.total))),
       toggle("Zahlt", o.paid, (paid) => change(o, { paid }, "Gspeicheret").then((ok) => ok || renderOrders())),
+      o.status === "cancelled" && o.paid ? el("p", { className: "note" }, "Scho zahlt, aber abgseit. Wenn s Gäld zrugg isch, nimm da de Haken wäg, dänn stimmt au d Buechhaltig.") : null,
       el("div", { className: "acts" },
         isOpen && !isAsk(o) ? sure("Absäge", "Sicher absäge?", () => cancelOrder(o)) : null,
         o.status === "confirmed" ? el("button", { type: "button", className: "btn", onclick: () => openMessage(o, "yes") }, "Nachricht") : null,
