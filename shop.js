@@ -728,95 +728,160 @@ document.addEventListener("input", (e) => {
 document.addEventListener("submit", (e) => { if (e.target.matches("[data-form]")) { e.preventDefault(); sendOrder(); } });
 
 /* --- De Buhu flügt bim Scrolle mit ------------------------------------------------------------------
-   Er schrumpft us em grosse Bild use und flügt vo eim freie Plätzli zum nächschte (`beeSpots`), nie uf en Text.
-   Er bewegt sich nur, wenn öpper scrollt. Bi «Bewegung reduziere» und ohni JavaScript bliibt er stah. */
-const bee = { el: document.querySelector(".hero .bee"), spots: [], now: null, spot: null, free: false, clip: 0, soft: false, frame: 0, last: 0 };
-const mid = (a, b, p) => a + (b - a) * p;
+   Sin Platz hanget direkt am Scroll-Stand: Er schrumpft us em grosse Bild use und gleitet uf emene weiche Wäg dur
+   freii Plätzli (`beeSpots`) d'Siite durab, immer im Bild, nie mit emene Gump. Text und Chnöpf liged über ihm.
+   Bi «Bewegung reduziere» und ohni JavaScript bliibt er stah. */
+const bee = { el: document.querySelector(".hero .bee"), spots: [], path: null, at: null, edge: 0, rest: 0, full: 0, frame: 0, last: 0,
+  off: { x: 0, y: 0 }, seen: null, magic: null, sharp: 0, spark: 0, honey: new WeakSet(), buttons: [], seal: null };
 function beeSpots() {
-  const phone = innerWidth <= 760, S = phone ? 82 : 150, spots = [], home = $("home");
+  const phone = innerWidth <= 760, S = phone ? 78 : 150, spots = [], home = $("home");
   const box = (el) => { const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, w: r.width, t: r.top + scrollY, b: r.bottom + scrollY, h: r.height }; };
   const text = (el) => { const range = document.createRange(); range.selectNodeContents(el); return box(range); };
-  const put = (x, y, w = S) => spots.push({ x, y, w });
+  const put = (x, y, w = S) => { spots.push({ x, y, w }); return true; };
   const edge = box(home.querySelector("#sortiment .w")).r;
   /* Rechts näbed öppisem, aber nur wenn's dete Platz het */
-  const beside = (el, right = edge, w = S, up = 0) => { const r = text(el), room = right - r.r - 16; if (room < w * .55) return false; put(r.r + 16 + Math.min(room / 2, w), (r.t + r.b) / 2 - up, Math.min(w, room)); return true; };
+  const beside = (el, right = edge, w = S, up = 0) => { const r = el.matches(".btn") ? box(el) : text(el), room = right - r.r - 12; return room >= w * .55 && put(r.r + 12 + Math.min(room / 2, w), (r.t + r.b) / 2 - up, Math.min(w, room)); };
   const lead = box(home.querySelector("#sortiment .lead")), pick = box($("h-pick"));
-  if (lead.t < pick.b) beside($("h-pick"), lead.l - 16); else beside($("h-pick"), edge, 84, 12);
-  const pics = [...home.querySelectorAll("#sorten .pic")].map(box);
-  if (phone) pics.forEach((r) => put(r.l + r.w * .2, r.t + r.h * .12, 68));
-  else if (pics.length) { const r = pics.at(-1); put(r.r - r.w * .14, r.t + r.h * .06, 110); }
+  if (lead.t < pick.b) beside($("h-pick"), lead.l - 12);
+  /* Ufem Handy a de Chnöpf verbii, i de Pause vo Cookie zu Cookie */
+  const cards = [...home.querySelectorAll("#sorten li:not(.soon)")];
+  for (const card of phone ? cards : cards.slice(-1)) {
+    const btn = card.querySelector(".btn"), pic = box(card.querySelector(".pic"));
+    if (!btn || !beside(btn, edge, phone ? 74 : 104)) put(pic.r - pic.w * .14, pic.t + pic.h * .1, phone ? 68 : 110);
+  }
   const soon = home.querySelector("#sorten .soon");
-  if (phone && soon) beside(soon.firstElementChild); else if (!beside(home.querySelector(".allergy")) && soon) beside(soon.querySelector("p:last-child"), edge, 100);
+  if (phone && soon) beside(soon.firstElementChild, edge + 60); else if (!beside(home.querySelector(".allergy")) && soon) beside(soon.querySelector("p:last-child"), edge, 100);
   beside($("h-how"), edge, phone ? S : 124, phone ? 0 : 18);
-  const photo = box(home.querySelector(".about > img"));
-  put(photo.r - S * .3, photo.t + S * .02);
-  if (phone) beside(home.querySelector(".about .btn")); else beside(home.querySelector(".about blockquote"), edge, S, -40);
+  /* Am rechte Rand vom Bild durab: dete zauberet er's scharf */
+  const shot = box(home.querySelector(".shot")), side = shot.r + (phone ? -S * .28 : S * .1);
+  put(side, shot.t + shot.h * .02); spots.at(-1).magic = 0;
+  put(side, shot.t + shot.h * .55); spots.at(-1).magic = 1;
+  beside(home.querySelector(".about .btn"), edge, phone ? S : 100, phone ? 0 : -16);
   const faq = box($("h-faq")), card = box(home.querySelector(".faq .card"));
   if (card.l > faq.r) put(faq.l + Math.min(faq.w / 2, 170), Math.min(faq.b + 150, card.b - 100), Math.min(210, faq.w * .8)); else beside($("h-faq"));
-  const cookie = home.querySelector(".last img");
-  if (cookie.offsetWidth) { const r = box(cookie); put(r.l + r.w * (phone ? .84 : .16), r.t + r.h * .1, phone ? 100 : 170); if (phone) put(card.r - S * .5, card.b + S * .42); }
-  if (phone) beside($("site-footer").querySelector(".w").lastElementChild.lastElementChild);
+  if (phone && !shop.paused) put(card.r - S * .5, card.b + S * .42);
+  const last = home.querySelector(".last .btn");
+  if (last.offsetWidth) beside(last, edge, phone ? 90 : 120, phone ? 0 : -14);
   return spots.sort((a, b) => a.y - b.y);
 }
 function beeMeasure() {
-  const on = route.page === "home" && !calm();
-  document.body.classList.toggle("bee-on", on);
-  if (!on) { bee.el.style.cssText = ""; bee.el.classList.remove("away"); bee.now = null; return; }
-  const hero = document.querySelector(".hero"), top = hero.getBoundingClientRect().top + scrollY, w = bee.el.offsetWidth, phone = innerWidth <= 760;
-  const small = phone ? 150 : 250, right = hero.querySelector(".w").getBoundingClientRect().right;
-  bee.edge = top + hero.offsetHeight;
-  bee.top = top;
-  bee.base = { x: bee.el.offsetLeft + w / 2, y: top + bee.el.offsetTop + w / 2, w };
-  bee.rest = { x: right - small * .55, y: bee.edge - small * .6, w: small };
+  const on = route.page === "home" && !calm(), body = document.body.classList;
+  bee.el.style.cssText = "";
+  body.remove("bee-on");  /* zum Mässe: wo staht er im grosse Bild? */
+  document.querySelector(".seal").style.cssText = "";
+  if (!on) { bee.path = bee.seen = null; bee.el.classList.remove("away"); beeSharp(1); return; }
+  const hero = document.querySelector(".hero"), top = hero.getBoundingClientRect().top + scrollY, w = bee.el.offsetWidth, tall = hero.offsetHeight;
+  const view = document.documentElement.clientHeight, end = document.documentElement.scrollHeight - view;
+  const small = innerWidth <= 760 ? 150 : 250, right = hero.querySelector(".w").getBoundingClientRect().right;
+  bee.edge = top + tall;
+  bee.full = w;
+  bee.rest = top + tall * .42;
+  /* De Wäg: bi welem Scroll-Stand (s) isch er wo (x, y uf de Siite) und wie gross (w) */
+  const path = [{ s: top, x: bee.el.offsetLeft + w / 2, y: top + bee.el.offsetTop + w / 2, w }, { s: bee.rest, x: right - small * .55, y: bee.edge - small * .6, w: small }];
+  const look = (s) => s + view * (.42 + .44 * Math.min(1, s / end) ** 3);
   bee.spots = beeSpots();
-  bee.spot = null;
+  for (const spot of bee.spots) {
+    let a = 0, b = end;
+    for (let i = 0; i < 20; i++) { const m = (a + b) / 2; if (look(m) < spot.y) a = m; else b = m; }
+    const last = path.at(-1);
+    /* Z'nöch binenand gäb en Gump: denn laht er das Plätzli us. S'Bild zum Zaubere laht er nie us. */
+    const near = (p) => a - p.s < Math.max(110, Math.abs(spot.x - p.x) * .6);
+    if (spot.magic === 0) while (path.length > 2 && near(path.at(-1))) path.pop();
+    if (spot.magic !== undefined || !near(last)) path.push({ ...spot, s: a });
+  }
+  const magic = path.filter((p) => p.magic !== undefined);
+  bee.magic = { from: magic[0].s, to: magic[1].s };
+  /* Z'underscht flügt er is Logo und wird sälber zum Logo. Chli vor em Endi, will s'iPhone d'Adrässziile ii- und usblendet. */
+  const seal = document.querySelector(".seal").getBoundingClientRect(), home = { s: end - (matchMedia("(pointer: coarse)").matches || innerWidth <= 760 ? 110 : 6), x: seal.left + seal.width * .54, y: seal.top + scrollY + seal.height * .49, w: seal.width * .66 };
+  while (path.length > 2 && path.at(-1).magic === undefined && home.s - path.at(-1).s < Math.max(200, Math.abs(home.x - path.at(-1).x) * .6)) path.pop();
+  path.push(home, { ...home, s: end });
+  bee.seal = home.s;
+  bee.buttons = [...document.querySelectorAll("#sorten li:nth-child(odd) .btn, .about .btn, .last .btn")].filter((b) => b.offsetWidth).map((el) => { const r = el.getBoundingClientRect(); return { el, l: r.left, r: r.right, t: r.top + scrollY, b: r.bottom + scrollY }; });
+  bee.buttons.forEach((b) => b.el.classList.toggle("honey", bee.honey.has(b.el)));
+  /* Weichi Kurve dur alli Pünkt, ohni drüber use z'schüüsse */
+  for (const k of ["x", "y", "w"]) {
+    const d = path.slice(1).map((p, i) => (p[k] - path[i][k]) / (p.s - path[i].s));
+    path.forEach((p, i) => { const a = d[i - 1] ?? d[i], b = d[i] ?? d[i - 1]; p["d" + k] = a * b <= 0 ? 0 : 2 * a * b / (a + b); });
+  }
+  bee.path = path;
+  body.add("bee-on");
+  bee.at ??= scrollY;
+  /* Het sich d'Siite verschobe (Frag ufgange, Sprach gwächslet), gleitet er a sin neue Platz */
+  if (bee.seen) { const p = beeAt(bee.at); bee.off = { x: bee.seen.x - p.x, y: bee.seen.y - p.y + bee.at }; }
+  beeDraw(bee.at, 0);
   beeWake();
 }
-function beeGoal() {
-  const tall = bee.edge - bee.top, y = scrollY - bee.top;
-  if (y < tall * .5 || !bee.spots.length) {
-    const p = Math.min(1, Math.max(0, y / (tall * .42)));
-    bee.spot = null;
-    return { x: mid(bee.base.x, bee.rest.x, p), y: mid(bee.base.y, bee.rest.y, p), w: mid(bee.base.w, bee.rest.w, p), hero: true };
+function beeAt(s) {
+  const path = bee.path, i = Math.max(1, path.findIndex((p) => p.s >= s)), a = path[i - 1], b = path[i], long = b.s - a.s, t = Math.min(1, Math.max(0, (s - a.s) / long)), u = 1 - t;
+  const on = (k) => u * u * (1 + 2 * t) * a[k] + t * u * u * long * a["d" + k] + t * t * (3 - 2 * t) * b[k] - t * t * u * long * b["d" + k];
+  return { x: on("x"), y: on("y"), w: on("w") };
+}
+function beeDraw(s, speed) {
+  const p = beeAt(s), end = Math.min(1, Math.max(0, (bee.seal - s) / 200)), away = Math.min(1, Math.max(0, (s - bee.rest) / 200)) * end, k = p.w / bee.full;
+  bee.seen = { x: p.x + bee.off.x, y: p.y - s + bee.off.y };
+  const x = bee.seen.x, y = bee.seen.y + Math.sin((s - bee.rest) / 70) * 7 * away;
+  const over = Math.max(0, y + p.w / 2 - (bee.edge - scrollY)) * (s < bee.rest);  /* im grosse Bild luegt er hinder em Rand füre */
+  const q = (s - bee.magic.from) / (bee.magic.to - bee.magic.from), wave = q > 0 && q < 1 ? Math.sin(q * Math.PI * 4) * 13 : 0;
+  const lean = Math.max(-12, Math.min(12, (beeAt(s + 1).x - p.x) * speed * .02)) * away + wave;
+  bee.el.classList.toggle("away", s >= bee.rest);
+  bee.el.style.transform = `translate(${x - bee.full / 2}px, ${y - bee.full / 2}px) rotate(${lean}deg) scale(${k})`;
+  bee.el.style.clipPath = over ? `inset(0 0 ${over / k}px)` : "";
+  const wand = { x: x - p.w * .38, y: y - p.w * .14 };
+  beeSharp(q, wand);
+  if (speed && s > bee.rest) beeHoney(x, y, p.w, wand);
+  /* Is Logo ine: d'Biene blendet us, s'Logo blendet ii */
+  const logo = Math.min(1, Math.max(0, (s - bee.seal + 50) / 50)), seal = document.querySelector(".seal"), was = Number(seal.style.getPropertyValue("--logo") || 1);
+  bee.el.style.opacity = 1 - logo;
+  seal.style.setProperty("--logo", logo);
+  if (speed > 0 && logo === 1 && was < 1) for (let i = 0; i < 10; i++) beeSpark(p.x + Math.cos(i * .63) * p.w * .72, y + Math.sin(i * .63) * p.w * .72, 16);
+}
+/* S'Bild vo de Laura isch zerscht verschwumme. De Honiglöffel macht's scharf, vom Zauberstab us immer wiiter. */
+function beeSharp(q, wand) {
+  const shot = document.querySelector(".shot");
+  let blur = shot.querySelector(".blur");
+  if (bee.sharp >= 1 || q >= 1) { bee.sharp = Math.max(bee.sharp, bee.path ? 1 : 0); blur?.remove(); return; }
+  if (!blur) { blur = shot.querySelector("img").cloneNode(); blur.className = "blur"; blur.alt = ""; blur.removeAttribute("data-en-alt"); shot.append(blur); }
+  bee.sharp = Math.max(bee.sharp, q);
+  if (bee.sharp <= 0) { blur.style.maskImage = ""; return; }
+  const r = shot.getBoundingClientRect(), size = bee.sharp ** 1.4 * Math.hypot(r.width, r.height) * 1.25;
+  blur.style.maskImage = `radial-gradient(circle at ${wand.x - r.left + 24}px ${wand.y - r.top + 24}px, transparent ${size}px, #000 ${size + 70}px)`;
+  if (q > 0 && Date.now() - bee.spark > 45) { bee.spark = Date.now(); const a = Math.random() * 6.3; beeSpark(wand.x + Math.cos(a) * 26, wand.y + Math.sin(a) * 26, 14 + Math.random() * 12); }
+}
+function beeSpark(x, y, size) {
+  const el = document.createElement("i");
+  el.className = "spark"; el.style.cssText = `left:${x}px; top:${y}px; width:${size}px; height:${size}px`;
+  document.body.append(el);
+  el.animate([{ transform: "translate(-50%, -50%) scale(.2)", opacity: 1 }, { transform: "translate(-50%, -50%) scale(1) rotate(40deg)", opacity: 1, offset: .35 }, { transform: "translate(-50%, 10px) scale(.3) rotate(90deg)", opacity: 0 }], { duration: 700, easing: "ease-out" }).onfinish = () => el.remove();
+}
+/* Flügt er nöch anere Chnopf verbii, tropft Honig druf und bliibt chläbe */
+function beeHoney(x, y, w, wand) {
+  for (const b of bee.buttons) {
+    const t = b.t - scrollY, dx = Math.max(b.l - x, 0, x - b.r), dy = Math.max(t - y, 0, y - (b.b - scrollY));
+    if (bee.honey.has(b.el) || Math.hypot(dx, dy) > w / 2 + 62) continue;
+    bee.honey.add(b.el);
+    const drop = document.createElement("i"), to = [b.r - 22, t];
+    drop.className = "honey-drop";
+    document.body.append(drop);
+    drop.animate([{ transform: `translate(${wand.x}px, ${wand.y}px) scale(.5)` }, { transform: `translate(${to[0]}px, ${to[1]}px) scale(1)` }], { duration: 260, easing: "ease-in" }).onfinish = () => {
+      drop.remove();
+      b.el.classList.add("honey", "fresh");
+      setTimeout(() => b.el.classList.remove("fresh"), 1200);
+    };
   }
-  const end = document.documentElement.scrollHeight - innerHeight, look = scrollY + innerHeight * (.42 + .4 * Math.min(1, scrollY / end) ** 3);
-  const far = (s) => Math.abs(s.y - look), best = bee.spots.reduce((a, b) => far(b) < far(a) ? b : a);
-  if (!bee.spot || far(best) < far(bee.spot) - 40) bee.spot = best;  /* 40: nöd hin und her zapple */
-  return bee.spot;
 }
 function beeStep(time) {
   bee.frame = 0;
-  if (!document.body.classList.contains("bee-on")) return;
-  const goal = beeGoal(), dt = Math.min(.034, (time - bee.last) / 1000 || .016);
+  if (!bee.path) return;
+  const dt = Math.min(.05, (time - bee.last) / 1000 || .016), before = bee.at;
   bee.last = time;
-  if (!bee.now) { bee.now = { x: goal.x, y: goal.y, w: goal.w, vx: 0, vy: 0, vw: 0 }; bee.free = !goal.hero; }
-  const n = bee.now, far = innerHeight * .7;
-  /* Nach emene grosse Sprung chunt er vom Rand, nöd vo wiit ewäg */
-  n.y = Math.min(scrollY + innerHeight + far, Math.max(Math.min(goal.y, scrollY - far), n.y));
-  let still = true;
-  for (const k of ["x", "y", "w"]) {
-    const v = "v" + k, pull = goal.hero && !bee.free ? 16 : 6.5;
-    n[v] += (pull * pull * (goal[k] - n[k]) - 2 * pull * n[v]) * dt;
-    n[k] += n[v] * dt;
-    if (Math.abs(goal[k] - n[k]) > .3 || Math.abs(n[v]) > 4) still = false;
-  }
-  if (still) Object.assign(n, { x: goal.x, y: goal.y, w: goal.w, vx: 0, vy: 0, vw: 0 });
-  /* Im grosse Bild luegt er hinder em Rand füre. Isch er ganz dobe, dörf er übere flüge. */
-  const over = Math.max(0, n.y + n.w / 2 - bee.edge);
-  if (goal.hero) {
-    if (bee.free && n.y < bee.edge) { bee.free = false; bee.soft = true; }
-    bee.clip = bee.free ? 0 : bee.soft ? mid(over, bee.clip, Math.exp(-12 * dt)) : over;
-    if (bee.soft && Math.abs(over - bee.clip) < 1) bee.soft = false;
-    if (bee.soft) still = false;
-  }
-  else { bee.free = true; bee.clip = bee.clip > 1 ? bee.clip * Math.exp(-12 * dt) : 0; }
-  const k = n.w / bee.base.w, lean = Math.max(-14, Math.min(14, n.vx * .025));
-  bee.el.classList.toggle("away", bee.free);
-  bee.el.style.transform = `translate(${n.x - bee.base.x}px, ${n.y - bee.base.y}px) rotate(${bee.free ? lean : 0}deg) scale(${k})`;
-  bee.el.style.clipPath = bee.clip ? `inset(0 0 ${bee.clip / k}px)` : "";
+  bee.at += (scrollY - bee.at) * (1 - Math.exp(-dt / .08));  /* ganz churz hinedrii, das macht's weich */
+  for (const k of ["x", "y"]) bee.off[k] *= Math.exp(-dt / .15);
+  const still = Math.abs(scrollY - bee.at) < .3 && Math.hypot(bee.off.x, bee.off.y) < .5;
+  if (still) { bee.at = scrollY; bee.off = { x: 0, y: 0 }; }
+  beeDraw(bee.at, still ? 0 : (bee.at - before) / dt);
   if (!still) bee.frame = requestAnimationFrame(beeStep);
 }
-function beeWake() { if (!bee.frame && document.body.classList.contains("bee-on")) { bee.last = 0; bee.frame = requestAnimationFrame(beeStep); } }
+function beeWake() { if (!bee.frame && bee.path) { bee.last = 0; bee.frame = requestAnimationFrame(beeStep); } }
 addEventListener("scroll", beeWake, { passive: true });
 addEventListener("resize", beeMeasure);
 new ResizeObserver(beeMeasure).observe($("home"));
