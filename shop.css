@@ -36,6 +36,12 @@ body:is([data-page="cookie"], [data-page="thanks"], [data-page="about"]) .strip 
 .hero p { margin: 24px 0 28px; font-size: 1.25rem; }
 .hero .bee { --b: min(740px, 56vw); position: absolute; right: max(calc(50vw - 640px), -3vw); top: calc(50% - var(--b) / 2 + 34px); width: var(--b); max-width: none; height: auto; }
 
+/* De Buhu flügt bim Scrolle mit (shop.js, `bee`): denn dörf er us em honiggääle Feld use */
+#home { overflow-x: clip; }
+.bee-on .hero { overflow: visible; }
+.bee-on .hero .bee { will-change: transform; pointer-events: none; }
+.bee-on .hero .bee.away { z-index: 2; }
+
 /* Pause: es Schild hanget im Lade, de Titel bliibt für Suechmaschine und Vorläsegrät */
 .paused .hero .w > h1 { position: absolute; clip-path: inset(50%); }
 .paused .hero .w > p, .paused .last { display: none; }
