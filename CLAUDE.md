@@ -129,6 +129,8 @@ kein Schweizerdeutsch". Alles ist auf **Züridütsch** vereinheitlicht. Beim Sch
 - Zusatzseiten: `cookies-bestellen/` und `dessert-zuerich/`, Gestaltung in `seiten.css`.
   **Preise, Rabatte, Sorten und Allergene stehen dort nochmals als Text** – bei Änderungen in
   `COOKIES`, `COOKIE_SIZES`, `BAG_SIZES` oder bei der Verpackung dort und im JSON-LD im `<head>` nachziehen.
+- **`en/` ist die englische Google-Seite** (31.12.2026), das Gegenstück zu `cookies-bestellen/` (per `hreflang` verbunden). Preise, Sorten und Allergene stehen auch dort: immer beide nachziehen. Ihre Links öffnen den Shop auf Englisch.
+- Buhu auf der Startseite: Handys laden `buhu-baker-640.webp`. Wird Buhu neu gezeichnet, beide Dateien ersetzen.
 - Neue Seite → auch in `sitemap.xml` eintragen. Teilen-Bild: `assets/teilen.jpg`.
 - Keine Strasse in den strukturierten Daten (Adresse ist bewusst nicht öffentlich), keine erfundenen Bewertungen.
 
